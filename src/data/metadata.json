@@ -149,7 +149,7 @@
   {
     "url": "https://mru.space/use-cases/long-term-archives/",
     "title": "Long-term archives · Mru Field",
-    "description": "Storage decays faster than records must last. Knowledge triage, from the whitepaper, would choose what to keep. It is not built yet.",
+    "description": "Storage decays faster than records must last. Knowledge triage, from the whitepaper, would choose what to keep.",
     "ogTitle": "Storage decays faster than the records must last",
     "cardLabel": "Use case · Archives",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]

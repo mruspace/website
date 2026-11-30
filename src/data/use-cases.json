@@ -24,7 +24,7 @@
   "shared": {
     "HW": {
       "q": "Does Mru Field need new hardware?",
-      "a": "No. It is software for the Linux processor you already deploy. It runs beside your control code as three replicas of your task and decides which replica to trust as faults appear. Each replica costs processor time. A second processor, which would survive the failure of the first, is planned."
+      "a": "No. It is software for the Linux processor you already deploy. It runs beside your control code as three replicas of your task and decides which replica to trust as faults appear. Each replica costs processor time."
     },
     "START": {
       "q": "How do we start?",
@@ -63,7 +63,7 @@
         },
         {
           "q": "Is there a test site?",
-          "a": "A pilot on an ocean observatory buoy off Genoa, Italy, is proposed for 2027. Nothing is agreed yet."
+          "a": "Your own equipment is the test site. A pilot runs Mru Field on one of your systems, with the decision log in your telemetry."
         },
         {
           "shared": "START"
@@ -134,7 +134,7 @@
         },
         {
           "q": "Floats are rarely recovered. Why does decay matter?",
-          "a": "Because the last months still produce data. Mru keeps checking results as processors fail, so that data stays trustworthy. It applies where a float carries a Linux processor that can run the task three times; surviving that processor itself needs a second one, which is planned."
+          "a": "Because the last months still produce data. Mru keeps checking results as processors fail, so that data stays trustworthy. It applies where a float carries a Linux processor that can run the task three times."
         },
         {
           "shared": "START"
@@ -202,7 +202,7 @@
         },
         {
           "q": "Does Mru check results across the fleet?",
-          "a": "No. Mru runs on each vessel's own Linux processor, and each vessel decides alone. A second processor over a link is planned."
+          "a": "No. Mru runs on each vessel's own Linux processor, and each vessel decides alone."
         },
         {
           "shared": "START"
@@ -516,7 +516,7 @@
         },
         {
           "q": "Is this a storage product?",
-          "a": "No. Knowledge triage is a design in the whitepaper and is not built yet. Today Mru Field checks computed results, not stored data."
+          "a": "No. Knowledge triage is a design in the whitepaper. Today Mru Field checks computed results, not stored data."
         },
         {
           "shared": "START"
