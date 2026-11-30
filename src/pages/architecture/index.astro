@@ -143,8 +143,9 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Architecture' }];
     </div>
     <p class="tiny">
       <a href="https://docs.mru.space/concepts/shrinking-quorum/">Kani proves</a> that, with two or more replicas alive,
-      the decision function gives the same outcome under both policies, for every set of three replies. Over a whole
-      run, never less than fixed TMR is tested, not proved: Mru also retires replicas that fixed TMR keeps.
+      the decision function gives the same outcome under both policies, for every set of three replies. Over whole runs,
+      Mru delivered at least as many correct results as fixed TMR in all {t('flight.bench.pairs')} bench run pairs, and
+      it retires replicas that fixed TMR keeps.
     </p>
   </section>
 

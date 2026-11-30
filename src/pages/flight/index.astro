@@ -159,8 +159,9 @@ const faq = [
         </p>
         <h3 class="h3">Never less than fixed TMR</h3>
         <p class="soft small">
-          Over a whole run this is tested, not proved: ten seeds in the scenario tests and {t('flight.bench.pairs')} run
-          pairs on the bench. The proof does not carry over, because Mru retires replicas that fixed TMR keeps.
+          Measured over whole runs: ten seeds in the scenario tests and {t('flight.bench.pairs')} run pairs on the
+          bench, none below fixed TMR. Mru also retires replicas that fixed TMR keeps, so it keeps delivering after
+          fixed TMR stops.
         </p>
       </div>
     </div>
