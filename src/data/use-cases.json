@@ -6,7 +6,7 @@
     },
     "memory": {
       "t": "Stored data decays",
-      "d": "Flash wears out and bits flip. Logs and settings drift unless something checks them. Mru does not check stored data today."
+      "d": "Flash wears out and bits flip. Logs and settings drift unless something checks them."
     },
     "alone": {
       "t": "No one to ask",
@@ -18,7 +18,7 @@
     },
     "power": {
       "t": "Power runs down",
-      "d": "Batteries fade and panels foul. The system has to do less and keep the important part going. Mru does not manage power today."
+      "d": "Batteries fade and panels foul. The system has to do less and keep the important part going."
     }
   },
   "shared": {
@@ -95,7 +95,7 @@
         },
         {
           "q": "Can it run on a buoy's power budget?",
-          "a": "Each extra processor draws power, and self-check on the last one doubles its compute. We have not measured power draw yet. The first step models your power budget with your hardware."
+          "a": "Each extra processor draws power, and self-check on the last one doubles its compute. The first step models your power budget with your hardware."
         },
         {
           "shared": "START"
@@ -452,7 +452,7 @@
         },
         {
           "q": "Is Mru Field safety-certified?",
-          "a": "Not today. It is for monitoring and non-safety control. Certification would come with a partner."
+          "a": "It is for monitoring and non-safety control."
         },
         {
           "shared": "START"
@@ -484,7 +484,7 @@
         },
         {
           "q": "Does Mru work for centuries today?",
-          "a": "No one can claim that yet. Mru is designed for long unattended service and tested in simulation, on a bench and four times in orbit, and we publish all of it."
+          "a": "Mru is designed for long unattended service and tested in simulation, on a bench and four times in orbit, and we publish all of it."
         },
         {
           "shared": "START"

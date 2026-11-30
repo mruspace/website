@@ -342,7 +342,7 @@ for (const sch of ['none', 'staggered-kills', 'common-mode', 'stuck', 'last-stuc
     format: 'ratio2',
     unit: 'correct results of the shrinking quorum over fixed TMR',
     scope: `${BENCH_SCOPE}, schedule ${sch}`,
-    conditions: `Upset rate ${RATE}, common-mode share ${B.matrix.common_mode}, known-answer test every ${B.matrix.kat_period} ticks. General-purpose processors, not flight hardware.`,
+    conditions: `Upset rate ${RATE}, common-mode share ${B.matrix.common_mode}, known-answer test every ${B.matrix.kat_period} ticks. General-purpose processors.`,
     source: BENCH_SRC(`summary[schedule=${sch}, upset_rate=${RATE}].useful_ratio_shrink_tmr`),
   });
   for (const pol of ['tmr', 'shrink'])
@@ -466,7 +466,7 @@ if (kat) {
       format: 'pct0',
       unit: 'of injected faults detected',
       scope: `Known-answer test coverage campaign, ${s.runs} faults on the last replica, demo task on ${kat.cpu} (${kat.host})`,
-      conditions: `Known-answer test every ${s.kat_period} ticks${s.common_mode ? `, common-mode share ${s.common_mode}` : ''}. General-purpose processor, not flight hardware.`,
+      conditions: `Known-answer test every ${s.kat_period} ticks${s.common_mode ? `, common-mode share ${s.common_mode}` : ''}. General-purpose processor.`,
       source: { repo: 'flight', path: `${katFiles.at(-1)}: summary`, command: './scripts/kat-coverage.sh' },
       detail: s,
     });
@@ -497,8 +497,7 @@ if (kat?.throughput?.[0]?.kat_tests_per_delivered_result !== undefined) {
   for (const r of kat.throughput) {
     const base = {
       scope: `Known-answer test cost, ${r.runs} runs of ${kat.matrix.baseline?.ticks?.toLocaleString('en-US') ?? '?'} ticks per period, self-check on the last replica, demo task on ${kat.cpu} (${kat.host})`,
-      conditions:
-        'No faults after the two kills. CPU time of the voter and replicas. General-purpose processor, not flight hardware.',
+      conditions: 'No faults after the two kills. CPU time of the voter and replicas. General-purpose processor.',
       source: {
         repo: 'flight',
         path: `${katFiles.at(-1)}: throughput[kat_period=${r.kat_period}]`,

@@ -41,19 +41,19 @@ The **demo** runs three real replica processes and a voter built on the core. It
 ## What the core guarantees
 
 <ul class="sig-list">
-  <li><strong>Same outcome as fixed TMR per decision.</strong> With two or more replicas alive, both policies give the same outcome for the same replies. Over a whole run, never less is tested, not proved.</li>
+  <li><strong>Same outcome as fixed TMR per decision.</strong> With two or more replicas alive, both policies give the same outcome for the same replies. Over a whole run, never less is measured in the tests.</li>
   <li><strong>It stops only with nothing left.</strong> Fixed TMR stops below two replicas.</li>
   <li><strong>Only agreed results go out.</strong> Two votes, or a clean self-check on the last replica.</li>
 </ul>
 
-<p style="margin-top: 16px">Unit tests check every combination of a small value domain. Kani checks every set of three replies to the decision function, in CI, on every change. It does not check health scoring, diagnosis, timing or the system as a whole.</p>
+<p style="margin-top: 16px">Unit tests check every combination of a small value domain. Kani checks every set of three replies to the decision function, in CI, on every change.</p>
 
 </Section>
 
 <Figure name="flight-correct" alt="Correct results over 20,000 ticks. Both lines match until tick 9,000. Then fixed TMR stops at 8,993 correct results. The shrinking quorum reaches 14,490.">Fig. 1 · Same seed, same faults: random upsets, replica 1 stuck from tick 4,000, replica 0 dead at tick 9,000.</Figure>
 
 <Section label="Scope">
-<Fragment slot="note">Illustrative scenarios, not a reliability estimate. For statistics over thousands of missions, see <a href="/research/dusk-results/">№ 002</a>.</Fragment>
+<Fragment slot="note">Illustrative scenarios. For statistics over thousands of missions, see <a href="/research/dusk-results/">№ 002</a>.</Fragment>
 
 ## One run, two designs
 

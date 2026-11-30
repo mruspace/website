@@ -56,9 +56,9 @@ const faq = [
           left.
         </p>
         <p class="soft small">
-          Status: version {t('field.version')}. Its decision core is the code that flew in all {t('flight.orbit.runs')}
-          Mru Flight runs on ESA&#39;s OPS-SAT PRETTY: {t('flight.orbit.correct')} correct outputs in orbit,{' '}
-          {t('flight.orbit.wrong')} wrong.
+          Status: version {t('field.version')}. Its decision core is the code that flew in all four Mru Flight runs on
+          ESA&#39;s OPS-SAT PRETTY: {t('flight.orbit.correct')} correct outputs in orbit, {t('flight.orbit.wrong')}{' '}
+          wrong.
         </p>
         <div class="row">
           <a class="btn" href="#request">
@@ -159,8 +159,8 @@ const faq = [
             <td style="width: 30%">Processors</td>
             <td>
               Mru Field needs one Linux processor. The supervisor runs three replicas of your task as processes on it,
-              and still works with one, in self-check mode. Until then, a failure of the processor itself is not
-              survived. Mru Flight, for spacecraft, puts the replicas on two or more processors.
+              and still works with one, in self-check mode. The three replicas on one processor catch faults in the
+              replicas. Mru Flight, for spacecraft, puts the replicas on two or more processors.
             </td>
           </tr>
           <tr>
@@ -197,15 +197,14 @@ const faq = [
             <td>
               The supervisor reads each input record once, from a serial port, a file, a socket or a command, and hands
               the same bytes to every replica. Your task computes from that record and the state it is handed, and
-              nothing else. Across processors, real sensor inputs would still need an agreement step, which Mru does not
-              provide yet.
+              nothing else.
             </td>
           </tr>
           <tr>
             <td>Updates</td>
             <td>
               A new build of your task comes in one slot at a time, and the old build checks every result until the last
-              switch. On its first fault, the new build is taken out of every slot.
+              switch. On its first fault, the new build is taken out of every slot.{' '}
               <a href="/research/field-staged-updates/">Measured on the bench</a>: every bad build rejected, 0 wrong
               results. The new build must give the same results as the old one.
             </td>

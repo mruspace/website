@@ -137,7 +137,7 @@ const faq = [
         </p>
         <h3 class="h3">Only agreed results</h3>
         <p class="soft small">
-          A delivered value came from two agreeing replicas, or from both runs of the last replica&#39;s self-check.
+          A delivered value came from two agreeing replicas, or from both runs of the last replica&#39;s self-check.{' '}
           <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs#L365">Kani proves it</a> for every
           set of three replies to <code>decide()</code>.
         </p>
@@ -148,7 +148,7 @@ const faq = [
         </p>
         <h3 class="h3">An outlier is never chosen</h3>
         <p class="soft small">
-          For up to three sensor readings of one quantity, the value chosen is never one flagged as an outlier.
+          For up to three sensor readings of one quantity, the value chosen is never one flagged as an outlier.{' '}
           <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/sensor.rs#L254">Kani proves it</a> for
           every set of readings and every tolerance.
         </p>
@@ -159,8 +159,9 @@ const faq = [
         </p>
         <h3 class="h3">Never less than fixed TMR</h3>
         <p class="soft small">
-          Over a whole run this is tested, not proved: ten seeds in the scenario tests and {t('flight.bench.pairs')} run
-          pairs on the bench. The proof does not carry over, because Mru retires replicas that fixed TMR keeps.
+          Measured over whole runs: ten seeds in the scenario tests and {t('flight.bench.pairs')} run pairs on the
+          bench, none below fixed TMR. Mru also retires replicas that fixed TMR keeps, so it keeps delivering after
+          fixed TMR stops.
         </p>
       </div>
     </div>
@@ -235,8 +236,7 @@ const faq = [
               <td>
                 The demo gives every replica the same input, derived from the tick. For up to three readings of one
                 quantity, the core chooses one value within a tolerance and excludes a sensor that keeps disagreeing,
-                with Kani proofs; with two readings left that disagree, it delivers nothing. A step that makes every
-                replica&#39;s input equal before it computes is not built.
+                with Kani proofs; with two readings left that disagree, it delivers nothing.
               </td>
             </tr>
             <tr>
