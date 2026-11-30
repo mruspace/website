@@ -619,6 +619,43 @@
         }
       ],
       "rel": ["remote-telecom", "pipelines", "remote-energy"]
+    },
+    {
+      "slug": "water-monitoring-networks",
+      "key": "water",
+      "name": "Water monitoring networks",
+      "kicker": "Infrastructure · Water",
+      "plate": "23",
+      "cap": "A solar-powered stream gauge station above a remote river",
+      "hook": "Data matters most from the sites that are hardest to reach.",
+      "intro": "Stream gauges, flow meters at diversions and pumps, groundwater wells and water quality stations are spread over wide areas. They run unattended on solar or battery power and report over cellular or satellite links. A station that hangs or sends wrong values can lose months of data before the next visit finds it.",
+      "host": "the Linux telemetry or gateway processor already at the site",
+      "stats": [],
+      "fails": ["compute", "power", "link"],
+      "last": "keeps the readings coming",
+      "fit": {
+        "power": "Solar and batteries",
+        "link": "Cellular or satellite",
+        "visit": "Weeks to months",
+        "life": "Years to decades"
+      },
+      "faq": [
+        {
+          "shared": "HW"
+        },
+        {
+          "q": "Does it run on our dataloggers?",
+          "a": "Only where the site has a Linux processor, such as a telemetry gateway or a Linux-based logger. Many dataloggers are microcontrollers without Linux, and Mru Field does not run on those. They keep their own programs."
+        },
+        {
+          "q": "Does it catch a fouled or drifting sensor?",
+          "a": "No. Mru Field reads each input once and gives the same bytes to every replica, then checks the processor's work on them. A fouled, frozen or drifting sensor gives all three replicas the same wrong reading."
+        },
+        {
+          "shared": "START"
+        }
+      ],
+      "rel": ["pipelines", "volcano-seismic", "remote-energy"]
     }
   ],
   "index": [
@@ -704,6 +741,11 @@
           "slug": "rail-trackside",
           "kicker": "Rail",
           "hook": "Far from depots, serviced in short windows."
+        },
+        {
+          "slug": "water-monitoring-networks",
+          "kicker": "Water",
+          "hook": "Wide networks of small sites, visited rarely."
         }
       ]
     },
