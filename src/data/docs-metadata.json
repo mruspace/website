@@ -33,9 +33,9 @@
   },
   {
     "url": "https://docs.mru.space/concepts/qualification/",
-    "title": "Qualification path · Mru Docs",
-    "description": "What exists for Mru against NPR 7150.2, NASA-STD-8739.8, ECSS-E-ST-40C and ECSS-Q-ST-80C, and what has not started. No compliance claim.",
-    "ogTitle": "Qualification path",
+    "title": "Standards and qualification · Mru Docs",
+    "description": "What Mru brings to a mission's qualification, mapped to NPR 7150.2, NASA-STD-8739.8, ECSS-E-ST-40C and ECSS-Q-ST-80C.",
+    "ogTitle": "Standards and qualification",
     "cardLabel": "Docs · Concepts",
     "schema": ["TechArticle", "BreadcrumbList"]
   },
@@ -58,7 +58,7 @@
   {
     "url": "https://docs.mru.space/core/fprime/",
     "title": "F´ components for the shrinking quorum · Mru Docs",
-    "description": "Seven F´ v4.4.1 components with resets and sensor selection, the C interface, a cFS application, verification and the run in orbit.",
+    "description": "Seven F´ v4.4.1 components with resets and sensor selection, the C interface, a cFS application, verification and the runs in orbit.",
     "ogTitle": "F´ components",
     "cardLabel": "Docs · Core runtime",
     "schema": ["TechArticle", "SoftwareSourceCode", "BreadcrumbList"]

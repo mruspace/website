@@ -15,7 +15,7 @@ const faq = [
   },
   {
     q: 'What evidence is there today?',
-    a: `Simulation over ${t('dusk.runs')} missions, a fault-injection demo and a bench on real processes, ${t('flight.kani.total')} Kani proofs, four runs in orbit on ESA's OPS-SAT PRETTY, and the supervisor's own tests and scenario checks on the bench, in its repository. None of it has run on your equipment yet.`,
+    a: `Simulation over ${t('dusk.runs')} missions, a fault-injection demo and a bench on real processes, ${t('flight.kani.total')} Kani proofs, ${t('flight.orbit.runs')} runs in orbit on ESA's OPS-SAT PRETTY with the same decision core (${t('flight.orbit.correct')} correct outputs, ${t('flight.orbit.wrong')} wrong), and the supervisor's own tests, scenario checks, power cuts, staged-update and flood benches, in its repository. The next step is a pilot on your equipment.`,
   },
   {
     q: 'How is it priced?',
@@ -56,8 +56,9 @@ const faq = [
           left. A second processor over a link is planned.
         </p>
         <p class="soft small">
-          Status: version {t('field.version')}, built and tested on the bench on general-purpose processors, not yet on
-          a board in the field. The decision core has run four times in orbit.
+          Status: version {t('field.version')}. Its decision core is the code that flew in all {t('flight.orbit.runs')}
+          Mru Flight runs on ESA&#39;s OPS-SAT PRETTY: {t('flight.orbit.correct')} correct outputs in orbit,{' '}
+          {t('flight.orbit.wrong')} wrong.
         </p>
         <div class="row">
           <a class="btn" href="#request">
