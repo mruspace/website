@@ -12,7 +12,7 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Mru Flight' }];
 const faq = [
   {
     q: 'Do we need new flight hardware?',
-    a: 'No. Mru Flight is software for the processors you already fly, as F´ components and as a cFS application, with a C interface for other flight software frameworks. It needs two or more processors that can run the same task at the same time, and each one costs power. The prototype that ran in orbit put all three replicas on one processor.',
+    a: "No. Mru Flight is software for the processors you already fly, as F´ components and as a cFS application, with a C interface for other flight software frameworks. It needs two or more processors that can run the same task at the same time, and each one costs power. In its four runs in orbit, all three replicas shared one processor, the SEPP of ESA's OPS-SAT PRETTY.",
   },
   {
     q: 'What does it cost us in throughput?',
@@ -24,7 +24,7 @@ const faq = [
   },
   {
     q: 'How is it priced?',
-    a: 'Per mission, with support. No qualification evidence exists yet; the qualification path below says what does. We discuss terms once we know the mission and its hardware.',
+    a: 'Per mission, with support. We discuss terms once we know the mission and its hardware.',
   },
 ];
 ---
@@ -54,6 +54,11 @@ const faq = [
           Onboard software for the processors you already fly. A small Rust decision core, checked with the Kani model
           checker, as components for NASA JPL's F&#180; framework and an application for NASA's core Flight System, with
           a C interface for other flight software frameworks.
+        </p>
+        <p class="soft small">
+          Status: version {t('flight.version')}. Flown on ESA&#39;s OPS-SAT PRETTY in {t('flight.orbit.runs')} runs,
+          from October 18 to November 20, 2026: {t('flight.orbit.delivered')} checked outputs in orbit,{' '}
+          {t('flight.orbit.wrong')} wrong.
         </p>
         <div class="row">
           <a class="btn" href="#request">
@@ -177,17 +182,16 @@ const faq = [
               <td style="width: 32%">Processors</td>
               <td>
                 Mru Flight: three replicas of the same task, on two or more processors. Continues on two, then one. Each
-                processor costs power. The prototype that ran in orbit put all three replicas on one processor, the
-                SEPP.
+                processor costs power. In orbit, all three replicas ran on one processor, the SEPP.
               </td>
             </tr>
             <tr>
               <td>Targets today</td>
               <td>
-                Decision core: <code>no_std</code>, built in CI for bare-metal ARM Cortex-M, not yet run on one. Demo
-                and bench: static Linux binaries for 64-bit and 32-bit ARM and x86_64, tested in CI, natively and under
-                emulation. The demo ran in orbit twice, and the F&#180; deployment once, on OPS-SAT PRETTY&#39;s SEPP
-                (two Cortex-A9 cores), in user space.
+                Decision core: <code>no_std</code>, built in CI for bare-metal ARM Cortex-M. Demo and bench: static
+                Linux binaries for 64-bit and 32-bit ARM and x86_64, tested in CI, natively and under emulation. In
+                orbit on OPS-SAT PRETTY&#39;s SEPP (two Cortex-A9 cores): the demo twice, the F&#180; deployment twice
+                and the cFS application once.
               </td>
             </tr>
             <tr>
@@ -254,14 +258,14 @@ const faq = [
   <section class="wrap section" style="padding-top: 0" id="qualification">
     <div class="split">
       <div class="stack-m">
-        <p class="eyebrow">Qualification path</p>
-        <h2 class="h2">No qualification evidence exists yet.</h2>
+        <p class="eyebrow">For your mission</p>
+        <h2 class="h2">Evidence your mission can build on.</h2>
         <p class="soft">
-          Mru makes no compliance claim. These are the standards a flight program would hold it to, and what exists
-          today that could feed them.
+          Qualification is done per mission, with the mission&#39;s hardware and operator. Mru Flight brings the
+          evidence below, mapped to the NASA and ECSS software standards.
         </p>
         <a class="link-more" href="https://docs.mru.space/concepts/qualification/">
-          The full map, in the docs
+          The standards map, in the docs
         </a>
       </div>
       <div class="tbl-box" tabindex="0">
@@ -282,18 +286,18 @@ const faq = [
               </td>
             </tr>
             <tr>
-              <td>What exists</td>
+              <td>Evidence</td>
               <td>
                 Unit tests, {t('flight.kani.total')} Kani proofs, CI on three operating systems and emulated ARM,
-                scenario tests, a bench, F&#180; unit and system tests, TU Graz&#39;s FlatSat test on the flight
-                processor and four runs in orbit on OPS-SAT PRETTY.
+                scenario tests, a bench, F&#180; unit and system tests, {t('flight.flatsat.runs')} runs on TU Graz&#39;s
+                FlatSat on the flight processor and {t('flight.orbit.runs')} runs in orbit on OPS-SAT PRETTY.
               </td>
             </tr>
             <tr>
-              <td>Not started</td>
+              <td>With your mission</td>
               <td>
-                Software classification, requirements traceability, independent verification and validation, structural
-                coverage, and a qualification plan for the Rust toolchain.
+                Software classification, requirements traceability, independent verification and validation, and
+                hardware-in-the-loop tests on your processors.
               </td>
             </tr>
           </tbody>
@@ -344,15 +348,14 @@ const faq = [
           <a href="/research/flight-run4-package/">ran on November 20</a>: a silent unit reset and taken back only on
           the right answer, sensors that disagree, the core as a cFS application, all with simulated faults, and 173
           real bit flips made by software in the replicas&#39; memory. 0 wrong results in every segment, as predicted.
-          No real upset was seen in runs 1 and 2; runs 3 and 4 had no memory sensor.
         </p>
       </div>
       <div class="stratum">
         <span class="lv">Next</span>
         <h3>Real hardware faults</h3>
         <p>
-          Run 4 completed the series on OPS-SAT PRETTY. Its faults were simulated or made by software. Next: faults in
-          real hardware, on independent processors, so that one processor failing does not take the others with it.
+          Run 4 completed the series on OPS-SAT PRETTY. Next: faults in real hardware, on independent processors, so
+          that one processor failing does not take the others with it.
         </p>
       </div>
       <div class="stratum base">

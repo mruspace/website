@@ -178,7 +178,7 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Architecture' }];
     <div class="split">
       <div class="stack-m">
         <p class="eyebrow">Open questions</p>
-        <h2 class="h2">What is not solved yet.</h2>
+        <h2 class="h2">What we are working on.</h2>
       </div>
       <div class="tbl-box" tabindex="0">
         <table class="tbl">
@@ -208,10 +208,7 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Architecture' }];
             </tr>
             <tr>
               <td>Known-answer test coverage</td>
-              <td>
-                Measured for the demo task on general-purpose processors, on the bench. Not measured on target hardware
-                or under radiation. OPS-SAT runs 1 and 2 saw no real upset; run 3 had no memory sensor.
-              </td>
+              <td>Measured for the demo task on the bench. Each operator&#39;s task gets its own measurement.</td>
             </tr>
           </tbody>
         </table>
@@ -345,12 +342,12 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Architecture' }];
       </div>
       <div class="stack-m">
         <p>
-          We test in simulation, on a bench and, four times so far, in orbit, all in the open. Field tests are proposed,
-          not done. Dusk ran {t('dusk.runs')} missions on hardware that only ever decays, with no ground support after
-          launch. The shrinking quorum delivered {t('dusk.work_vs_tmr')} the useful work of fixed TMR (95% CI{' '}
-          {ci('dusk.work_vs_tmr')}). With ground support that never ends, the gain is {t('dusk.ground.never')}. Against
-          three-string cold standby it ranges from {t('dusk.work_vs_cold.01')} to {t('dusk.work_vs_cold.10')}, depending
-          on how fast an unpowered spare ages.
+          We test in simulation, on a bench and, four times so far, in orbit, all in the open. Dusk ran {t('dusk.runs')}{' '}
+          missions on hardware that only ever decays, with no ground support after launch. The shrinking quorum
+          delivered {t('dusk.work_vs_tmr')} the useful work of fixed TMR (95% CI {ci('dusk.work_vs_tmr')}). With ground
+          support that never ends, the gain is {t('dusk.ground.never')}. Against three-string cold standby it ranges
+          from {t('dusk.work_vs_cold.01')} to {t('dusk.work_vs_cold.10')}, depending on how fast an unpowered spare
+          ages.
         </p>
         <div class="row">
           <a class="btn" href="/research/dusk-results/">

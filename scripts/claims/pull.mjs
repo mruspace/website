@@ -534,6 +534,78 @@ add('flight.version', {
   source: { repo: 'flight', path: 'Cargo.toml' },
 });
 
+// ---------- flight: OPS-SAT PRETTY, the files that came down from each run ----------
+// opssat/results/<date>-ops-sat-pretty-on-board[-runN] (in orbit) and <date>-tu-graz-flatsat[-runN]
+// (the flight processor on the ground). Each summary-*.txt has one line with useful= and wrong=;
+// run 4's flips-bitflip-r<N>.txt has one line per real bit flip.
+const OPSSAT = 'opssat/results';
+const opsDirs = (await list('flight', OPSSAT)).sort();
+const orbitDirs = opsDirs.filter((d) => /^\d{4}-\d{2}-\d{2}-ops-sat-pretty-on-board/.test(d));
+const flatsatDirs = opsDirs.filter((d) => /^\d{4}-\d{2}-\d{2}-tu-graz-flatsat/.test(d));
+if (!orbitDirs.length) throw new Error(`claims: no orbit runs in flight ${OPSSAT}`);
+let orbitDelivered = 0;
+let orbitWrong = 0;
+let orbitFlips = 0;
+for (const d of orbitDirs) {
+  const names = await list('flight', `${OPSSAT}/${d}`);
+  const summaries = names.filter((n) => /^summary-.+\.txt$/.test(n));
+  if (!summaries.length) throw new Error(`claims: no summary files in flight ${OPSSAT}/${d}`);
+  for (const n of summaries) {
+    const line = (await text('flight', `${OPSSAT}/${d}/${n}`)).split('\n').find((l) => /(^| )useful=\d+/.test(l));
+    const useful = line?.match(/(?:^| )useful=(\d+)/)?.[1];
+    const wrong = line?.match(/ wrong=(\d+)/)?.[1];
+    if (useful === undefined || wrong === undefined)
+      throw new Error(`claims: no useful= and wrong= line in flight ${OPSSAT}/${d}/${n}`);
+    orbitDelivered += Number(useful);
+    orbitWrong += Number(wrong);
+  }
+  for (const n of names.filter((n) => /^flips-.+\.txt$/.test(n)))
+    orbitFlips += (await text('flight', `${OPSSAT}/${d}/${n}`)).split('\n').filter((l) => l.trim()).length;
+}
+const ORBIT_SCOPE = `ESA OPS-SAT PRETTY, experiment exp4051, ${orbitDirs.length} runs in orbit (${orbitDirs.map((d) => d.slice(0, 10)).join(', ')})`;
+const ORBIT_COND =
+  'Three software replicas on the SEPP payload processor (Cyclone V SoC, two Cortex-A9 cores, Linux), in user space; faults from a schedule or an F´ command sequence, and in run 4 real bit flips made by software.';
+add('flight.orbit.runs', {
+  value: orbitDirs.length,
+  format: 'int',
+  unit: 'runs in orbit',
+  scope: ORBIT_SCOPE,
+  conditions: ORBIT_COND,
+  source: { repo: 'flight', path: `${OPSSAT}/*-ops-sat-pretty-on-board*` },
+});
+add('flight.flatsat.runs', {
+  value: flatsatDirs.length,
+  format: 'int',
+  unit: 'runs on the PRETTY FlatSat (the flight processor on the ground, at TU Graz)',
+  scope: 'TU Graz PRETTY FlatSat, the same package as each orbit run',
+  conditions: ORBIT_COND,
+  source: { repo: 'flight', path: `${OPSSAT}/*-tu-graz-flatsat*` },
+});
+add('flight.orbit.delivered', {
+  value: orbitDelivered,
+  format: 'int',
+  unit: 'checked outputs delivered in orbit, every segment and policy',
+  scope: ORBIT_SCOPE,
+  conditions: ORBIT_COND,
+  source: { repo: 'flight', path: `${OPSSAT}/*-ops-sat-pretty-on-board*/summary-*.txt: useful=` },
+});
+add('flight.orbit.wrong', {
+  value: orbitWrong,
+  format: 'int',
+  unit: 'wrong outputs delivered in orbit',
+  scope: ORBIT_SCOPE,
+  conditions: ORBIT_COND,
+  source: { repo: 'flight', path: `${OPSSAT}/*-ops-sat-pretty-on-board*/summary-*.txt: wrong=` },
+});
+add('flight.orbit.bitflips', {
+  value: orbitFlips,
+  format: 'int',
+  unit: 'real bit flips made by software in the memory of the replicas, in orbit',
+  scope: ORBIT_SCOPE,
+  conditions: ORBIT_COND,
+  source: { repo: 'flight', path: `${OPSSAT}/*-ops-sat-pretty-on-board*/flips-*.txt: one line per flip` },
+});
+
 // ---------- flight: the F´ components, from the results table of the design notes ----------
 // docs/fprime-design-fpp.md has one row "| F´ unit tests | 59 (HealthRegistry 5, ...) ...". The
 // split names every component with unit tests; the counts must add up to the total.
