@@ -3121,14 +3121,17 @@
       },
       "text": "173"
     },
-    "flight.orbit.delivered": {
-      "value": 8360,
+    "flight.orbit.correct": {
+      "value": 7495,
       "format": "int",
-      "unit": "checked outputs delivered in orbit, every segment and policy",
+      "unit": "correct outputs from Mru's shrinking quorum in orbit (fixed TMR's baseline counts not included; checked sensor values in the sensor segment)",
       "scope": "ESA OPS-SAT PRETTY, experiment exp4051, 4 runs in orbit (2026-10-18, 2026-10-22, 2026-10-28, 2026-11-20)",
       "conditions": "Three software replicas on the SEPP payload processor (Cyclone V SoC, two Cortex-A9 cores, Linux), in user space; faults from a schedule or an F´ command sequence, and in run 4 real bit flips made by software.",
-      "source": { "repo": "flight", "path": "opssat/results/*-ops-sat-pretty-on-board*/summary-*.txt: useful=" },
-      "text": "8,360"
+      "source": {
+        "repo": "flight",
+        "path": "opssat/results/*-ops-sat-pretty-on-board*/summary-*.txt except summary-tmr*: useful=, or sensors: correct="
+      },
+      "text": "7,495"
     },
     "flight.orbit.runs": {
       "value": 4,
@@ -3142,10 +3145,13 @@
     "flight.orbit.wrong": {
       "value": 0,
       "format": "int",
-      "unit": "wrong outputs delivered in orbit",
+      "unit": "wrong outputs from Mru's shrinking quorum in orbit",
       "scope": "ESA OPS-SAT PRETTY, experiment exp4051, 4 runs in orbit (2026-10-18, 2026-10-22, 2026-10-28, 2026-11-20)",
       "conditions": "Three software replicas on the SEPP payload processor (Cyclone V SoC, two Cortex-A9 cores, Linux), in user space; faults from a schedule or an F´ command sequence, and in run 4 real bit flips made by software.",
-      "source": { "repo": "flight", "path": "opssat/results/*-ops-sat-pretty-on-board*/summary-*.txt: wrong=" },
+      "source": {
+        "repo": "flight",
+        "path": "opssat/results/*-ops-sat-pretty-on-board*/summary-*.txt except summary-tmr*: wrong="
+      },
       "text": "0"
     },
     "flight.version": {

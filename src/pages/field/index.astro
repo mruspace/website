@@ -15,7 +15,7 @@ const faq = [
   },
   {
     q: 'What evidence is there today?',
-    a: `Simulation over ${t('dusk.runs')} missions, a fault-injection demo and a bench on real processes, ${t('flight.kani.total')} Kani proofs, ${t('flight.orbit.runs')} runs in orbit on ESA's OPS-SAT PRETTY with the same decision core (${t('flight.orbit.delivered')} checked outputs, ${t('flight.orbit.wrong')} wrong), and the supervisor's own tests, scenario checks, power cuts, staged-update and flood benches, in its repository. The next step is a pilot on your equipment.`,
+    a: `Simulation over ${t('dusk.runs')} missions, a fault-injection demo and a bench on real processes, ${t('flight.kani.total')} Kani proofs, ${t('flight.orbit.runs')} runs in orbit on ESA's OPS-SAT PRETTY with the same decision core (${t('flight.orbit.correct')} correct outputs, ${t('flight.orbit.wrong')} wrong), and the supervisor's own tests, scenario checks, power cuts, staged-update and flood benches, in its repository. The next step is a pilot on your equipment.`,
   },
   {
     q: 'How is it priced?',
@@ -57,7 +57,7 @@ const faq = [
         </p>
         <p class="soft small">
           Status: version {t('field.version')}. Its decision core is the code that flew in all {t('flight.orbit.runs')}
-          Mru Flight runs on ESA&#39;s OPS-SAT PRETTY: {t('flight.orbit.delivered')} checked outputs in orbit,{' '}
+          Mru Flight runs on ESA&#39;s OPS-SAT PRETTY: {t('flight.orbit.correct')} correct outputs in orbit,{' '}
           {t('flight.orbit.wrong')} wrong.
         </p>
         <div class="row">

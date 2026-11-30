@@ -6,7 +6,7 @@
   ],
   "status": {
     "label": "Status · flown four times in orbit",
-    "text": "Mru Flight flew four times on ESA's OPS-SAT PRETTY, from October 18 to November 20, 2026: the demo, F´ components and a cFS application on the flight processor, 8,360 checked outputs in orbit, 0 wrong."
+    "text": "Mru Flight flew four times on ESA's OPS-SAT PRETTY, from October 18 to November 20, 2026: the demo, F´ components and a cFS application on the flight processor, 7,495 correct outputs in orbit, 0 wrong."
   },
   "repos": [
     {

@@ -543,21 +543,27 @@ const opsDirs = (await list('flight', OPSSAT)).sort();
 const orbitDirs = opsDirs.filter((d) => /^\d{4}-\d{2}-\d{2}-ops-sat-pretty-on-board/.test(d));
 const flatsatDirs = opsDirs.filter((d) => /^\d{4}-\d{2}-\d{2}-tu-graz-flatsat/.test(d));
 if (!orbitDirs.length) throw new Error(`claims: no orbit runs in flight ${OPSSAT}`);
-let orbitDelivered = 0;
+let orbitCorrect = 0;
 let orbitWrong = 0;
 let orbitFlips = 0;
 for (const d of orbitDirs) {
   const names = await list('flight', `${OPSSAT}/${d}`);
-  const summaries = names.filter((n) => /^summary-.+\.txt$/.test(n));
+  // Mru's own policy only: fixed TMR (summary-tmr*.txt) is the baseline it is compared with
+  const summaries = names.filter((n) => /^summary-.+\.txt$/.test(n) && !/^summary-tmr/.test(n));
   if (!summaries.length) throw new Error(`claims: no summary files in flight ${OPSSAT}/${d}`);
   for (const n of summaries) {
-    const line = (await text('flight', `${OPSSAT}/${d}/${n}`)).split('\n').find((l) => /(^| )useful=\d+/.test(l));
+    const lines = (await text('flight', `${OPSSAT}/${d}/${n}`)).split('\n');
+    const line = lines.find((l) => /(^| )useful=\d+/.test(l));
     const useful = line?.match(/(?:^| )useful=(\d+)/)?.[1];
     const wrong = line?.match(/ wrong=(\d+)/)?.[1];
     if (useful === undefined || wrong === undefined)
       throw new Error(`claims: no useful= and wrong= line in flight ${OPSSAT}/${d}/${n}`);
-    orbitDelivered += Number(useful);
-    orbitWrong += Number(wrong);
+    // the sensor segment delivers a sensor value only when it is checked: count those
+    const sensors = lines.find((l) => l.startsWith('sensors:'));
+    const sensorCorrect = sensors?.match(/ correct=(\d+)/)?.[1];
+    const sensorWrong = sensors?.match(/ wrong=(\d+)/)?.[1];
+    orbitCorrect += Number(sensorCorrect ?? useful);
+    orbitWrong += Number(wrong) + Number(sensorWrong ?? 0);
   }
   for (const n of names.filter((n) => /^flips-.+\.txt$/.test(n)))
     orbitFlips += (await text('flight', `${OPSSAT}/${d}/${n}`)).split('\n').filter((l) => l.trim()).length;
@@ -581,21 +587,24 @@ add('flight.flatsat.runs', {
   conditions: ORBIT_COND,
   source: { repo: 'flight', path: `${OPSSAT}/*-tu-graz-flatsat*` },
 });
-add('flight.orbit.delivered', {
-  value: orbitDelivered,
+add('flight.orbit.correct', {
+  value: orbitCorrect,
   format: 'int',
-  unit: 'checked outputs delivered in orbit, every segment and policy',
+  unit: "correct outputs from Mru's shrinking quorum in orbit (fixed TMR's baseline counts not included; checked sensor values in the sensor segment)",
   scope: ORBIT_SCOPE,
   conditions: ORBIT_COND,
-  source: { repo: 'flight', path: `${OPSSAT}/*-ops-sat-pretty-on-board*/summary-*.txt: useful=` },
+  source: {
+    repo: 'flight',
+    path: `${OPSSAT}/*-ops-sat-pretty-on-board*/summary-*.txt except summary-tmr*: useful=, or sensors: correct=`,
+  },
 });
 add('flight.orbit.wrong', {
   value: orbitWrong,
   format: 'int',
-  unit: 'wrong outputs delivered in orbit',
+  unit: "wrong outputs from Mru's shrinking quorum in orbit",
   scope: ORBIT_SCOPE,
   conditions: ORBIT_COND,
-  source: { repo: 'flight', path: `${OPSSAT}/*-ops-sat-pretty-on-board*/summary-*.txt: wrong=` },
+  source: { repo: 'flight', path: `${OPSSAT}/*-ops-sat-pretty-on-board*/summary-*.txt except summary-tmr*: wrong=` },
 });
 add('flight.orbit.bitflips', {
   value: orbitFlips,
