@@ -4,13 +4,13 @@
   "sources": {
     "flight": {
       "repo": "mruspace/flight",
-      "commit": "ead159b",
+      "commit": "4f34e3f",
       "bench": ["2026-10-11-darwin-arm64.json", "2026-10-11-linux-aarch64.json", "2026-10-11-linux-x86_64.json"],
       "bench_commits": { "darwin-arm64": "7c1a629", "linux-aarch64": "d79b345", "linux-x86_64": "d79b345" },
       "kat": "2026-10-11-darwin-arm64-kat.json",
       "kat_commit": "22ea557"
     },
-    "field": { "repo": "mruspace/field", "commit": "b3e336f", "flood": "docs/results/2026-11-16-linux-aarch64/flood" },
+    "field": { "repo": "mruspace/field", "commit": "cd369ce", "flood": "docs/results/2026-11-16-linux-aarch64/flood" },
     "dusk": {
       "repo": "mruspace/dusk",
       "commit": "6936feb",
