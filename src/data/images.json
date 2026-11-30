@@ -262,5 +262,17 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Deploying_a_carbon_wave_glider_in_Alaskan_waters_(NOAA_2015).jpg",
     "sameLicense": false
+  },
+  {
+    "plate": "23",
+    "id": "stream-gauge",
+    "file": "pl23-stream-gauge.jpg",
+    "caption": "A solar-powered stream gauge station above a remote river",
+    "alt": "A small white shelter with a solar panel on its roof stands on a green, rocky slope under a gray sky",
+    "author": "Daniel Case",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Stream_gauge_for_Firth_River_in_Ivvavik_National_Park,_YT.jpg",
+    "sameLicense": true
   }
 ]

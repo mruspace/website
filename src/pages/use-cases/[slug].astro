@@ -1,5 +1,5 @@
 ---
-// One template, seventeen settings (canvas UseCase artboard).
+// One template, eighteen settings (canvas UseCase artboard).
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Seam from '../../components/Seam.astro';
@@ -83,8 +83,8 @@ const crumbs = [
           {c.intro}
         </p>
         <p class="soft">
-          Mru Field runs on the Linux processor already in the equipment, as three copies of your task. When a copy
-          fails and nobody can come, it continues on the ones left and delivers only results it can check.
+          Mru Field runs on {c.host ?? 'the Linux processor already in the equipment'}, as three copies of your task.
+          When a copy fails and nobody can come, it continues on the ones left and delivers only results it can check.
         </p>
         {c.stats.length > 0 && (
           <p class="soft small">
