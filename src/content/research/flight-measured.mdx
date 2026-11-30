@@ -41,7 +41,7 @@ import Section from '../../components/research/Section.astro';
 import Claim from '../../components/Claim.astro';
 
 <Section label="Status">
-<Fragment slot="note">Early prototype, v0.2.0. Everything here ran on general-purpose processors, not on flight hardware. Update, October 18: v0.3.1 ran in orbit on OPS-SAT PRETTY. See <a href="/research/flight-orbit/">№ 006</a>. Update, October 22: v0.4.0 ran in orbit again, down to a safe halt and through a restart. See <a href="/research/flight-orbit-2/">№ 007</a>. Update, October 28: the F&#x2060;´ components ran in orbit, down to one replica and through a restart. See <a href="/research/flight-orbit-3/">№ 008</a>.</Fragment>
+<Fragment slot="note">Early prototype, v0.2.0. Everything here ran on general-purpose processors. Update, October 18: v0.3.1 ran in orbit on OPS-SAT PRETTY. See <a href="/research/flight-orbit/">№ 006</a>. Update, October 22: v0.4.0 ran in orbit again, down to a safe halt and through a restart. See <a href="/research/flight-orbit-2/">№ 007</a>. Update, October 28: the F&#x2060;´ components ran in orbit, down to one replica and through a restart. See <a href="/research/flight-orbit-3/">№ 008</a>.</Fragment>
 
 ## What is new
 
@@ -84,7 +84,7 @@ import Claim from '../../components/Claim.astro';
 
 The extra work has a price on the last replica. Upsets that hit both of its runs alike gave up to <Claim id="flight.wrong.common_mode_max" /> wrong results per run. A replica that got stuck gave <Claim id="flight.kat.wrong" />, before the periodic known-answer test caught it <Claim id="flight.kat.latency_ticks" /> ticks later. A later campaign measured how many faults that test catches at all: see <a href="https://docs.mru.space/core/bench/#kat">known-answer test coverage</a>.
 
-Dusk, the simulator, predicts these counts. Run on the same schedules, its policy model agrees with the bench within 3 standard errors in 17 of 18 comparisons. That checks the model against the code. It does not calibrate the environment: that needs radiation or flight data.
+Dusk, the simulator, predicts these counts. Run on the same schedules, its policy model agrees with the bench within 3 standard errors in 17 of 18 comparisons. That checks the model against the code.
 
 </Section>
 

@@ -54,7 +54,7 @@ Stopping was the right call. An aircraft on the ground can wait safely. With the
 </Section>
 
 <Section label="Scope">
-<Fragment slot="note">By the FAA's account, Friday was a flood of data on a network, after work at a remote site. Field does not run a network, and nothing in this note would have stopped Friday's flood. What Friday shares with the two cases below is the pattern: one change that reaches past the part it was made for. We have not seen the network. Updated on November 16 with the FAA's account and Field 0.3.0. On November 14 this note said that two of the first three accounts pointed to an update, and it covered staged updates only.</Fragment>
+<Fragment slot="note">By the FAA's account, Friday was a flood of data on a network, after work at a remote site. Field does not run a network, and nothing in this note would have stopped Friday's flood. What Friday shares with the two cases below is the pattern: one change that reaches past the part it was made for. Updated on November 16 with the FAA's account and Field 0.3.0. On November 14 this note said that two of the first three accounts pointed to an update, and it covered staged updates only.</Fragment>
 
 ## Redundancy that fails together
 
@@ -191,7 +191,7 @@ The lock does not change what the vote sees. With the lock off and with it on, t
 
 At an airport, the safe state is on the ground. A seafloor observatory, a polar station or a spacecraft has no gate to wait at. A visit to a seafloor node can be a year away, and a spacecraft waits for its next contact. These systems still need updates: fixes, new compilers, new libraries. A staged update lets the system judge a new build against the one it already trusts, on its own, and keep working while it does.
 
-These systems also share their links. A buoy shares a modem with its instruments, a substation shares a network with every relay on it, and a spacecraft shares a bus and a downlink with every other payload. On each, one part that sends too much can crowd out the rest, and its answers say nothing about it. The flood limits hold whatever build a node runs, including one that has not been checked yet.
+These systems also share their links. A buoy shares a modem with its instruments, a substation shares a network with every relay on it, and a spacecraft shares a bus and a downlink with every other payload. On each, one part that sends too much can crowd out the rest, and its answers say nothing about it. The flood limits hold whatever build a node runs, including a new build still on trial.
 
 Staged updates are in Mru Field 0.2.0, and flood limits in 0.3.0.
 

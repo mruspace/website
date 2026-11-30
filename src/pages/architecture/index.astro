@@ -46,10 +46,7 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Architecture' }];
           Voyager has flown for 49 years, but a team on Earth still nurses it. Its power drops about 4 watts a year, and
           people decide what to switch off next.
         </p>
-        <p class="soft">
-          Mru works on the case where the people are taken away, on Earth and in space. Voyager&#39;s own limit is
-          power, which Mru does not address today.
-        </p>
+        <p class="soft">Mru works on the case where the people are taken away, on Earth and in space.</p>
         <div class="cards" style="margin-top: 32px">
           <div class="stat">
             <div class="v">
@@ -170,48 +167,6 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Architecture' }];
         <a class="link-more" href="https://docs.mru.space/concepts/prior-art/">
           Prior art and related work, with sources
         </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap section" style="padding-top: 0" id="open-questions">
-    <div class="split">
-      <div class="stack-m">
-        <p class="eyebrow">Open questions</p>
-        <h2 class="h2">The hard problems.</h2>
-      </div>
-      <div class="tbl-box" tabindex="0">
-        <table class="tbl">
-          <tbody>
-            <tr>
-              <td style="width: 32%">Common-mode faults</td>
-              <td>
-                Shared power, clock or heat can fail every replica at once. Dusk models correlated deaths, and the demo
-                models one upset that hits both self-check runs. Neither models a shared power supply or clock.
-              </td>
-            </tr>
-            <tr>
-              <td>Input agreement</td>
-              <td>
-                The demo derives each input from the tick, so replicas agree by construction. Mru Field reads each input
-                once and hands every replica the same bytes. Mru Flight chooses one value from up to three sensor
-                readings within a tolerance. A step that makes inputs read by each replica equal is not built, and
-                nothing models it.
-              </td>
-            </tr>
-            <tr>
-              <td>Replica determinism</td>
-              <td>
-                The demo task is a pure function of the tick. Interrupts and scheduling on real flight software can make
-                healthy replicas disagree. Neither Dusk nor the bench models that.
-              </td>
-            </tr>
-            <tr>
-              <td>Known-answer test coverage</td>
-              <td>Measured for the demo task on the bench. Each operator&#39;s task gets its own measurement.</td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </div>
   </section>

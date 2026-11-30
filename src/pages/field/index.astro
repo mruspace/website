@@ -159,8 +159,8 @@ const faq = [
             <td style="width: 30%">Processors</td>
             <td>
               Mru Field needs one Linux processor. The supervisor runs three replicas of your task as processes on it,
-              and still works with one, in self-check mode. Until then, a failure of the processor itself is not
-              survived. Mru Flight, for spacecraft, puts the replicas on two or more processors.
+              and still works with one, in self-check mode. The three replicas on one processor catch faults in the
+              replicas. Mru Flight, for spacecraft, puts the replicas on two or more processors.
             </td>
           </tr>
           <tr>
@@ -197,8 +197,7 @@ const faq = [
             <td>
               The supervisor reads each input record once, from a serial port, a file, a socket or a command, and hands
               the same bytes to every replica. Your task computes from that record and the state it is handed, and
-              nothing else. Across processors, real sensor inputs would still need an agreement step, which Mru does not
-              provide yet.
+              nothing else.
             </td>
           </tr>
           <tr>

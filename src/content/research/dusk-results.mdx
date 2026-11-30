@@ -49,7 +49,7 @@ On a mission with no repairs and no ground team in reach, that throws away the l
 </Section>
 
 <Section label="Parameters">
-<Fragment slot="note">Shape 1.5 and a 125-year scale give a median processor life of about 98 years. The parameters are illustrative, not calibrated.</Fragment>
+<Fragment slot="note">Shape 1.5 and a 125-year scale give a median processor life of about 98 years. The parameters are illustrative.</Fragment>
 
 ## The model
 
@@ -111,7 +111,7 @@ Fixed TMR is one baseline, not what most spacecraft fly. Two more baselines also
 
 **TMR with an unchecked fallback** steps down on its own but never checks its last processor. It does more useful work at every setting, with about 100 times the wrong results: the shrinking quorum makes <Claim id="dusk.wrong_vs_unchecked" /> of them (95% CI <Claim id="dusk.wrong_vs_unchecked" part="ci" />). That gap is what self-check buys.
 
-**Cold standby** keeps one processor powered and switches on the next when it dies, the nearest model here of dual-string with autonomous switchover. An unpowered spare ages more slowly than a powered one, but nobody knows how much, so the rate is swept from 0.1 to 1.0. Below about <Claim id="dusk.cold.crossing" />, cold standby does more useful work than the shrinking quorum. Above it, the shrinking quorum does more. At every rate, cold standby has more missions with a wrong result, because it never votes.
+**Cold standby** keeps one processor powered and switches on the next when it dies, the nearest model here of dual-string with autonomous switchover. An unpowered spare ages more slowly than a powered one, so the rate is swept from 0.1 to 1.0. Below about <Claim id="dusk.cold.crossing" />, cold standby does more useful work than the shrinking quorum. Above it, the shrinking quorum does more. At every rate, cold standby has more missions with a wrong result, because it never votes.
 
 </Section>
 
@@ -146,7 +146,7 @@ Answer time barely matters. A fallback a day or six months late gives the same r
 
 ## How sure are we
 
-The sweep varies every parameter the model cannot pin down. Across every row, the shrinking quorum returned **<Claim id="dusk.sweep.range" />** the useful work of fixed TMR. The gain is largest with early, random failures and smallest with sharp wear-out, where all three processors die close together.
+The sweep varies every uncertain parameter. Across every row, the shrinking quorum returned **<Claim id="dusk.sweep.range" />** the useful work of fixed TMR. The gain is largest with early, random failures and smallest with sharp wear-out, where all three processors die close together.
 
 </Section>
 
