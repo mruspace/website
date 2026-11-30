@@ -306,18 +306,17 @@ const faq = [
     </div>
   </section>
 
-  <Seam life={60} label="From orbit onward" />
+  <Seam life={60} label="In orbit" />
 
   <section class="wrap section stack-l">
     <div class="split">
       <div class="stack-m">
-        <p class="eyebrow">From orbit onward</p>
-        <h2 class="h2">What exists, and what comes next.</h2>
+        <p class="eyebrow">In orbit</p>
+        <h2 class="h2">What exists today.</h2>
       </div>
       <p class="lede">
         The decision core and its F&#180; components are built, tested and measured, and have run in orbit: the demo
-        twice, then the F&#180; components twice, the second time with a cFS application. Each next step adds longer
-        runs and more hardware.
+        twice, then the F&#180; components twice, the second time with a cFS application.
       </p>
     </div>
     <div class="strata">
@@ -330,7 +329,7 @@ const faq = [
           sensor selection, a cFS application and real bit flips made by software. v{t('flight.version')}.
         </p>
       </div>
-      <div class="stratum">
+      <div class="stratum base">
         <span class="lv">Orbit</span>
         <h3>Ran in orbit, October 18, 22 and 28 and November 20, 2026</h3>
         <p>
@@ -348,22 +347,6 @@ const faq = [
           <a href="/research/flight-run4-package/">ran on November 20</a>: a silent unit reset and taken back only on
           the right answer, sensors that disagree, the core as a cFS application, all with simulated faults, and 173
           real bit flips made by software in the replicas&#39; memory. 0 wrong results in every segment, as predicted.
-        </p>
-      </div>
-      <div class="stratum">
-        <span class="lv">Next</span>
-        <h3>Real hardware faults</h3>
-        <p>
-          Run 4 completed the series on OPS-SAT PRETTY. Next: faults in real hardware, on independent processors, so
-          that one processor failing does not take the others with it.
-        </p>
-      </div>
-      <div class="stratum base">
-        <span class="lv">Then</span>
-        <h3>Hardware in the loop</h3>
-        <p>
-          Target-class boards with injected faults: bit flips, resets, power cuts. The scripts are ready. Then the
-          F&#180; deployment on those boards, with commands and telemetry from the ground.
         </p>
       </div>
     </div>
