@@ -137,7 +137,7 @@ const faq = [
         </p>
         <h3 class="h3">Only agreed results</h3>
         <p class="soft small">
-          A delivered value came from two agreeing replicas, or from both runs of the last replica&#39;s self-check.
+          A delivered value came from two agreeing replicas, or from both runs of the last replica&#39;s self-check.{' '}
           <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/lib.rs#L365">Kani proves it</a> for every
           set of three replies to <code>decide()</code>.
         </p>
@@ -148,7 +148,7 @@ const faq = [
         </p>
         <h3 class="h3">An outlier is never chosen</h3>
         <p class="soft small">
-          For up to three sensor readings of one quantity, the value chosen is never one flagged as an outlier.
+          For up to three sensor readings of one quantity, the value chosen is never one flagged as an outlier.{' '}
           <a href="https://github.com/mruspace/flight/blob/v0.9.0/quorum/src/sensor.rs#L254">Kani proves it</a> for
           every set of readings and every tolerance.
         </p>

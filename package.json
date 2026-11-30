@@ -15,7 +15,7 @@
     "check:types": "astro check",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "check:html": "html-validate \"dist/**/*.html\"",
+    "check:html": "html-validate \"dist/**/*.html\" && node scripts/check-spacing.mjs dist",
     "check:links": "node scripts/check-links.mjs dist",
     "test:e2e": "playwright test",
     "check:lighthouse": "lhci autorun",

@@ -4,13 +4,13 @@
   "sources": {
     "flight": {
       "repo": "mruspace/flight",
-      "commit": "4f34e3f",
+      "commit": "a350efb",
       "bench": ["2026-10-11-darwin-arm64.json", "2026-10-11-linux-aarch64.json", "2026-10-11-linux-x86_64.json"],
       "bench_commits": { "darwin-arm64": "7c1a629", "linux-aarch64": "d79b345", "linux-x86_64": "d79b345" },
       "kat": "2026-10-11-darwin-arm64-kat.json",
       "kat_commit": "22ea557"
     },
-    "field": { "repo": "mruspace/field", "commit": "cd369ce", "flood": "docs/results/2026-11-16-linux-aarch64/flood" },
+    "field": { "repo": "mruspace/field", "commit": "643ce70", "flood": "docs/results/2026-11-16-linux-aarch64/flood" },
     "dusk": {
       "repo": "mruspace/dusk",
       "commit": "6936feb",
@@ -606,7 +606,7 @@
       "format": "ratio2",
       "unit": "correct results of the shrinking quorum over fixed TMR",
       "scope": "Mru Flight bench, mean of 10 seeds, 20,000 ticks per run, three replica processes on one host; the same counts on all three hosts, schedule common-mode",
-      "conditions": "Upset rate 0.001, common-mode share 0.05, known-answer test every 64 ticks. General-purpose processors, not flight hardware.",
+      "conditions": "Upset rate 0.001, common-mode share 0.05, known-answer test every 64 ticks. General-purpose processors.",
       "source": {
         "repo": "flight",
         "path": "bench/results/*.json: summary[schedule=common-mode, upset_rate=0.001].useful_ratio_shrink_tmr",
@@ -621,7 +621,7 @@
       "format": "ratio2",
       "unit": "correct results of the shrinking quorum over fixed TMR",
       "scope": "Mru Flight bench, mean of 10 seeds, 20,000 ticks per run, three replica processes on one host; the same counts on all three hosts, schedule last-stuck",
-      "conditions": "Upset rate 0.001, common-mode share 0.05, known-answer test every 64 ticks. General-purpose processors, not flight hardware.",
+      "conditions": "Upset rate 0.001, common-mode share 0.05, known-answer test every 64 ticks. General-purpose processors.",
       "source": {
         "repo": "flight",
         "path": "bench/results/*.json: summary[schedule=last-stuck, upset_rate=0.001].useful_ratio_shrink_tmr",
@@ -636,7 +636,7 @@
       "format": "ratio2",
       "unit": "correct results of the shrinking quorum over fixed TMR",
       "scope": "Mru Flight bench, mean of 10 seeds, 20,000 ticks per run, three replica processes on one host; the same counts on all three hosts, schedule none",
-      "conditions": "Upset rate 0.001, common-mode share 0.05, known-answer test every 64 ticks. General-purpose processors, not flight hardware.",
+      "conditions": "Upset rate 0.001, common-mode share 0.05, known-answer test every 64 ticks. General-purpose processors.",
       "source": {
         "repo": "flight",
         "path": "bench/results/*.json: summary[schedule=none, upset_rate=0.001].useful_ratio_shrink_tmr",
@@ -651,7 +651,7 @@
       "format": "ratio2",
       "unit": "correct results of the shrinking quorum over fixed TMR",
       "scope": "Mru Flight bench, mean of 10 seeds, 20,000 ticks per run, three replica processes on one host; the same counts on all three hosts, schedule staggered-kills",
-      "conditions": "Upset rate 0.001, common-mode share 0.05, known-answer test every 64 ticks. General-purpose processors, not flight hardware.",
+      "conditions": "Upset rate 0.001, common-mode share 0.05, known-answer test every 64 ticks. General-purpose processors.",
       "source": {
         "repo": "flight",
         "path": "bench/results/*.json: summary[schedule=staggered-kills, upset_rate=0.001].useful_ratio_shrink_tmr",
@@ -666,7 +666,7 @@
       "format": "ratio2",
       "unit": "correct results of the shrinking quorum over fixed TMR",
       "scope": "Mru Flight bench, mean of 10 seeds, 20,000 ticks per run, three replica processes on one host; the same counts on all three hosts, schedule stuck",
-      "conditions": "Upset rate 0.001, common-mode share 0.05, known-answer test every 64 ticks. General-purpose processors, not flight hardware.",
+      "conditions": "Upset rate 0.001, common-mode share 0.05, known-answer test every 64 ticks. General-purpose processors.",
       "source": {
         "repo": "flight",
         "path": "bench/results/*.json: summary[schedule=stuck, upset_rate=0.001].useful_ratio_shrink_tmr",
@@ -918,7 +918,7 @@
     },
     "flight.kat_cost.1000000.cpu": {
       "scope": "Known-answer test cost, 10 runs of 100,000 ticks per period, self-check on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor, not flight hardware.",
+      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: throughput[kat_period=1000000]",
@@ -944,7 +944,7 @@
     },
     "flight.kat_cost.1000000.tests_per_result": {
       "scope": "Known-answer test cost, 10 runs of 100,000 ticks per period, self-check on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor, not flight hardware.",
+      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: throughput[kat_period=1000000]",
@@ -957,7 +957,7 @@
     },
     "flight.kat_cost.128.cpu": {
       "scope": "Known-answer test cost, 10 runs of 100,000 ticks per period, self-check on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor, not flight hardware.",
+      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: throughput[kat_period=128]",
@@ -983,7 +983,7 @@
     },
     "flight.kat_cost.128.tests_per_result": {
       "scope": "Known-answer test cost, 10 runs of 100,000 ticks per period, self-check on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor, not flight hardware.",
+      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: throughput[kat_period=128]",
@@ -996,7 +996,7 @@
     },
     "flight.kat_cost.16.cpu": {
       "scope": "Known-answer test cost, 10 runs of 100,000 ticks per period, self-check on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor, not flight hardware.",
+      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: throughput[kat_period=16]",
@@ -1022,7 +1022,7 @@
     },
     "flight.kat_cost.16.tests_per_result": {
       "scope": "Known-answer test cost, 10 runs of 100,000 ticks per period, self-check on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor, not flight hardware.",
+      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: throughput[kat_period=16]",
@@ -1035,7 +1035,7 @@
     },
     "flight.kat_cost.256.cpu": {
       "scope": "Known-answer test cost, 10 runs of 100,000 ticks per period, self-check on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor, not flight hardware.",
+      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: throughput[kat_period=256]",
@@ -1061,7 +1061,7 @@
     },
     "flight.kat_cost.256.tests_per_result": {
       "scope": "Known-answer test cost, 10 runs of 100,000 ticks per period, self-check on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor, not flight hardware.",
+      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: throughput[kat_period=256]",
@@ -1074,7 +1074,7 @@
     },
     "flight.kat_cost.32.cpu": {
       "scope": "Known-answer test cost, 10 runs of 100,000 ticks per period, self-check on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor, not flight hardware.",
+      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: throughput[kat_period=32]",
@@ -1100,7 +1100,7 @@
     },
     "flight.kat_cost.32.tests_per_result": {
       "scope": "Known-answer test cost, 10 runs of 100,000 ticks per period, self-check on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor, not flight hardware.",
+      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: throughput[kat_period=32]",
@@ -1113,7 +1113,7 @@
     },
     "flight.kat_cost.64.cpu": {
       "scope": "Known-answer test cost, 10 runs of 100,000 ticks per period, self-check on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor, not flight hardware.",
+      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: throughput[kat_period=64]",
@@ -1139,7 +1139,7 @@
     },
     "flight.kat_cost.64.tests_per_result": {
       "scope": "Known-answer test cost, 10 runs of 100,000 ticks per period, self-check on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor, not flight hardware.",
+      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: throughput[kat_period=64]",
@@ -1152,7 +1152,7 @@
     },
     "flight.kat_cost.8.cpu": {
       "scope": "Known-answer test cost, 10 runs of 100,000 ticks per period, self-check on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor, not flight hardware.",
+      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: throughput[kat_period=8]",
@@ -1178,7 +1178,7 @@
     },
     "flight.kat_cost.8.tests_per_result": {
       "scope": "Known-answer test cost, 10 runs of 100,000 ticks per period, self-check on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor, not flight hardware.",
+      "conditions": "No faults after the two kills. CPU time of the voter and replicas. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: throughput[kat_period=8]",
@@ -1194,7 +1194,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 400 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1223,7 +1223,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 400 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks, common-mode share 0.05. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks, common-mode share 0.05. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1249,7 +1249,7 @@
     },
     "flight.kat_coverage.corrupt.64.0.05.latency_mean": {
       "scope": "Known-answer test coverage campaign, 400 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks, common-mode share 0.05. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks, common-mode share 0.05. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1262,7 +1262,7 @@
     },
     "flight.kat_coverage.corrupt.64.0.05.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 400 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks, common-mode share 0.05. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks, common-mode share 0.05. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1278,7 +1278,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 400 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks, common-mode share 0.2. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks, common-mode share 0.2. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1304,7 +1304,7 @@
     },
     "flight.kat_coverage.corrupt.64.0.2.latency_mean": {
       "scope": "Known-answer test coverage campaign, 400 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks, common-mode share 0.2. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks, common-mode share 0.2. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1317,7 +1317,7 @@
     },
     "flight.kat_coverage.corrupt.64.0.2.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 400 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks, common-mode share 0.2. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks, common-mode share 0.2. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1330,7 +1330,7 @@
     },
     "flight.kat_coverage.corrupt.64.0.latency_mean": {
       "scope": "Known-answer test coverage campaign, 400 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1343,7 +1343,7 @@
     },
     "flight.kat_coverage.corrupt.64.0.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 400 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1359,7 +1359,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 64 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1385,7 +1385,7 @@
     },
     "flight.kat_coverage.hang.64.latency_mean": {
       "scope": "Known-answer test coverage campaign, 64 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1398,7 +1398,7 @@
     },
     "flight.kat_coverage.hang.64.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 64 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1414,7 +1414,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 256 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 128 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 128 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1440,7 +1440,7 @@
     },
     "flight.kat_coverage.stuck.128.latency_mean": {
       "scope": "Known-answer test coverage campaign, 256 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 128 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 128 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1453,7 +1453,7 @@
     },
     "flight.kat_coverage.stuck.128.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 256 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 128 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 128 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1469,7 +1469,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 256 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 16 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 16 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1495,7 +1495,7 @@
     },
     "flight.kat_coverage.stuck.16.latency_mean": {
       "scope": "Known-answer test coverage campaign, 256 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 16 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 16 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1508,7 +1508,7 @@
     },
     "flight.kat_coverage.stuck.16.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 256 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 16 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 16 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1524,7 +1524,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 256 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 256 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 256 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1550,7 +1550,7 @@
     },
     "flight.kat_coverage.stuck.256.latency_mean": {
       "scope": "Known-answer test coverage campaign, 256 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 256 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 256 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1563,7 +1563,7 @@
     },
     "flight.kat_coverage.stuck.256.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 256 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 256 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 256 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1579,7 +1579,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 256 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 32 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 32 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1605,7 +1605,7 @@
     },
     "flight.kat_coverage.stuck.32.latency_mean": {
       "scope": "Known-answer test coverage campaign, 256 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 32 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 32 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1618,7 +1618,7 @@
     },
     "flight.kat_coverage.stuck.32.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 256 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 32 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 32 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1634,7 +1634,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 256 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1660,7 +1660,7 @@
     },
     "flight.kat_coverage.stuck.64.latency_mean": {
       "scope": "Known-answer test coverage campaign, 256 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1673,7 +1673,7 @@
     },
     "flight.kat_coverage.stuck.64.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 256 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1689,7 +1689,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 256 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 8 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 8 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1715,7 +1715,7 @@
     },
     "flight.kat_coverage.stuck.8.latency_mean": {
       "scope": "Known-answer test coverage campaign, 256 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 8 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 8 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1728,7 +1728,7 @@
     },
     "flight.kat_coverage.stuck.8.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 256 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 8 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 8 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1744,7 +1744,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 128 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 128 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1771,7 +1771,7 @@
     },
     "flight.kat_coverage.stuckbit.acc.128.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 128 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 128 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1784,7 +1784,7 @@
     },
     "flight.kat_coverage.stuckbit.acc.128.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 128 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 128 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1800,7 +1800,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 16 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 16 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1827,7 +1827,7 @@
     },
     "flight.kat_coverage.stuckbit.acc.16.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 16 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 16 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1840,7 +1840,7 @@
     },
     "flight.kat_coverage.stuckbit.acc.16.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 16 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 16 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1856,7 +1856,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 256 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 256 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1883,7 +1883,7 @@
     },
     "flight.kat_coverage.stuckbit.acc.256.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 256 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 256 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1896,7 +1896,7 @@
     },
     "flight.kat_coverage.stuckbit.acc.256.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 256 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 256 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1912,7 +1912,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 32 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 32 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1939,7 +1939,7 @@
     },
     "flight.kat_coverage.stuckbit.acc.32.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 32 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 32 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1952,7 +1952,7 @@
     },
     "flight.kat_coverage.stuckbit.acc.32.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 32 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 32 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1968,7 +1968,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -1995,7 +1995,7 @@
     },
     "flight.kat_coverage.stuckbit.acc.64.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2008,7 +2008,7 @@
     },
     "flight.kat_coverage.stuckbit.acc.64.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2024,7 +2024,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 8 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 8 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2051,7 +2051,7 @@
     },
     "flight.kat_coverage.stuckbit.acc.8.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 8 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 8 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2064,7 +2064,7 @@
     },
     "flight.kat_coverage.stuckbit.acc.8.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 8 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 8 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2080,7 +2080,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 128 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 128 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2107,7 +2107,7 @@
     },
     "flight.kat_coverage.stuckbit.block.128.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 128 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 128 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2120,7 +2120,7 @@
     },
     "flight.kat_coverage.stuckbit.block.128.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 128 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 128 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2136,7 +2136,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 16 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 16 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2163,7 +2163,7 @@
     },
     "flight.kat_coverage.stuckbit.block.16.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 16 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 16 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2176,7 +2176,7 @@
     },
     "flight.kat_coverage.stuckbit.block.16.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 16 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 16 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2192,7 +2192,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 256 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 256 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2219,7 +2219,7 @@
     },
     "flight.kat_coverage.stuckbit.block.256.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 256 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 256 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2232,7 +2232,7 @@
     },
     "flight.kat_coverage.stuckbit.block.256.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 256 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 256 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2248,7 +2248,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 32 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 32 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2275,7 +2275,7 @@
     },
     "flight.kat_coverage.stuckbit.block.32.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 32 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 32 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2288,7 +2288,7 @@
     },
     "flight.kat_coverage.stuckbit.block.32.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 32 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 32 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2304,7 +2304,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2331,7 +2331,7 @@
     },
     "flight.kat_coverage.stuckbit.block.64.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2344,7 +2344,7 @@
     },
     "flight.kat_coverage.stuckbit.block.64.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2360,7 +2360,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 8 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 8 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2387,7 +2387,7 @@
     },
     "flight.kat_coverage.stuckbit.block.8.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 8 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 8 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2400,7 +2400,7 @@
     },
     "flight.kat_coverage.stuckbit.block.8.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 8 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 8 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2416,7 +2416,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 128 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 128 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2443,7 +2443,7 @@
     },
     "flight.kat_coverage.stuckbit.in.128.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 128 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 128 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2456,7 +2456,7 @@
     },
     "flight.kat_coverage.stuckbit.in.128.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 128 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 128 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2472,7 +2472,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 16 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 16 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2499,7 +2499,7 @@
     },
     "flight.kat_coverage.stuckbit.in.16.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 16 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 16 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2512,7 +2512,7 @@
     },
     "flight.kat_coverage.stuckbit.in.16.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 16 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 16 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2528,7 +2528,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 256 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 256 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2555,7 +2555,7 @@
     },
     "flight.kat_coverage.stuckbit.in.256.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 256 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 256 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2568,7 +2568,7 @@
     },
     "flight.kat_coverage.stuckbit.in.256.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 256 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 256 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2584,7 +2584,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 32 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 32 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2611,7 +2611,7 @@
     },
     "flight.kat_coverage.stuckbit.in.32.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 32 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 32 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2624,7 +2624,7 @@
     },
     "flight.kat_coverage.stuckbit.in.32.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 32 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 32 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2640,7 +2640,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2667,7 +2667,7 @@
     },
     "flight.kat_coverage.stuckbit.in.64.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2680,7 +2680,7 @@
     },
     "flight.kat_coverage.stuckbit.in.64.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2696,7 +2696,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 8 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 8 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2723,7 +2723,7 @@
     },
     "flight.kat_coverage.stuckbit.in.8.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 8 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 8 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2736,7 +2736,7 @@
     },
     "flight.kat_coverage.stuckbit.in.8.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 8 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 8 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2752,7 +2752,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 128 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 128 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2779,7 +2779,7 @@
     },
     "flight.kat_coverage.stuckbit.out.128.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 128 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 128 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2792,7 +2792,7 @@
     },
     "flight.kat_coverage.stuckbit.out.128.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 128 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 128 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2808,7 +2808,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 16 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 16 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2835,7 +2835,7 @@
     },
     "flight.kat_coverage.stuckbit.out.16.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 16 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 16 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2848,7 +2848,7 @@
     },
     "flight.kat_coverage.stuckbit.out.16.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 16 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 16 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2864,7 +2864,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 256 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 256 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2891,7 +2891,7 @@
     },
     "flight.kat_coverage.stuckbit.out.256.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 256 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 256 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2904,7 +2904,7 @@
     },
     "flight.kat_coverage.stuckbit.out.256.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 256 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 256 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2920,7 +2920,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 32 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 32 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2947,7 +2947,7 @@
     },
     "flight.kat_coverage.stuckbit.out.32.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 32 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 32 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2960,7 +2960,7 @@
     },
     "flight.kat_coverage.stuckbit.out.32.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 32 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 32 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -2976,7 +2976,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -3003,7 +3003,7 @@
     },
     "flight.kat_coverage.stuckbit.out.64.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -3016,7 +3016,7 @@
     },
     "flight.kat_coverage.stuckbit.out.64.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 64 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 64 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -3032,7 +3032,7 @@
       "format": "pct0",
       "unit": "of injected faults detected",
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 8 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 8 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -3059,7 +3059,7 @@
     },
     "flight.kat_coverage.stuckbit.out.8.latency_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 8 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 8 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
@@ -3072,7 +3072,7 @@
     },
     "flight.kat_coverage.stuckbit.out.8.wrong_mean": {
       "scope": "Known-answer test coverage campaign, 128 faults on the last replica, demo task on Apple M4 (darwin-arm64)",
-      "conditions": "Known-answer test every 8 ticks. General-purpose processor, not flight hardware.",
+      "conditions": "Known-answer test every 8 ticks. General-purpose processor.",
       "source": {
         "repo": "flight",
         "path": "2026-10-11-darwin-arm64-kat.json: summary",
