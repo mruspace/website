@@ -27,7 +27,7 @@ interface RawEntry {
   stats: Stat[];
   /** Replaces the default note under the stats, where the stat is not a cost of reaching the hardware. */
   statNote?: string;
-  /** Replaces "the Linux processor already in the equipment", where not every device at the site runs Linux. */
+  /** Replaces "the processor already in the equipment (a Linux board, for example)", where a use case names its own host. */
   host?: string;
   fails: string[];
   last: string;

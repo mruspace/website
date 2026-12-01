@@ -24,7 +24,7 @@
   "shared": {
     "HW": {
       "q": "Does Mru Field need new hardware?",
-      "a": "No. It is software for the Linux processor you already deploy. It runs beside your control code as three replicas of your task and decides which replica to trust as faults appear. Each replica costs processor time."
+      "a": "No. It is software for the processor you already deploy, such as a Linux board, and we integrate it with your system. It runs beside your control code as three replicas of your task and decides which replica to trust as faults appear. Each replica costs processor time."
     },
     "START": {
       "q": "How do we start?",
@@ -134,7 +134,7 @@
         },
         {
           "q": "Floats are rarely recovered. Why does decay matter?",
-          "a": "Because the last months still produce data. Mru keeps checking results as processors fail, so that data stays trustworthy. It applies where a float carries a Linux processor that can run the task three times."
+          "a": "Because the last months still produce data. Mru keeps checking results as processors fail, so that data stays trustworthy. It applies where the float's processor has room to run the task three times."
         },
         {
           "shared": "START"
@@ -202,7 +202,7 @@
         },
         {
           "q": "Does Mru check results across the fleet?",
-          "a": "No. Mru runs on each vessel's own Linux processor, and each vessel decides alone."
+          "a": "No. Mru runs on each vessel's own processor, and each vessel decides alone."
         },
         {
           "shared": "START"
@@ -629,7 +629,7 @@
       "cap": "A solar-powered stream gauge station above a remote river",
       "hook": "Data matters most from the sites that are hardest to reach.",
       "intro": "Stream gauges, flow meters at diversions and pumps, groundwater wells and water quality stations are spread over wide areas. They run unattended on solar or battery power and report over cellular or satellite links. A station that hangs or sends wrong values can lose months of data before the next visit finds it.",
-      "host": "the Linux telemetry or gateway processor already at the site",
+      "host": "the telemetry or gateway processor already at the site",
       "stats": [],
       "fails": ["compute", "power", "link"],
       "last": "keeps the readings coming",
@@ -645,7 +645,7 @@
         },
         {
           "q": "Does it run on our dataloggers?",
-          "a": "Only where the site has a Linux processor, such as a telemetry gateway or a Linux-based logger. Many dataloggers are microcontrollers without Linux, and Mru Field does not run on those. They keep their own programs."
+          "a": "We fit Mru Field to the equipment at the site. Today it runs on Linux processors, such as a telemetry gateway or a Linux-based logger. Tell us what your loggers run."
         },
         {
           "q": "Does it catch a fouled or drifting sensor?",
