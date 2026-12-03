@@ -33,7 +33,7 @@ export const FOOTER_COLUMNS: { title: string; links: { label: string; href: stri
       { label: 'Deep-sea observatories', href: '/use-cases/deep-sea-observatories/' },
       { label: 'Ocean buoys', href: '/use-cases/ocean-buoys/' },
       { label: 'Offshore wind', href: '/use-cases/offshore-wind/' },
-      { label: 'Polar stations', href: '/use-cases/polar-stations/' },
+      { label: 'Polar and glacier stations', href: '/use-cases/polar-stations/' },
       { label: 'More use cases', href: '/use-cases/' },
     ],
   },
