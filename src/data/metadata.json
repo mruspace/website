@@ -124,10 +124,10 @@
   },
   {
     "url": "https://mru.space/use-cases/polar-stations/",
-    "title": "Polar stations and sensor networks · Mru Field",
-    "description": "Polar stations run through winters with no access. Mru Field keeps the record going as parts fail, until the next season's visit.",
+    "title": "Polar and glacier stations · Mru Field",
+    "description": "Polar and glacier stations run through winters with no access. Mru Field keeps the record going as parts fail, until the next season's visit.",
     "ogTitle": "No access for months of the year",
-    "cardLabel": "Use case · Polar stations",
+    "cardLabel": "Use case · Polar and glacier",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
   },
   {

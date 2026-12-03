@@ -399,18 +399,18 @@
     {
       "slug": "polar-stations",
       "key": "polar",
-      "name": "Polar stations and sensor networks",
-      "kicker": "Research · Polar",
+      "name": "Polar and glacier stations",
+      "kicker": "Research · Polar and glacier",
       "plate": "09",
       "cap": "Summit Station research building on stilts, Greenland ice sheet",
       "hook": "No access for months of the year.",
-      "intro": "Automatic weather stations and sensor networks in Antarctica and the Arctic run through winters when no aircraft can reach them. Parts fail in the cold, and the record has to keep going.",
+      "intro": "Automatic weather stations and sensor networks in Antarctica and the Arctic run through winters when no aircraft can reach them. Crews reach stations on mountain glaciers on foot or by helicopter, often once a year. Parts fail in the cold, and the record has to keep going.",
       "stats": [],
       "fails": ["compute", "power", "link"],
       "last": "keeps the record through winter",
       "fit": {
         "power": "Solar, wind and batteries",
-        "link": "Iridium, or none",
+        "link": "Iridium, radio or none",
         "visit": "Once a season",
         "life": "Years"
       },
@@ -754,7 +754,7 @@
       "items": [
         {
           "slug": "polar-stations",
-          "kicker": "Polar",
+          "kicker": "Polar and glacier",
           "hook": "No access for months of the year."
         },
         {
