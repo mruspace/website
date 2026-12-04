@@ -34,7 +34,7 @@ async function loadFonts() {
 
 const h = (type, style, children) => ({ type, props: { style, children } });
 
-// The mark: ring, orbit at -22 degrees, the M. Geometry from favicon.svg,
+// The mark: ring, orbit at -22 degrees, the M. Geometry from mruspace/brand (mark/),
 // scaled from a 100-unit box to `size` px.
 function mark(size) {
   const k = size / 100;

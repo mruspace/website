@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Mru Aerospace">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="13.4 13.4 73.2 73.2" role="img" aria-label="Mru Aerospace">
+  <!-- The small mark from mruspace/brand (mark/mru-mark-small-*): heavier lines and a larger M, readable at 16 px. -->
   <style>
     .mk { stroke: #16161a; }
-    .fl { fill: #16161a; }
-    text { font-family: "Futura", "Century Gothic", "Avenir Next", sans-serif; font-weight: 500; }
+    .fl { fill: #16161a; stroke: #16161a; }
     @media (prefers-color-scheme: dark) {
       .mk { stroke: #ecece8; }
-      .fl { fill: #ecece8; }
+      .fl { fill: #ecece8; stroke: #ecece8; }
     }
   </style>
-  <circle class="mk" cx="50" cy="50" r="34" fill="none" stroke-width="2.4"/>
-  <ellipse class="mk" cx="50" cy="50" rx="30" ry="14" fill="none" stroke-width="1.4" transform="rotate(-22 50 50)"/>
-  <text class="fl" x="50" y="55.6" text-anchor="middle" font-size="16">M</text>
+  <circle class="mk" cx="50" cy="50" r="34" fill="none" stroke-width="5.2"/>
+  <ellipse class="mk" cx="50" cy="50" rx="30" ry="14" fill="none" stroke-width="3.2" transform="rotate(-22 50 50)"/>
+  <path class="fl" stroke-width="0.8" stroke-linejoin="round" d="M43.306 59.128L44.534 48.222L49.987 57.464L55.466 48.222L56.694 59.128L59.818 59.128L57.360 40.312L49.987 52.472L42.640 40.312L40.182 59.128L43.306 59.128Z"/>
 </svg>
