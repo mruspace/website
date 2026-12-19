@@ -13,7 +13,7 @@ export type Interest = 'field' | 'flight' | 'secure' | 'research' | 'other';
 export const INTERESTS: { id: Interest; label: string }[] = [
   { id: 'field', label: 'Mru Field · Earth' },
   { id: 'flight', label: 'Mru Flight · space' },
-  { id: 'secure', label: 'Mru Secure · audits' },
+  { id: 'secure', label: 'Mru Secure · security' },
   { id: 'research', label: 'Research or partnership' },
   { id: 'other', label: 'Something else' },
 ];
