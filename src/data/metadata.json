@@ -29,7 +29,7 @@
   {
     "url": "https://mru.space/secure/",
     "title": "Mru Secure: security of long-running systems · Mru Aerospace",
-    "description": "We work with organizations to audit and harden complex long-running systems. The audit covers dependencies, containment, observability and code.",
+    "description": "We work with organizations to audit and harden complex long-running systems. We review dependencies, containment, observability and code.",
     "ogTitle": "Mru Secure: security for complex long-running systems",
     "cardLabel": "Service · Earth and space",
     "schema": ["Service", "BreadcrumbList", "FAQPage"]
