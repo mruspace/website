@@ -1,6 +1,6 @@
 import { SITE } from './site';
 
-export type NavId = 'field' | 'usecases' | 'flight' | 'how' | 'research' | 'docs' | 'company' | 'none';
+export type NavId = 'field' | 'usecases' | 'flight' | 'secure' | 'how' | 'research' | 'docs' | 'company' | 'none';
 
 export interface NavItem {
   id: NavId;
@@ -12,6 +12,7 @@ export interface NavItem {
 export const MAIN_NAV: NavItem[] = [
   { id: 'field', label: 'Mru Field', href: '/field/' },
   { id: 'flight', label: 'Mru Flight', href: '/flight/' },
+  { id: 'secure', label: 'Mru Secure', href: '/secure/' },
   { id: 'research', label: 'Research', href: '/research/' },
   { id: 'docs', label: 'Docs', href: `${SITE.docsUrl}/` },
 ];
@@ -23,6 +24,7 @@ export const FOOTER_COLUMNS: { title: string; links: { label: string; href: stri
     links: [
       { label: 'Mru Field', href: '/field/' },
       { label: 'Mru Flight', href: '/flight/' },
+      { label: 'Mru Secure', href: '/secure/' },
       { label: 'Architecture', href: '/architecture/' },
       { label: 'Docs', href: `${SITE.docsUrl}/` },
     ],
