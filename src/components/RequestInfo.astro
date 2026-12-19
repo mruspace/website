@@ -9,8 +9,18 @@ interface Props {
   heading?: string;
   interest?: Interest;
   topic?: string;
+  /** The paragraph under the heading. */
+  intro?: string;
+  /** The hint inside the message box. */
+  placeholder?: string;
 }
-const { heading = 'Tell us what you run.', interest = 'field', topic = '' } = Astro.props;
+const {
+  heading = 'Tell us what you run.',
+  interest = 'field',
+  topic = '',
+  intro = 'Tell us about the hardware, where it is, and what you need. We will tell you plainly whether Mru fits, including when it does not.',
+  placeholder = 'Hardware, location, how long it must run unattended, and what happens today when part of it fails.',
+} = Astro.props;
 const page = new URL(Astro.url.pathname, SITE.url).href;
 ---
 
@@ -24,10 +34,7 @@ const page = new URL(Astro.url.pathname, SITE.url).href;
         <h2 id="req-h" class="h2">
           {heading}
         </h2>
-        <p class="soft">
-          Tell us about the hardware, where it is, and what you need. We will tell you plainly whether Mru fits,
-          including when it does not.
-        </p>
+        <p class="soft">{intro}</p>
         <ul class="sig-list small">
           <li>We'll review your setup.</li>
           <li>We'll respond in one business day.</li>
@@ -125,7 +132,7 @@ const page = new URL(Astro.url.pathname, SITE.url).href;
               rows="5"
               maxlength={LIMITS.message}
               aria-describedby="req-err-message"
-              placeholder="Hardware, location, how long it must run unattended, and what happens today when part of it fails."
+              placeholder={placeholder}
             ></textarea>
             <span class="field-error" id="req-err-message" hidden></span>
           </label>

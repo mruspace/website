@@ -27,6 +27,14 @@
     "schema": ["SoftwareApplication", "BreadcrumbList", "FAQPage"]
   },
   {
+    "url": "https://mru.space/secure/",
+    "title": "Mru Secure: audits of long-running systems · Mru Aerospace",
+    "description": "We work with organizations to audit and harden critical long-running systems. The audit covers dependencies, containment, observability and code.",
+    "ogTitle": "Mru Secure: audits for critical long-running systems",
+    "cardLabel": "Service · Earth and space",
+    "schema": ["Service", "BreadcrumbList", "FAQPage"]
+  },
+  {
     "url": "https://mru.space/architecture/",
     "title": "Mru architecture: the shrinking quorum · Mru Aerospace",
     "description": "Why triple redundancy stops at the second failure, how a shrinking quorum continues on what is left, and the six-layer architecture from the whitepaper.",
