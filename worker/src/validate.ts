@@ -5,7 +5,7 @@ export const LIMITS = { name: 200, organisation: 200, message: 5000, email: 254,
 export const INTERESTS = {
   field: 'Mru Field · Earth',
   flight: 'Mru Flight · space',
-  secure: 'Mru Secure · audits',
+  secure: 'Mru Secure · security',
   research: 'Research or partnership',
   other: 'Something else',
 } as const;

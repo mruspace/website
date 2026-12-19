@@ -6,7 +6,7 @@
     "lengthExempt": true,
     "ogTitle": "Mru Aerospace",
     "cardTitle": "Systems that still run a thousand years after we're gone",
-    "ogDescription": "Mru is software for systems that cannot be easily maintained or repaired: ocean observatories, offshore and remote sites, spacecraft. When processors fail, it keeps delivering checked results with the ones left, instead of stopping.",
+    "ogDescription": "Mru makes software that keeps complex systems on Earth and in space operating as components degrade or fail.",
     "cardLabel": "Mru",
     "schema": ["Organization", "WebSite"]
   },
@@ -28,9 +28,9 @@
   },
   {
     "url": "https://mru.space/secure/",
-    "title": "Mru Secure: audits of long-running systems · Mru Aerospace",
+    "title": "Mru Secure: security of long-running systems · Mru Aerospace",
     "description": "We work with organizations to audit and harden critical long-running systems. The audit covers dependencies, containment, observability and code.",
-    "ogTitle": "Mru Secure: audits for critical long-running systems",
+    "ogTitle": "Mru Secure: security for critical long-running systems",
     "cardLabel": "Service · Earth and space",
     "schema": ["Service", "BreadcrumbList", "FAQPage"]
   },
@@ -271,7 +271,7 @@
   {
     "url": "https://mru.space/company/",
     "title": "About Mru · Mru Aerospace",
-    "description": "Mru builds fault-tolerant software for systems that cannot be easily maintained or repaired, on Earth and in orbit. Open research, from Horta, Azores.",
+    "description": "Mru makes software that keeps complex systems on Earth and in space operating as components degrade or fail. Open research, from Horta, Azores.",
     "ogTitle": "About Mru",
     "cardLabel": "Company",
     "schema": ["AboutPage", "Organization", "Person"]

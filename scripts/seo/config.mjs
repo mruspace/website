@@ -24,7 +24,7 @@ export default {
   ],
   title: 'Mru',
   summary:
-    'Mru is fault-tolerant software for systems that cannot be easily maintained or repaired: ocean observatories, offshore and remote sites, spacecraft. When processors fail, it keeps delivering checked results on the ones left. The decision core is open source.',
+    'Mru makes software that keeps complex systems on Earth and in space operating as components degrade or fail. The decision core is open source.',
   intro:
     'Two products share one open core: Mru Field for hard-to-reach systems on Earth, and Mru Flight for spacecraft. Mru Secure is a service across both: audits and hardening of critical long-running systems. Dusk and Mru 2049 are research. Every number on the site has a source; limits are stated next to claims. Contact: contact@mru.space or https://mru.space/contact/.',
   sections: [

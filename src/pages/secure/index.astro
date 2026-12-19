@@ -10,20 +10,12 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Mru Secure' }];
 const plate = photo('06');
 const faq = [
   {
-    q: 'Who does the work?',
-    a: 'Will Binns, the founder of Mru. He led teams at Coinbase. Today Mru Secure is a service that he delivers.',
-  },
-  {
     q: 'Do we need Mru Field or Mru Flight?',
-    a: 'No. The audit works on the system you run today. Mru Field and Mru Flight are products for fault tolerance, on Earth and in space. Mru Secure is a service across both.',
+    a: 'No. We work on the system you run today.',
   },
   {
     q: 'What access do you need?',
-    a: 'A description of the system and read access to the code and configuration in scope. The audit changes nothing on a running system.',
-  },
-  {
-    q: 'What do we get at the end?',
-    a: 'A report with every finding ranked by severity, each with a fix. After your team makes the fixes, we review them. The report states what we examined and what we found.',
+    a: 'A description of the system and read access to the code and configuration in scope. We change nothing on a running system.',
   },
   {
     q: 'Is this a compliance audit or a certification?',
@@ -50,7 +42,7 @@ const faq = [
     interest: 'secure',
     heading: 'Tell us what you run, and what you need to trust.',
     intro:
-      'Tell us about the system, where it runs, and what you need to trust. We will tell you plainly whether an audit fits, including when it does not.',
+      'Tell us about the system, where it runs, and what you need to trust. We will tell you plainly whether Mru Secure fits, including when it does not.',
     placeholder: 'The system, where it runs, how long it must run, and what you need to trust.',
   }}
 >
@@ -59,15 +51,12 @@ const faq = [
     <div class="hero-grid" style="margin-top: 40px">
       <div class="stack-m">
         <span class="eyebrow">Mru Secure · Earth and space</span>
-        <h1 class="h1">Mru Secure: audits for critical long-running systems.</h1>
+        <h1 class="h1">Mru Secure: security for critical long-running systems.</h1>
       </div>
       <div class="stack-m">
         <p class="lede">
           We work with organizations to audit and harden critical long-running systems. The work answers one question.
           Can you trust what a system reports and runs, for decades?
-        </p>
-        <p class="soft small">
-          Today Mru Secure is a service. Will Binns, the founder of Mru, does the work. He led teams at Coinbase.
         </p>
         <div class="row">
           <a class="btn" href="#request">
@@ -152,7 +141,7 @@ const faq = [
         <p class="eyebrow">Also in scope</p>
         <h2 class="h2">Six more parts of a system that runs for decades.</h2>
       </div>
-      <p class="lede">The audit examines each one. Hardening work can follow on any of them.</p>
+      <p class="lede">We can examine each one. Hardening work can follow on any of them.</p>
     </div>
     <div class="cards" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr))">
       <div class="note">
@@ -219,9 +208,9 @@ const faq = [
     <div class="split">
       <div class="stack-m">
         <p class="eyebrow">Requirements and scope</p>
-        <h2 class="h2">What we need from you, and what is out of scope.</h2>
+        <h2 class="h2">What we can cover</h2>
       </div>
-      <p class="lede">The audit works on the system you run today. It needs neither Mru Field nor Mru Flight.</p>
+      <p class="lede">We audit what&#39;s running in your environment today to harden it for tomorrow.</p>
     </div>
     <div class="tbl-box" tabindex="0">
       <table class="tbl">
@@ -235,24 +224,15 @@ const faq = [
           </tr>
           <tr>
             <td>Access</td>
-            <td>The audit reads. It changes nothing on a running system.</td>
+            <td>We change nothing on a running system.</td>
           </tr>
           <tr>
             <td>Confidentiality</td>
-            <td>A mutual NDA comes first. The report goes to you only.</td>
+            <td>We work with you to keep the work confidential. What we see and what we find stay with you.</td>
           </tr>
           <tr>
-            <td>Who does the work</td>
-            <td>
-              <a href="/company/#founder">Will Binns</a>, the founder of Mru. Led teams at Coinbase.
-            </td>
-          </tr>
-          <tr>
-            <td>The report</td>
-            <td>
-              What we examined and what we found, in the scope agreed. Findings are ranked by severity and each has a
-              fix.
-            </td>
+            <td>We report</td>
+            <td>Findings are ranked by severity and each has a fix.</td>
           </tr>
           <tr>
             <td>With Mru Field</td>
@@ -270,10 +250,6 @@ const faq = [
               The decision core of <a href="/flight/">Mru Flight</a> is small, has no dependencies and is checked with
               the Kani model checker.
             </td>
-          </tr>
-          <tr>
-            <td>Out of scope</td>
-            <td>Office IT security, compliance programs and certification.</td>
           </tr>
         </tbody>
       </table>
