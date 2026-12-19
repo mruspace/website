@@ -111,6 +111,12 @@ describe('valid requests', () => {
     expect(last().subject).toBe('Request information: Research or partnership · Ada Ops');
     expect(last().text).toContain('Research or partnership');
   });
+
+  it('accepts the Mru Secure interest', async () => {
+    const res = await worker.fetch(post(form({ interest: 'secure' })), testEnv());
+    expect(res.status).toBe(200);
+    expect(last().subject).toContain('Request information: Mru Secure · audits');
+  });
 });
 
 describe('spam', () => {

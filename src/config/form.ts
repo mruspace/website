@@ -8,11 +8,12 @@ export const FORM = {
   turnstileSiteKey: '0x4AAAAAAFSTnXowuNbrNuJ8',
 } as const;
 
-export type Interest = 'field' | 'flight' | 'research' | 'other';
+export type Interest = 'field' | 'flight' | 'secure' | 'research' | 'other';
 
 export const INTERESTS: { id: Interest; label: string }[] = [
   { id: 'field', label: 'Mru Field · Earth' },
   { id: 'flight', label: 'Mru Flight · space' },
+  { id: 'secure', label: 'Mru Secure · audits' },
   { id: 'research', label: 'Research or partnership' },
   { id: 'other', label: 'Something else' },
 ];
