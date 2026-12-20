@@ -226,7 +226,7 @@ html.js .quorum-fallback {
   }
 }
 
-/* Home hero: from 921 px the header's Get in touch is on screen, so the hero
+/* Hero (home, Field, Flight, Secure): from 921 px the header's Get in touch is on screen, so the hero
    drops its own. The width matches the header's: below it, the header button
    is in the menu. */
 @container (min-width: 921px) {
