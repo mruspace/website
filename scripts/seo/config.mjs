@@ -26,7 +26,7 @@ export default {
   summary:
     'Mru keeps complex systems on Earth and in space operating as components degrade or fail. The decision core is open source.',
   intro:
-    'Two products share one open core: Mru Field for hard-to-reach systems on Earth, and Mru Flight for spacecraft. Mru Secure is the security service for complex long-running systems. Dusk and Mru 2049 are research. Every number on the site has a source; limits are stated next to claims. Contact: contact@mru.space or https://mru.space/contact/.',
+    'Two products share one open core: Mru Field for hard-to-reach systems on Earth, and Mru Flight for spacecraft. Mru Secure is the cybersecurity service for complex long-running systems. Dusk and Mru 2049 are research. Every number on the site has a source; limits are stated next to claims. Contact: contact@mru.space or https://mru.space/contact/.',
   sections: [
     { title: 'Products', match: (p) => ['/', '/field/', '/flight/', '/secure/', '/architecture/'].includes(p) },
     { title: 'Use cases', match: (p) => p.startsWith('/use-cases/') },

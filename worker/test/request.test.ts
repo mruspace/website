@@ -115,7 +115,7 @@ describe('valid requests', () => {
   it('accepts the Mru Secure interest', async () => {
     const res = await worker.fetch(post(form({ interest: 'secure' })), testEnv());
     expect(res.status).toBe(200);
-    expect(last().subject).toContain('Request information: Mru Secure · security');
+    expect(last().subject).toContain('Request information: Mru Secure · cybersecurity');
   });
 });
 

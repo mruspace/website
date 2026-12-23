@@ -2,7 +2,7 @@
   "tagline": "Systems that still run a thousand years after we're gone.",
   "paragraphs": [
     "Mru keeps complex systems on Earth and in space operating as components degrade or fail. When a processor fails and no one can replace it, Mru steps down from voting on three replicas to comparing two, then to one replica that checks its own work, so the system keeps doing useful work on the hardware that is left.",
-    "Mru Flight is the version for spacecraft. Mru Field is the version for equipment on Earth that nobody can reach in time, such as deep-ocean sensors. Mru Secure is the security service for long-running systems."
+    "Mru Flight is the version for spacecraft. Mru Field is the version for equipment on Earth that nobody can reach in time, such as deep-ocean sensors. Mru Secure is the cybersecurity service for long-running systems."
   ],
   "status": {
     "label": "Status · flown four times in orbit",
