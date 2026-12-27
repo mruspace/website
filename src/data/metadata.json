@@ -45,31 +45,31 @@
   {
     "url": "https://mru.space/use-cases/",
     "title": "Use cases for Mru Field · Mru Aerospace",
-    "description": "Eighteen settings where equipment has a processor with room for Mru, runs unattended for months, and a repair visit is slow or costly. Ocean settings first.",
-    "ogTitle": "Where Mru Field applies",
+    "description": "Mru Field is for equipment that runs unattended for months or longer, where a repair visit is slow, costly or impossible. See 18 settings, from buoys to rail.",
+    "ogTitle": "Where Mru Field fits",
     "cardLabel": "Use cases",
     "schema": ["CollectionPage", "BreadcrumbList"]
   },
   {
     "url": "https://mru.space/use-cases/deep-sea-observatories/",
     "title": "Deep-sea observatories · Mru Field",
-    "description": "Seafloor nodes run on batteries or cable with about one ship visit a year. Mru Field keeps them delivering checked data as processors fail between visits.",
-    "ogTitle": "Batteries, a cable, and one service visit a year",
+    "description": "Seafloor nodes run on batteries or a cable with about one ship visit a year. Mru Field keeps them delivering checked data between visits as replicas fail.",
+    "ogTitle": "On batteries or a cable, with about one service visit a year",
     "cardLabel": "Use case · Deep-sea observatories",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
   },
   {
     "url": "https://mru.space/use-cases/ocean-buoys/",
     "title": "Ocean buoys and moorings · Mru Field",
-    "description": "Moored buoys run for years on solar power and a satellite link. Mru Field keeps the logger delivering checked data after a processor fails at sea.",
-    "ogTitle": "Years at sea between services",
+    "description": "Moored buoys run for years on solar power and a satellite link. Mru Field keeps the logger delivering checked data as replicas of its task fail.",
+    "ogTitle": "Months to years at sea between services",
     "cardLabel": "Use case · Ocean buoys",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
   },
   {
     "url": "https://mru.space/use-cases/profiling-floats/",
     "title": "Profiling floats and gliders · Mru Field",
-    "description": "Argo needs about 600 new floats a year. Where a float's processor has room for it, Mru Field keeps its last months of data checked as its software fails.",
+    "description": "Argo needs about 600 new floats a year. Where a float's processor has room to run a task three times, Mru Field checks each result before it is delivered.",
     "ogTitle": "Deployed once, rarely recovered",
     "cardLabel": "Use case · Floats and gliders",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
@@ -77,7 +77,7 @@
   {
     "url": "https://mru.space/use-cases/auv/",
     "title": "Autonomous underwater vehicles · Mru Field",
-    "description": "AUVs work out of contact with finite power and no way to swap a board. Mru Field decides which processor to trust so the mission continues.",
+    "description": "AUVs run out of contact for hours to months, with no way to swap a board. Mru Field keeps an onboard task giving checked results as replicas fail.",
     "ogTitle": "Out of contact, with no way to swap a board",
     "cardLabel": "Use case · AUVs",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
@@ -85,7 +85,7 @@
   {
     "url": "https://mru.space/use-cases/uncrewed-surface-vessels/",
     "title": "Uncrewed surface vessels · Mru Field",
-    "description": "Uncrewed vessels spend months at sea, piloted from shore over a satellite link. Mru Field keeps their logging and checks working as processors fail.",
+    "description": "Uncrewed vessels spend months at sea, piloted from shore over a satellite link. Mru Field keeps their logging and health checks running as replicas fail.",
     "ogTitle": "Months at sea, run from a desk on shore",
     "cardLabel": "Use case · Surface vessels",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
@@ -93,7 +93,7 @@
   {
     "url": "https://mru.space/use-cases/offshore-wind/",
     "title": "Offshore wind · Mru Field",
-    "description": "Every offshore repair needs a vessel, a crew and a weather window. Mru Field keeps monitoring and control systems working until the next one.",
+    "description": "Every offshore repair needs a vessel, a crew and a weather window. Mru Field keeps monitoring and control tasks giving checked results between visits.",
     "ogTitle": "Every repair needs a vessel and a weather window",
     "cardLabel": "Use case · Offshore wind",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
@@ -101,23 +101,23 @@
   {
     "url": "https://mru.space/use-cases/remote-energy/",
     "title": "Remote energy and grid equipment · Mru Field",
-    "description": "Large transformers take up to 4 years to replace, and sites are far from crews. Mru Field keeps the systems that watch them working as parts fail.",
-    "ogTitle": "Replacement parts take years",
+    "description": "Large transformers take up to 4 years to replace, and sites are far from crews. Mru Field keeps site monitoring giving checked results between visits.",
+    "ogTitle": "Up to 4 years for a new transformer",
     "cardLabel": "Use case · Remote energy",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
   },
   {
     "url": "https://mru.space/use-cases/remote-telecom/",
     "title": "Remote telecom sites · Mru Field",
-    "description": "Relay and cell sites are placed for coverage, not access. Mru Field keeps site controllers reporting after a processor fails, without a truck roll.",
-    "ogTitle": "Sites placed for coverage, not for access",
+    "description": "A fault at a relay or cell site can need a truck or a helicopter. Mru Field keeps the site controller's task reporting as replicas fail.",
+    "ogTitle": "Sites placed for coverage, often hard to reach",
     "cardLabel": "Use case · Remote telecom",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
   },
   {
     "url": "https://mru.space/use-cases/unstaffed-data-centers/",
     "title": "Unstaffed data centers · Mru Field",
-    "description": "Data centers now go to the seabed and remote sites, far from staff. Mru Field keeps their control tasks giving checked results as servers fail.",
+    "description": "Data centers now go to the seabed and remote sites, far from staff. Mru Field keeps their control tasks giving checked results as replicas fail.",
     "ogTitle": "Built where power and cooling are cheap",
     "cardLabel": "Use case · Data centers",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
@@ -125,7 +125,7 @@
   {
     "url": "https://mru.space/use-cases/satellite-iot/",
     "title": "Satellite-linked remote devices · Mru Field",
-    "description": "Devices on satellite links run on small power budgets and links measured in bytes. Mru Field decides on the device and sends only checked results.",
+    "description": "Satellite-linked devices have small power budgets and send a few bytes per message. Mru Field checks each result on the device before it is sent.",
     "ogTitle": "Small power budgets, links measured in bytes",
     "cardLabel": "Use case · Satellite IoT",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
@@ -133,7 +133,7 @@
   {
     "url": "https://mru.space/use-cases/polar-stations/",
     "title": "Polar and glacier stations · Mru Field",
-    "description": "Polar and glacier stations run through winters with no access. Mru Field keeps the record going as parts fail, until the next season's visit.",
+    "description": "Polar and glacier stations run through winters with no access. Mru Field keeps a station's task giving checked results between one season's visit and the next.",
     "ogTitle": "No access for months of the year",
     "cardLabel": "Use case · Polar and glacier",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
@@ -141,23 +141,23 @@
   {
     "url": "https://mru.space/use-cases/nuclear-monitoring/",
     "title": "Nuclear facility monitoring · Mru Field",
-    "description": "Access is limited by dose and parts age under radiation. Mru Field keeps non-safety monitoring systems reporting as they degrade.",
-    "ogTitle": "Access limited by dose",
+    "description": "Dose limits who can reach monitoring equipment and for how long. Mru Field keeps non-safety monitoring giving checked results between visits.",
+    "ogTitle": "Monitoring where dose limits access",
     "cardLabel": "Use case · Nuclear monitoring",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
   },
   {
     "url": "https://mru.space/use-cases/nuclear-waste/",
     "title": "Nuclear-waste repositories · Mru Field",
-    "description": "Repository monitoring must run for decades, then far longer. Mru Field is software designed for that gap, tested in simulation and published openly.",
-    "ogTitle": "Monitoring for decades, then far longer",
+    "description": "Repository monitoring runs for decades before closure, with restricted access. Mru Field is designed for long unattended service and checks each result.",
+    "ogTitle": "Monitoring for decades before closure",
     "cardLabel": "Use case · Repositories",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
   },
   {
     "url": "https://mru.space/use-cases/long-term-archives/",
     "title": "Long-term archives · Mru Field",
-    "description": "Storage decays faster than records must last. Knowledge triage, from the whitepaper, would choose what to keep.",
+    "description": "Records have to outlast the storage that holds them. Mru Field checks the results that an archive's own systems compute.",
     "ogTitle": "Storage decays faster than the records must last",
     "cardLabel": "Use case · Archives",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
@@ -165,15 +165,15 @@
   {
     "url": "https://mru.space/use-cases/volcano-seismic/",
     "title": "Volcano and seismic stations · Mru Field",
-    "description": "Remote stations on solar power matter most when access is hardest. Mru Field keeps them recording as processors fail between visits.",
-    "ogTitle": "Stations matter most when access is hardest",
+    "description": "Volcano and seismic stations run on solar power, often far from roads. Mru Field keeps their tasks giving checked results between visits.",
+    "ogTitle": "Remote stations, weeks to months between visits",
     "cardLabel": "Use case · Volcano and seismic",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
   },
   {
     "url": "https://mru.space/use-cases/pipelines/",
     "title": "Pipelines · Mru Field",
-    "description": "Hundreds of kilometers of remote valve and monitoring stations. Mru Field keeps their systems trustworthy as they fail, between patrols.",
+    "description": "Valve stations and monitoring points sit along hundreds of kilometers of pipeline. Mru Field checks the results they report between visits.",
     "ogTitle": "Hundreds of kilometers of remote stations",
     "cardLabel": "Use case · Pipelines",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
@@ -181,7 +181,7 @@
   {
     "url": "https://mru.space/use-cases/rail-trackside/",
     "title": "Rail trackside equipment · Mru Field",
-    "description": "Trackside condition monitoring sits far from depots and is serviced in short windows. Mru Field keeps it reporting as processors fail.",
+    "description": "Trackside condition monitoring sits far from depots and is serviced in short windows. Mru Field keeps it reporting checked results as replicas fail.",
     "ogTitle": "Far from depots, serviced in short windows",
     "cardLabel": "Use case · Rail trackside",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
@@ -189,8 +189,8 @@
   {
     "url": "https://mru.space/use-cases/water-monitoring-networks/",
     "title": "Water monitoring networks · Mru Field",
-    "description": "Stream gauges, flow meters, wells and water quality stations run unattended over wide areas. Mru Field keeps them reporting as processors fail.",
-    "ogTitle": "Data matters most from the hardest sites to reach",
+    "description": "Stream gauges, flow meters, wells and water quality stations run unattended over wide areas. Mru Field keeps them reporting as replicas fail.",
+    "ogTitle": "Small sites with weeks to months between visits",
     "cardLabel": "Use case · Water",
     "schema": ["Service", "FAQPage", "BreadcrumbList"]
   },

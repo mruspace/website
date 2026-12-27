@@ -1,30 +1,30 @@
 {
   "failures": {
     "compute": {
-      "t": "Parts fail one by one",
-      "d": "Radiation, heat and age take out processors and memory. Nothing is replaced until the next visit."
+      "t": "Faults wait for the next visit",
+      "d": "A process can crash, hang or give a wrong result. It can stay that way until somebody reaches the site."
     },
     "memory": {
-      "t": "Stored data decays",
-      "d": "Flash wears out and bits flip. Logs and settings drift unless something checks them."
+      "t": "Memory and storage wear out",
+      "d": "Flash wears out and bits flip. One flipped bit can change a result and raise no alarm."
     },
     "alone": {
-      "t": "No one to ask",
-      "d": "When two processors disagree, there is no operator to say which one is right."
+      "t": "Nobody on site to ask",
+      "d": "When two results disagree, nobody on site can say which one is right."
     },
     "link": {
       "t": "The link is thin",
-      "d": "Bytes per message, or nothing until the next window. Problems have to be solved on site."
+      "d": "Some links carry a few bytes per message or open only in set windows. The system has to handle most faults itself."
     },
     "power": {
       "t": "Power runs down",
-      "d": "Batteries fade and panels foul. The system has to do less and keep the important part going."
+      "d": "Batteries lose charge and capacity over time. The system has less power for the same work."
     }
   },
   "shared": {
     "HW": {
       "q": "Does Mru Field need new hardware?",
-      "a": "No. It is software for the processor you already deploy, such as a Linux board, and we integrate it with your system. It runs beside your control code as three replicas of your task and decides which replica to trust as faults appear. Each replica costs processor time."
+      "a": "No. We integrate Mru Field with the system you already run, on the processor you already deploy, such as a Linux board. It runs three replicas of your task beside your control code and delivers only results it has checked. Each replica costs processor time."
     },
     "START": {
       "q": "How do we start?",
@@ -39,8 +39,8 @@
       "kicker": "Ocean · Seafloor",
       "plate": "01",
       "cap": "TEMPO deep-sea observatory module on a hydrothermal vent",
-      "hook": "Batteries, a cable, and one service visit a year.",
-      "intro": "Seafloor observatories run science nodes on batteries and cables, far below anyone's reach. When a system fails between visits, the data stops until the next ship.",
+      "hook": "On batteries or a cable, with about one service visit a year.",
+      "intro": "Seafloor observatories run science nodes on batteries or a cable. When a system fails between visits, the data stops until the next ship comes.",
       "stats": [
         {
           "v": "1",
@@ -78,11 +78,11 @@
       "kicker": "Ocean · Surface",
       "plate": "02",
       "cap": "Air-sea interaction spar buoy deployed in rough open ocean",
-      "hook": "Years at sea between services, on solar power and a satellite link.",
-      "intro": "Moored buoys measure the ocean for years at a time, in some of the hardest places on Earth. A failed logger leaves a gap in a record that can never be filled.",
+      "hook": "Months to years at sea between services, on solar power and a satellite link.",
+      "intro": "Moored buoys measure the ocean for years at a time. When a logger fails, the record has a gap that nobody can fill later.",
       "stats": [],
       "fails": ["compute", "link", "power"],
-      "last": "keeps the record going",
+      "last": "keeps recording",
       "fit": {
         "power": "Solar and batteries",
         "link": "Iridium or cellular",
@@ -95,7 +95,7 @@
         },
         {
           "q": "Can it run on a buoy's power budget?",
-          "a": "Each extra processor draws power, and self-check on the last one doubles its compute. The first step models your power budget with your hardware."
+          "a": "Each replica costs processor time, which draws power. We first model your power budget with your hardware."
         },
         {
           "shared": "START"
@@ -110,18 +110,19 @@
       "kicker": "Ocean · Autonomous",
       "plate": "03",
       "cap": "Argo Arvor profiling float drifting at the sea surface",
-      "hook": "Deployed once, rarely recovered. The battery limits the mission, and faults often end it sooner.",
-      "intro": "Profiling floats dive and surface on their own for years. Many stop early, before their batteries run out. Gliders fly for months between recoveries. Every extra month of good data counts.",
+      "hook": "Deployed once and rarely recovered. The battery limits the mission.",
+      "intro": "Profiling floats dive and surface on their own for years. Many stop early, before their batteries run out. Gliders fly for months between recoveries.",
       "stats": [
         {
           "v": "600",
           "u": "/ year",
-          "l": "New Argo floats needed each year to hold the array, at about $20,000 each, about double once deployed. Batteries set a float's life at 3 to 5 years.",
+          "l": "New Argo floats needed each year to hold the array. A float costs about $20,000, or about double with deployment, data handling and operations. Batteries set its life at 3 to 5 years.",
           "src": "Argo Program FAQ"
         }
       ],
+      "statNote": "The figures show what it takes to keep the Argo array at full size.",
       "fails": ["power", "compute", "link"],
-      "last": "keeps profiling until the battery ends",
+      "last": "keeps giving checked data",
       "fit": {
         "power": "Batteries only",
         "link": "Iridium, at the surface",
@@ -133,8 +134,8 @@
           "shared": "HW"
         },
         {
-          "q": "Floats are rarely recovered. Why does decay matter?",
-          "a": "Because the last months still produce data. Mru keeps checking results as processors fail, so that data stays trustworthy. It applies where the float's processor has room to run the task three times."
+          "q": "Floats are rarely recovered. Why do late faults matter?",
+          "a": "The last months still produce data. Mru Field keeps checking results as replicas fail, so you can trust that data. It applies where the float's processor has room to run the task three times."
         },
         {
           "shared": "START"
@@ -150,10 +151,10 @@
       "plate": "04",
       "cap": "MARUM-SEAL autonomous underwater vehicle craned off a research ship",
       "hook": "Out of contact for hours to months, with no way to swap a board.",
-      "intro": "An AUV works with finite power, aging hardware and almost no communication until it surfaces. The whitepaper names it as one of the closest cousins of a deep-space probe.",
+      "intro": "An AUV works with finite power, aging hardware and almost no communication until it surfaces. The whitepaper says that AUVs share these constraints with an interstellar probe, on shorter timescales.",
       "stats": [],
       "fails": ["alone", "link", "compute"],
-      "last": "brings the mission home",
+      "last": "keeps running until the vehicle surfaces",
       "fit": {
         "power": "Batteries",
         "link": "Acoustic, or none until it surfaces",
@@ -166,7 +167,7 @@
         },
         {
           "q": "Does it replace our autonomy stack?",
-          "a": "No. It sits underneath. It decides which processor to trust, so your autonomy keeps running when one of them fails."
+          "a": "No. Your autonomy stack stays as it is. We integrate Mru Field with it, and Mru Field checks the results of the task you choose."
         },
         {
           "shared": "START"
@@ -182,10 +183,10 @@
       "plate": "22",
       "cap": "A wave glider deployed in Alaskan waters",
       "hook": "Months at sea, run from a desk on shore.",
-      "intro": "Uncrewed surface vessels sail on wind, waves and sunlight, with no one on board. Operators pilot them from shore over a satellite link. When a processor fails at sea, the fault stays until the vessel comes back to port.",
+      "intro": "Uncrewed surface vessels sail on wind, waves and sunlight, with no one on board. Operators pilot them from shore over a satellite link. A fault in an onboard task can stay until the vessel comes back to port.",
       "stats": [],
       "fails": ["compute", "power", "memory"],
-      "last": "keeps the sensors logging until the vessel comes home",
+      "last": "keeps logging until the vessel is back in port",
       "fit": {
         "power": "Solar, wind or waves, with batteries",
         "link": "Satellite, from shore",
@@ -198,11 +199,11 @@
         },
         {
           "q": "Which tasks would Mru run?",
-          "a": "The tasks whose results the vessel acts on or sends home: sensor logging, health checks and the decisions it makes between contacts with shore. Your piloting software stays the same."
+          "a": "Mru Field runs tasks whose results the vessel acts on or sends home, such as sensor logging, health checks and decisions between contacts with shore. Your piloting software stays the same."
         },
         {
           "q": "Does Mru check results across the fleet?",
-          "a": "No. Mru runs on each vessel's own processor, and each vessel decides alone."
+          "a": "No. Mru Field runs on each vessel's own processor and checks only that vessel's results."
         },
         {
           "shared": "START"
@@ -218,20 +219,20 @@
       "plate": "05",
       "cap": "Heavy seas break around Block Island Wind Farm turbines",
       "hook": "Every repair needs a vessel, a crew and a weather window.",
-      "intro": "Turbines, substations and met masts carry controllers and sensors far from shore. Every failure that needs a person means a vessel, a crew and the right weather.",
+      "intro": "Turbines, substations and met masts carry controllers and sensors far from shore. When a monitoring task fails, the site goes without it until a crew can get there.",
       "stats": [
         {
           "v": "$40k",
           "u": "/ day",
-          "l": "About the charter day rate for a service operation vessel, excluding fuel. This is the cost of reaching the hardware, not a cost Mru removes.",
+          "l": "About the charter day rate for a service operation vessel, excluding fuel. This is the cost of reaching the hardware.",
           "src": "£30k · BVG Associates, Guide to a Floating Offshore Wind Farm"
         }
       ],
       "fails": ["compute", "alone", "memory"],
-      "last": "keeps monitoring until the next window",
+      "last": "keeps monitoring until the next weather window",
       "fit": {
         "power": "Grid, with backup",
-        "link": "Fibre or radio",
+        "link": "Fiber or radio",
         "visit": "Weather-limited",
         "life": "Decades"
       },
@@ -256,18 +257,19 @@
       "kicker": "Energy · Grid",
       "plate": "06",
       "cap": "Glen Canyon high-voltage substation on a sandstone cliff, Arizona",
-      "hook": "Replacement parts take years. Sites are far from crews.",
-      "intro": "Remote substations, solar sites and microgrids run on equipment that is slow to replace and far from crews. The systems that watch them should outlast the wait.",
+      "hook": "A large transformer can take up to 4 years to replace, and crews are far away.",
+      "intro": "Remote substations, solar sites and microgrids run on equipment that is slow to replace. The systems that monitor it have to keep working while a site waits for parts.",
       "stats": [
         {
           "v": "4",
           "u": "years",
-          "l": "Up to this long to get a large power transformer. Lead times almost doubled since 2021.",
+          "l": "It can take up to this long to get a large power transformer. Lead times have almost doubled since 2021.",
           "src": "IEA, 2025"
         }
       ],
+      "statNote": "The figure is the wait for a new transformer. Mru Field runs on the systems that monitor the site.",
       "fails": ["compute", "alone", "link"],
-      "last": "keeps watching the site",
+      "last": "keeps monitoring the site",
       "fit": {
         "power": "On site",
         "link": "Cellular, radio or satellite",
@@ -280,7 +282,7 @@
         },
         {
           "q": "Does it touch protection relays?",
-          "a": "No. It runs on monitoring and control systems, not on certified protection."
+          "a": "No. Mru Field runs on monitoring and control systems. Protection relays keep their own certification."
         },
         {
           "shared": "START"
@@ -295,8 +297,8 @@
       "kicker": "Infrastructure · Telecom",
       "plate": "07",
       "cap": "Microwave relay tower on Crowsnest Ridge, Canadian Rockies",
-      "hook": "Sites placed for coverage, not for access.",
-      "intro": "Relay and cell sites sit where coverage is needed, not where technicians live. A failed controller can mean a truck roll, or a helicopter.",
+      "hook": "Sites placed for coverage, often hard to reach.",
+      "intro": "When a controller at a relay or cell site fails, a technician has to get there. That can mean a truck roll or a helicopter.",
       "stats": [],
       "fails": ["compute", "power", "alone"],
       "last": "keeps the site reporting",
@@ -312,7 +314,7 @@
         },
         {
           "q": "Can it run beside existing site controllers?",
-          "a": "Yes. It decides which replica of your task to trust. Your site logic stays the same."
+          "a": "Yes. We integrate it with the controllers you already run. Your site logic stays the same."
         },
         {
           "shared": "START"
@@ -328,16 +330,16 @@
       "plate": "21",
       "cap": "A modular data center lifted into place by crane",
       "hook": "Built where power and cooling are cheap, far from the people who fix them.",
-      "intro": "Data centers now go where power and cooling are: the seabed, remote renewable sites and orbit. Some are sealed for their whole life. When a server fails there, it stays failed until the next swap, or the end of the deployment.",
+      "intro": "Data centers now go where power and cooling are, such as the seabed, remote renewable sites and orbit. Some are sealed for their whole life. A server that fails there stays failed until the next swap or the end of the deployment.",
       "stats": [
         {
           "v": "864",
           "u": "servers, sealed",
-          "l": "Microsoft sealed a pod of servers in dry nitrogen, 36 m down off Orkney, Scotland, from 2018 to 2020. Its failure rate was one eighth of a matching data center on land. It was not zero, and no failed server could be swapped until the pod came up.",
+          "l": "Microsoft sealed a pod of servers in dry nitrogen, 36 m down off Orkney, Scotland, from 2018 to 2020. Its failure rate was one eighth of a matching data center on land. Servers still failed, and none could be swapped until the pod came up.",
           "src": "Microsoft, Project Natick results, September 14, 2020"
         }
       ],
-      "statNote": "The figure shows that a sealed pod still loses servers, with no way to swap them. Mru does not stop servers from failing.",
+      "statNote": "Mru Field does not stop servers from failing. It checks the results of the tasks that run on them.",
       "fails": ["compute", "memory", "alone"],
       "last": "keeps the control loop running until the pod comes up",
       "fit": {
@@ -352,11 +354,11 @@
         },
         {
           "q": "Does Mru protect the main workload?",
-          "a": "No. Each replica costs processor time, so Mru fits the small task whose result decides: control, failover, health checks and logs. The workload keeps its own redundancy."
+          "a": "No. Each replica costs processor time, so Mru Field fits small tasks, such as control, failover, health checks and logs. The workload keeps its own redundancy."
         },
         {
           "q": "Is Mru Field for staffed data centers?",
-          "a": "No. Where staff can swap a failed server in minutes, a repair visit is cheap. Mru fits sites where no one can get in. For data centers in orbit, see Mru Flight."
+          "a": "No. Where staff can swap a failed server in minutes, a repair visit is cheap. Mru Field fits sites that staff cannot reach quickly. For data centers in orbit, see Mru Flight."
         },
         {
           "shared": "START"
@@ -371,8 +373,8 @@
       "kicker": "Infrastructure · Satellite IoT",
       "plate": "08",
       "cap": "Solar-powered GPS monitoring station on a lava field, Iceland",
-      "hook": "Small power budgets, links measured in bytes, nobody nearby.",
-      "intro": "Sensors on pipelines, farms, rivers and stations report over satellite links measured in bytes. When something goes wrong there, it has to be handled there.",
+      "hook": "Small power budgets, a few bytes per message and nobody nearby.",
+      "intro": "Sensors on pipelines, farms, rivers and stations report over satellite links measured in bytes. When a device sends wrong values, there is little data to diagnose it from a distance.",
       "stats": [],
       "fails": ["link", "alone", "power"],
       "last": "keeps sending checked results",
@@ -388,7 +390,7 @@
         },
         {
           "q": "Does it need a lot of bandwidth?",
-          "a": "No. It decides on the device and sends results, not raw votes."
+          "a": "No. The check happens on the device, so only the checked result goes over the link."
         },
         {
           "shared": "START"
@@ -404,10 +406,10 @@
       "plate": "09",
       "cap": "Summit Station research building on stilts, Greenland ice sheet",
       "hook": "No access for months of the year.",
-      "intro": "Automatic weather stations and sensor networks in Antarctica and the Arctic run through winters when no aircraft can reach them. Crews reach stations on mountain glaciers on foot or by helicopter, often once a year. Parts fail in the cold, and the record has to keep going.",
+      "intro": "Automatic weather stations and sensor networks in Antarctica and the Arctic run through winters when no aircraft can reach them. Crews reach stations on mountain glaciers on foot or by helicopter, often once a year. Parts that fail in the cold stay failed until the next visit.",
       "stats": [],
       "fails": ["compute", "power", "link"],
-      "last": "keeps the record through winter",
+      "last": "keeps recording through winter",
       "fit": {
         "power": "Solar, wind and batteries",
         "link": "Iridium, radio or none",
@@ -420,7 +422,7 @@
         },
         {
           "q": "What about the cold?",
-          "a": "Cold is a hardware problem. Mru handles what it causes: parts that fail and are not replaced until next season."
+          "a": "Mru Field does not protect parts from cold. It catches crashes, hangs and wrong results in your task when a part causes them."
         },
         {
           "shared": "START"
@@ -435,10 +437,10 @@
       "kicker": "Energy · Nuclear",
       "plate": "10",
       "cap": "Watts Bar Nuclear Plant cooling towers on the Tennessee River",
-      "hook": "Access limited by dose. Parts age under radiation.",
-      "intro": "Monitoring systems in nuclear facilities work where access is limited and parts age under radiation. They need to keep reporting as they degrade.",
+      "hook": "Monitoring equipment that people can reach only when dose allows.",
+      "intro": "Dose limits how often and how long people can work near a monitoring system. Its parts age under radiation, and it has to keep reporting until somebody can reach it.",
       "stats": [],
-      "fails": ["compute", "memory", "alone"],
+      "fails": ["compute", "memory"],
       "last": "keeps reporting",
       "fit": {
         "power": "Site power",
@@ -452,7 +454,7 @@
         },
         {
           "q": "Is Mru Field safety-certified?",
-          "a": "It is for monitoring and non-safety control."
+          "a": "No. Protection systems keep their own certification. Mru Field is for monitoring and non-safety control."
         },
         {
           "shared": "START"
@@ -467,24 +469,24 @@
       "kicker": "Energy · Long-term",
       "plate": "11",
       "cap": "Mining vehicle in a salt drift deep underground at WIPP",
-      "hook": "Monitoring that must run for decades, then far longer.",
-      "intro": "Deep geological repositories are sealed for thousands of years. The monitoring before closure, and the markers after it, face the longest maintenance gap anyone has planned for.",
+      "hook": "Monitoring that has to run for decades before closure.",
+      "intro": "Deep geological repositories are sealed for thousands of years. Before closure, monitoring runs for decades underground, where access is restricted.",
       "stats": [],
-      "fails": ["memory", "power", "alone"],
-      "last": "keeps the watch",
+      "fails": ["memory", "compute"],
+      "last": "keeps monitoring",
       "fit": {
-        "power": "Site power, then none",
+        "power": "Site power",
         "link": "Wired, from depth",
         "visit": "Restricted",
-        "life": "Centuries and more"
+        "life": "Decades, until closure"
       },
       "faq": [
         {
           "shared": "HW"
         },
         {
-          "q": "Does Mru work for centuries today?",
-          "a": "Mru is designed for long unattended service and tested in simulation, on a bench and four times in orbit, and we publish all of it."
+          "q": "How is Mru Field tested for long service?",
+          "a": "Mru Field is designed for long unattended service. Its decision core is tested in simulation, on a bench and four times in orbit, and we publish the results."
         },
         {
           "shared": "START"
@@ -500,10 +502,10 @@
       "plate": "12",
       "cap": "Svalbard Global Seed Vault entrance in winter snow",
       "hook": "Storage media decay faster than the records must last.",
-      "intro": "Storage decays. When not everything can be kept, something has to choose. The whitepaper calls this knowledge triage: keep what matters on the most durable medium, and check it.",
+      "intro": "When storage decays, not everything can be kept. The whitepaper describes knowledge triage, which moves essential data to more durable storage and discards the rest.",
       "stats": [],
-      "fails": ["memory", "alone", "power"],
-      "last": "keeps checking results",
+      "fails": ["memory", "alone", "compute"],
+      "last": "keeps giving checked results",
       "fit": {
         "power": "Varies",
         "link": "Varies",
@@ -516,7 +518,7 @@
         },
         {
           "q": "Is this a storage product?",
-          "a": "No. Knowledge triage is a design in the whitepaper. Today Mru Field checks computed results, not stored data."
+          "a": "No. Knowledge triage is a design in the whitepaper. Mru Field checks the results that a task computes. It does not check stored data."
         },
         {
           "shared": "START"
@@ -531,11 +533,11 @@
       "kicker": "Research · Geophysics",
       "plate": "13",
       "cap": "The volcanic cone of Mount Pico, Pico Island, Azores",
-      "hook": "Stations matter most when access is hardest.",
-      "intro": "Seismic and volcano stations sit on remote slopes and islands, on solar power, often far from roads. Islands like the Azores, on the junction of three tectonic plates, depend on them.",
+      "hook": "On remote slopes and islands, with weeks to months between visits.",
+      "intro": "Seismic and volcano stations run on solar power, often far from roads. The Azores sit on the junction of three tectonic plates and depend on these stations.",
       "stats": [],
       "fails": ["compute", "power", "link"],
-      "last": "keeps listening",
+      "last": "keeps recording",
       "fit": {
         "power": "Solar and batteries",
         "link": "Radio, cellular or satellite",
@@ -548,7 +550,7 @@
         },
         {
           "q": "Will it miss an event while it checks itself?",
-          "a": "With three processors it runs at full speed. With two, a mismatch loses that result while a known-answer test runs. Only the last processor runs at half speed, and that beats stopping."
+          "a": "With three replicas, one bad result is outvoted and nothing is lost. With two, a mismatch loses that result while a known-answer test runs. The last replica computes each result twice, so it works at half speed."
         },
         {
           "shared": "START"
@@ -564,7 +566,7 @@
       "plate": "14",
       "cap": "Trans-Alaska Pipeline crossing tundra in the northern Brooks Range",
       "hook": "Hundreds of kilometers of remote stations.",
-      "intro": "Pipelines cross deserts, permafrost and the sea floor. The valve stations and monitoring points along them are remote, numerous and costly to visit.",
+      "intro": "Pipelines cross deserts, permafrost and the sea floor. A crew has to travel to each valve station or monitoring point to fix a fault.",
       "stats": [],
       "fails": ["compute", "link", "alone"],
       "last": "keeps the station reporting",
@@ -580,7 +582,7 @@
         },
         {
           "q": "Does it replace SCADA?",
-          "a": "No. It runs on the remote systems SCADA talks to, and keeps them trustworthy as they fail."
+          "a": "No. Mru Field runs on the remote systems that SCADA talks to and checks the results they report."
         },
         {
           "shared": "START"
@@ -596,14 +598,14 @@
       "plate": "15",
       "cap": "Union Pacific freight passes a searchlight signal at a desert siding",
       "hook": "Trackside equipment far from depots, serviced in short windows.",
-      "intro": "Remote lines depend on trackside condition monitoring: hot-box detectors, weather stations, slope sensors. Many sit far from depots, and each failure is a trip.",
+      "intro": "Remote lines depend on trackside condition monitoring, such as hot-box detectors, weather stations and slope sensors. Many sit far from depots, so each failure needs a trip.",
       "stats": [],
       "fails": ["compute", "alone", "power"],
-      "last": "keeps watching the line",
+      "last": "keeps monitoring the line",
       "fit": {
         "power": "Line or solar",
         "link": "Radio or cellular",
-        "visit": "In possession windows",
+        "visit": "In track maintenance windows",
         "life": "Decades"
       },
       "faq": [
@@ -611,8 +613,8 @@
           "shared": "HW"
         },
         {
-          "q": "Is this for signalling?",
-          "a": "No. Signalling keeps its own certified safety systems. Mru Field is for condition monitoring."
+          "q": "Is this for signaling?",
+          "a": "No. Signaling keeps its own certified safety systems. Mru Field is for condition monitoring."
         },
         {
           "shared": "START"
@@ -627,12 +629,12 @@
       "kicker": "Infrastructure · Water",
       "plate": "23",
       "cap": "A solar-powered stream gauge station above a remote river",
-      "hook": "Data matters most from the sites that are hardest to reach.",
+      "hook": "Small sites over a wide area, with weeks to months between visits.",
       "intro": "Stream gauges, flow meters at diversions and pumps, groundwater wells and water quality stations are spread over wide areas. They run unattended on solar or battery power and report over cellular or satellite links. A station that hangs or sends wrong values can lose months of data before the next visit finds it.",
       "host": "the telemetry or gateway processor already at the site",
       "stats": [],
       "fails": ["compute", "power", "link"],
-      "last": "keeps the readings coming",
+      "last": "keeps reporting",
       "fit": {
         "power": "Solar and batteries",
         "link": "Cellular or satellite",
@@ -645,7 +647,7 @@
         },
         {
           "q": "Does it run on our dataloggers?",
-          "a": "We fit Mru Field to the equipment at the site. Today it runs on Linux processors, such as a telemetry gateway or a Linux-based logger. Tell us what your loggers run."
+          "a": "We integrate Mru Field with the system you already run, such as a telemetry gateway or a Linux-based logger. Tell us what your loggers run."
         },
         {
           "q": "Does it catch a fouled or drifting sensor?",
@@ -665,12 +667,12 @@
         {
           "slug": "deep-sea-observatories",
           "kicker": "Seafloor",
-          "hook": "Batteries, a cable, and one service visit a year."
+          "hook": "On batteries or a cable, with about one service visit a year."
         },
         {
           "slug": "ocean-buoys",
           "kicker": "Surface",
-          "hook": "Years at sea between services, on solar power."
+          "hook": "Months to years at sea between services, on solar power."
         },
         {
           "slug": "profiling-floats",
@@ -700,17 +702,17 @@
         {
           "slug": "remote-energy",
           "kicker": "Grid",
-          "hook": "Replacement parts take years. Sites are far from crews."
+          "hook": "Far from crews, with transformers that take years to replace."
         },
         {
           "slug": "nuclear-monitoring",
           "kicker": "Nuclear",
-          "hook": "Access limited by dose. Parts age under radiation."
+          "hook": "Dose limits access, and parts age under radiation."
         },
         {
           "slug": "nuclear-waste",
           "kicker": "Long-term",
-          "hook": "Monitoring for decades, then far longer."
+          "hook": "Monitoring for decades before closure."
         }
       ]
     },
@@ -720,7 +722,7 @@
         {
           "slug": "remote-telecom",
           "kicker": "Telecom",
-          "hook": "Sites placed for coverage, not for access."
+          "hook": "Sites placed for coverage, often hard to reach."
         },
         {
           "slug": "unstaffed-data-centers",
@@ -760,7 +762,7 @@
         {
           "slug": "volcano-seismic",
           "kicker": "Geophysics",
-          "hook": "Stations matter most when access is hardest."
+          "hook": "On remote slopes and islands, with weeks to months between visits."
         },
         {
           "slug": "long-term-archives",
