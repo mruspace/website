@@ -4,7 +4,7 @@
 // entry; its `featured` block adds a chart, and without one the card is text.
 import Base from '../../layouts/Base.astro';
 import Chart from '../../components/Chart.astro';
-import { entries, hrefOf, dateLabel, KIND_SLUGS } from '../../data/research';
+import { entries, hrefOf, dateLabel, updatedLabel, KIND_SLUGS } from '../../data/research';
 import { keepFPrime } from '../../data/text';
 import { SITE } from '../../data/site';
 
@@ -68,7 +68,10 @@ const filters = [
         </h2>
         <p class="soft">{keepFPrime(f?.summary ?? latest.data.summary)}</p>
         <p class="tiny">
-          {f?.line ?? `${dateLabel(latest)} · ${latest.data.metaLabel ?? `${latest.data.readingTime} read`}`}
+          {f?.line ??
+            [dateLabel(latest), updatedLabel(latest), latest.data.metaLabel ?? `${latest.data.readingTime} read`]
+              .filter(Boolean)
+              .join(' · ')}
         </p>
       </div>
     </a>
@@ -107,6 +110,12 @@ const filters = [
           </div>
           <span class="meta">
             {dateLabel(e)}
+            {updatedLabel(e) && (
+              <>
+                <br />
+                {updatedLabel(e)}
+              </>
+            )}
             <br />
             {e.data.metaLabel ?? e.data.readingTime}
           </span>

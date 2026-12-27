@@ -3,11 +3,11 @@ number: '009'
 kind: Release
 title: 'What a nationwide ground stop shows about redundancy: staged updates and flood limits in Mru Field'
 shortTitle: 'Staged updates and flood limits'
-summary: 'One change can stop a whole system in two ways. A bad update reaches every copy at once, or a part with right answers floods what it shares. Mru Field handles each: a new build is checked against the old one, and the task is locked off the network. On the bench every build whose bug showed before the last switch was rejected, with 0 wrong outputs, and a build that floods sent 0 packets.'
-lede: 'On November 13, data flooded the FAA''s network from two remote sites, one where a new router was going in, and departures across the US were held for more than four hours. One change can stop a whole system in two ways: a bad update that reaches every copy, or a part with right answers that floods what it shares. Mru Field handles both.'
+summary: 'One change can stop a whole system in two ways. A bad update reaches every copy at once, or a part with right answers floods what it shares. Mru Field checks a new build against the old one and locks the task off the network. On the bench every build whose bug showed before the last switch was rejected, with 0 wrong outputs, and a build that floods sent 0 packets.'
+lede: 'On November 13, data flooded the FAA''s network from two remote sites, one where a new router was going in, and departures across the US were held for more than four hours. Mru Field handles two such changes, a bad update that reaches every copy and a part with right answers that floods what it shares.'
 date: 2026-11-14
 updated: 2026-12-27
-readingTime: 10 min
+readingTime: 11 min
 byline:
   - { label: Releases, text: v0.2.0, href: 'https://github.com/mruspace/field/releases/tag/v0.2.0' }
   - { label: and, text: v0.3.0, href: 'https://github.com/mruspace/field/releases/tag/v0.3.0' }
@@ -54,17 +54,17 @@ Stopping was the right call. An aircraft on the ground can wait safely. With the
 </Section>
 
 <Section label="Scope">
-<Fragment slot="note">By the FAA's account, Friday was a flood of data on a network, after work at a remote site. Field does not run a network, and nothing in this note would have stopped Friday's flood. What Friday shares with the two cases below is the pattern: one change that reaches past the part it was made for. Updated on November 16 with the FAA's account and Field 0.3.0. On November 14 this note said that two of the first three accounts pointed to an update, and it covered staged updates only.</Fragment>
+<Fragment slot="note">By the FAA's account, Friday was a flood of data on a network, after work at a remote site. Field does not run a network, and nothing in this note would have stopped Friday's flood. Updated on November 16 with the FAA's account and Field 0.3.0. On November 14 this note said that two of the first three accounts pointed to an update, and it covered staged updates only.</Fragment>
 
 ## Redundancy that fails together
 
-A backup protects against a part that fails on its own. It does not protect against a cause that reaches every copy at once: the same update, the same overload, the same bad file. This is a common-mode fault.
+A backup protects against a part that fails on its own. It does not protect against a cause that reaches every copy at once, such as the same update, the same overload or the same bad file. This is a common-mode fault.
 
 A change was behind an earlier outage. On January 11, 2023, the FAA's NOTAM system failed, and the FAA paused domestic departures nationwide that morning. Its preliminary review found that contract personnel deleted files while they worked to "correct synchronization between the live primary database and a backup database" ([NPR](https://www.ctpublic.org/2023-01-19/faa-contractors-deleted-files-and-inadvertently-grounded-thousands-of-flights); [FAA statement](https://www.faa.gov/newsroom/faa-notam-statement)). The backup was part of the same change.
 
-Friday also began during a change: work at one remote site that included a new router. The flood that followed reached 17 of 22 centers through the network they share. A change at one place can reach every copy that depends on it.
+Friday also began during a change, when work at one remote site included a new router. The flood that followed reached 17 of 22 centers through the network they share.
 
-A change can reach past its own part in two ways, and redundancy fails differently in each:
+Redundancy fails differently in the two cases:
 
 <div class="tbl-box" tabindex="0" style="margin: 24px 0 0">
   <table class="tbl">
@@ -81,13 +81,13 @@ A change can reach past its own part in two ways, and redundancy fails different
 </Section>
 
 <Section label="Field">
-<Fragment slot="note">The common-mode measurement is from the known-answer coverage campaign in mruspace/flight (`bench/results/2026-10-11-darwin-arm64-kat.json`). The common-mode share is an input to the test, not a measured physical rate.</Fragment>
+<Fragment slot="note">The common-mode measurement is from the known-answer coverage campaign in mruspace/flight (`bench/results/2026-10-11-darwin-arm64-kat.json`). The common-mode share is an input to the test.</Fragment>
 
 ## What three replicas catch, and what they share
 
 Mru Field runs an operator's task as three replicas on a system's own processor. Every replica gets the same input, and the supervisor delivers only outputs it has checked. When one replica is wrong, hung or dead, the other two outvote it or carry on without it.
 
-Three copies of the same program share their bugs, so a fault that reaches all three at once needs a different check. We measure that limit and publish it: on the last replica, a fault that hits both computations alike gets through (at a common-mode share of 0.05, 23 of 400 bit flips). A new build is the change that reaches every copy. Brought into all three slots at once, a bad build takes all three replicas down together, or makes all three agree on the same wrong answer. Version 0.2.0 checks a new build before it reaches every copy. Version 0.3.0 adds limits that do not depend on the answers at all.
+Three copies of the same program share their bugs, so a fault that reaches all three at once needs a different check. We measure that limit and publish it. On the last replica a fault that hits both computations alike gets through (at a common-mode share of 0.05, 23 of 400 bit flips). A new build is the change that reaches every copy. Brought into all three slots at once, a bad build takes all three replicas down together, or makes all three agree on the same wrong answer. Version 0.2.0 checks a new build before it reaches every copy. Version 0.3.0 adds limits that do not depend on the answers at all.
 
 </Section>
 
@@ -102,20 +102,20 @@ Version 0.2.0 brings a new build in one slot at a time, and the old build checks
 2. **Second trial.** Slot 1 takes the new build for as many cycles again. Two slots now run the new build. An output is delivered only if the slot left on the old build gave the same bytes, so the new build cannot outvote the old one.
 3. **The last switch.** Slot 0 takes the new build, and the update is done.
 
-Until the last switch, one fault of a slot on the new build rejects it: a wrong answer, a hang, a crash, a failed known-answer test, or a disagreement with the old build. A rejection takes the new build out of every slot that has it and starts the old build there again. If a slot on the old build fails during a trial, the update pauses, because nothing may be delivered on the strength of a build under test. A power cut during a trial resumes the trial from the checkpoint.
+Until the last switch, one fault of a slot on the new build rejects it, whether that is a wrong answer, a hang, a crash, a failed known-answer test or a disagreement with the old build. A rejection takes the new build out of every slot that has it and starts the old build there again. If a slot on the old build fails during a trial, the update pauses, because nothing may be delivered on the strength of a build under test. A power cut during a trial resumes the trial from the checkpoint.
 
 The bench shaped the rule in step 2. In an early build, two slots on the new build could outvote the old one on a bug that showed in the second trial. Step 2 closes that: the old build has the final say until the last switch.
 
 </Section>
 
-<Figure name="field-staged-timeline" alt="Which build each of the three slots ran, cycle by cycle, for a new build that crashes on cycle 1,500. All at once: all three slots run the new build from cycle 0, all three replicas are lost on cycle 1,500, and the run halts with 1,499 outputs delivered. Staged update: slot 2 runs the new build from cycle 0 and passes its trial at cycle 1,000; slot 1 then runs it; on cycle 1,500 both are lost, the build is rejected, and both slots go back to the old build. Slot 0 runs the old build throughout. 4,999 delivered, 0 wrong, 3 alive.">Fig. 1 · The same bad build in two runs on the bench, from the runs' event logs: in every slot at once, and by staged update. One cycle withheld at the rejection.</Figure>
+<Figure name="field-staged-timeline" alt="Which build each of the three slots ran, cycle by cycle, for a new build that crashes on cycle 1,500. All at once: all three slots run the new build from cycle 0, all three replicas are lost on cycle 1,500, and the run halts with 1,499 outputs delivered. Staged update: slot 2 runs the new build from cycle 0 and passes its trial at cycle 1,000; slot 1 then runs it; on cycle 1,500 both are lost, the build is rejected, and both slots go back to the old build. Slot 0 runs the old build throughout. 4,999 delivered, 0 wrong, 3 alive.">Fig. 1 · The same bad build in two runs on the bench, from the runs' event logs: in every slot at once, and by staged update. One cycle was withheld at the rejection.</Figure>
 
 <Section label="Bench">
-<Fragment slot="note">Apple M4, field 0.2.0, `scripts/staged.sh`. Reply timeout 200 ms, cycles as fast as the task answers. The oracle is the old build, so "wrong" means an output the old build would not have given.</Fragment>
+<Fragment slot="note">The runs used field 0.2.0 on an Apple M4, with `scripts/staged.sh`, a reply timeout of 200 ms and cycles as fast as the task answers. The oracle is the old build, so "wrong" means an output the old build would not have given.</Fragment>
 
 ## Results on the bench
 
-We gave the demo task a switch that makes a bad build: one that crashes, hangs, gives wrong answers from a set cycle, gives wrong answers on 1 input in 97, or fails its known-answer test. Each bad build ran for 5,000 cycles twice: in all three slots at once, and by staged update with trials of 1,000 cycles.
+We gave the demo task a switch that makes a bad build. The build can crash, hang, give wrong answers from a set cycle, give wrong answers on 1 input in 97 or fail its known-answer test. Each bad build ran for 5,000 cycles twice, once in all three slots at once and once by staged update with trials of 1,000 cycles.
 
 <div class="tbl-box" tabindex="0" style="margin: 24px 0 0">
   <table class="tbl">
@@ -144,22 +144,22 @@ By staged update, every build whose bug showed before the last switch was reject
 <Figure name="field-staged" alt="Correct outputs of 5,000 per bad build, staged update against all at once. Crashes on cycle 500: 5,000 and 499, halted at 500. Hangs on cycle 500: 5,000 and 499, halted at 500. Wrong from cycle 500: 5,000 and 499 plus 4,501 wrong. Wrong on 1 input in 97: 5,000 and 4,949 plus 51 wrong. Fails its known-answer test: 5,000 and 0, never started. Crashes on cycle 1,500: 4,999 and 1,499, halted at 1,500. Hangs on cycle 1,500: 4,999 and 1,499, halted at 1,500. Wrong from cycle 1,500: 4,999 and 1,499 plus 3,501 wrong. Wrong from cycle 2,500, after the last switch: 2,499 plus 2,501 wrong both ways.">Fig. 2 · Correct outputs per run of 5,000 cycles, each bad build brought in both ways. In the last row the bug shows after the last switch.</Figure>
 
 <Section label="Flood limits">
-<Fragment slot="note">The rules are section 11 of the <a href="https://github.com/mruspace/field/blob/main/docs/spec.md#11-floods">specification</a>. Field does not run a network and cannot stop a flood on one. Version 0.3.0 is about the node itself: what it sends, and what happens to it when its own links are flooded or jammed.</Fragment>
+<Fragment slot="note">The rules are section 11 of the <a href="https://github.com/mruspace/field/blob/main/docs/spec.md#11-floods">specification</a>. Version 0.3.0 is about the node itself, both what it sends and what happens to it when its own links are flooded or jammed.</Fragment>
 
 ## Right answers, flooded network
 
-A new part can do its own job and still harm what it shares a link with, through its traffic, not through its answers. Field checks answers, so we tested that case first. A build of our demo task that answers correctly and sends 100 network packets per request passed a staged update on the bench, and 400,100 packets went out. Version 0.3.0 adds three limits that hold whatever build a node runs:
+A new part can do its own job and still harm what it shares a link with, through its traffic. Field checks answers, so we tested that case first. A build of our demo task that answers correctly and sends 100 network packets per request passed a staged update on the bench, and 400,100 packets went out. Version 0.3.0 adds three limits that hold whatever build a node runs:
 
-**The task network lock.** With `task_network = "deny"`, the default, each task process gets a seccomp filter before it starts ([kernel documentation](https://docs.kernel.org/userspace-api/seccomp_filter.html)). It can open local AF_UNIX sockets and nothing else: every other `socket` call fails. The filter stays with every process the task starts. However wrong a build is, and however right its answers are, it cannot send to a network. Only the supervisor talks to the outside, at most one output per cycle and one heartbeat line per interval, and it never listens for connections. The lock is enforced on Linux on x86_64, ARM64 and 32-bit ARM.
+**The task network lock.** With `task_network = "deny"`, the default, each task process gets a seccomp filter before it starts ([kernel documentation](https://docs.kernel.org/userspace-api/seccomp_filter.html)). It can open local AF_UNIX sockets and nothing else: every other `socket` call fails. The filter stays with every process the task starts. No build can send to a network, whatever its answers. Only the supervisor talks to the outside, at most one output per cycle and one heartbeat line per interval, and it never listens for connections. The lock is enforced on Linux on x86_64, ARM64 and 32-bit ARM.
 
 **The input backlog.** A source that sends faster than the cycle builds a backlog. By default, every record waits its turn, so during a flood the input grows older for as long as the flood lasts. With `input_backlog = "newest"`, the supervisor reads what is already waiting, keeps the newest complete record and skips the rest. It logs the backlog once when it begins and once when it clears, so a long flood does not also flood the log.
 
-**Writes with a deadline.** In 0.2.0, a TCP peer that stopped reading held the supervisor without end: no cycles, no heartbeat, and its own run caps never ran. Every write to a TCP peer or a serial port now ends at 5 seconds. An output write that runs out of time stops the run with an error and keeps the checkpoint, so the service manager can start it again. The bench found one more fix: a serial source that never sent a newline could grow the supervisor's memory without limit. A long line is now cut as it arrives.
+**Writes with a deadline.** In 0.2.0 a TCP peer that stopped reading held the supervisor without end, with no cycles and no heartbeat, and its own run caps never ran. Every write to a TCP peer or a serial port now ends at 5 seconds. An output write that runs out of time stops the run with an error and keeps the checkpoint, so the service manager can start it again. The bench also showed that a serial source that never sent a newline could grow the supervisor's memory without limit. A long line is now cut as it arrives.
 
 </Section>
 
 <Section label="Flood bench">
-<Fragment slot="note">Linux in Docker on one Apple M4, field 0.3.0, `scripts/flood.py`. The old build in the last row is Field 0.2.0, built from its release tag. The raw files have every run's configuration, events and summary.</Fragment>
+<Fragment slot="note">The runs used field 0.3.0 on Linux in Docker on one Apple M4, with `scripts/flood.py`. The old build in the last row is Field 0.2.0, built from its release tag. The raw files have every run's configuration, events and summary.</Fragment>
 
 ## Flood limits on the bench
 
@@ -178,7 +178,7 @@ A new part can do its own job and still harm what it shares a link with, through
 
 <p class="tiny">Every line is a row in lock.csv, backlog.csv or stall.csv. "Without the limit" is the lock off, <code>input_backlog = "queue"</code>, or Field 0.2.0. Packets are the UDP datagrams a local listener read during the run. The supervisor's peak memory was about 13 MB in every backlog run.</p>
 
-The lock does not change what the vote sees. With the lock off and with it on, the build gave the same right answers, and the staged update took it in both times. The lock is what made its traffic zero.
+With the lock off and with it on, the build gave the same right answers and the staged update took it in. Only the traffic changed, from 400,100 packets to 0.
 
 </Section>
 
@@ -189,10 +189,8 @@ The lock does not change what the vote sees. With the lock off and with it on, t
 
 ## Where stopping is not an option
 
-At an airport, the safe state is on the ground. A seafloor observatory, a polar station or a spacecraft has no gate to wait at. A visit to a seafloor node can be a year away, and a spacecraft waits for its next contact. These systems still need updates: fixes, new compilers, new libraries. A staged update lets the system judge a new build against the one it already trusts, on its own, and keep working while it does.
+At an airport, the safe state is on the ground. A seafloor observatory, a polar station or a spacecraft has no gate to wait at. A visit to a seafloor node can be a year away, and a spacecraft waits for its next contact. These systems still need updates, such as fixes, new compilers and new libraries. A staged update lets the system judge a new build against the one it already trusts, on its own, and keep working while it does.
 
-These systems also share their links. A buoy shares a modem with its instruments, a substation shares a network with every relay on it, and a spacecraft shares a bus and a downlink with every other payload. On each, one part that sends too much can crowd out the rest, and its answers say nothing about it. The flood limits hold whatever build a node runs, including a new build still on trial.
-
-Staged updates are in Mru Field 0.2.0, and flood limits in 0.3.0.
+These systems also share their links. A buoy shares a modem with its instruments, a substation shares a network with every relay on it, and a spacecraft shares a bus and a downlink with every other payload. On each, one part that sends too much can crowd out the rest, and its answers say nothing about it.
 
 </Section>

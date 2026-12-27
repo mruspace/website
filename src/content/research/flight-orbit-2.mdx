@@ -4,9 +4,9 @@ kind: Results
 title: 'Second run in orbit: a safe halt and a restart'
 shortTitle: 'Second run in orbit'
 summary: On October 22, 2026, v0.4.0 ran on ESA's OPS-SAT PRETTY. The shrinking quorum went from three replicas to one and halted safely with 0 wrong results, and a killed voter resumed from its checkpoint.
-lede: On October 22, 2026, Mru Flight v0.4.0 ran on ESA's OPS-SAT PRETTY satellite for the second time. Three replicas down to one, a fault on the last one caught for a safe halt with no wrong result, and a resume after the voter was killed. It met the prediction written two days before.
+lede: On October 22, 2026, Mru Flight v0.4.0 ran on ESA's OPS-SAT PRETTY satellite for the second time. It went from three replicas down to one, caught a fault on the last one for a safe halt with no wrong result, and resumed after the voter was killed. It met the prediction written two days before.
 date: 2026-10-22
-readingTime: 6 min
+readingTime: 5 min
 byline:
   - { label: Release, text: v0.4.0, href: 'https://github.com/mruspace/flight/releases/tag/v0.4.0' }
   - { label: Experiment, text: exp4051, href: 'https://github.com/mruspace/flight/blob/main/docs/opssat.md' }
@@ -23,17 +23,17 @@ import Section from '../../components/research/Section.astro';
 import Figure from '../../components/research/Figure.astro';
 
 <Section label="Status">
-<Fragment slot="note">Version 0.4.0. The second run in orbit, on a Linux payload processor in user space. Run 1 is <a href="/research/flight-orbit/">№ 006</a>.</Fragment>
+<Fragment slot="note">This was the second run in orbit, with version 0.4.0, on a Linux payload processor in user space. Run 1 is <a href="/research/flight-orbit/">№ 006</a>.</Fragment>
 
 ## What ran
 
 On October 22 at 09:49 UTC, Mru Flight v0.4.0 ran on ESA's OPS-SAT PRETTY satellite, the second run of experiment exp4051 of the ESA OPS-SAT Space Lab. ESA confirmed the run on October 20, the package went to ESA that night, and it passed ESA's software environment and TU Graz's FlatSat on October 21.
 
-Run 1 compared the two policies under the same faults. Run 2 takes the shrinking quorum through the rest of its life: from three replicas to two, to one, to a safe halt, and through a reset. The package is the fault-injection demo from release v0.4.0, built as a static 32-bit ARM binary. One entry point runs three segments with the same seed, a 5% share of the processor, 128 MB per process, and a 64 MB block of memory scanned for upsets every 250 ticks (one tick is one voting round):
+Run 1 compared the two policies under the same faults. Run 2 takes the shrinking quorum through the rest of its life, from three replicas to two, to one and to a safe halt, and also through a reset. The package is the fault-injection demo from release v0.4.0, built as a static 32-bit ARM binary. One entry point runs three segments with the same seed, a 5% share of the processor, 128 MB per process, and a 64 MB block of memory scanned for upsets every 250 ticks (one tick is one voting round):
 
-1. The shrinking quorum on a lifecycle schedule: a sensor self-test at tick 20, a bit flip in replica 2 at tick 30, replica 2 stops answering at tick 60, replica 1 stuck at tick 120, and from tick 1,280 bit 0 of the last replica's result held at 0. Cap 80 seconds.
-2. Fixed triple redundancy (TMR) on the same schedule. Cap 30 seconds.
-3. The shrinking quorum with a checkpoint every 100 ticks, replica 1 stuck at tick 200. After 30 seconds our script kills the voter without warning (SIGKILL) and starts it again for 30 seconds more.
+1. The shrinking quorum on a lifecycle schedule. A sensor self-test comes at tick 20 and a bit flip in replica 2 at tick 30. Replica 2 stops answering at tick 60, and replica 1 is stuck at tick 120. From tick 1,280 bit 0 of the last replica's result is held at 0. The cap is 80 seconds.
+2. Fixed triple modular redundancy (TMR) on the same schedule, with a cap of 30 seconds.
+3. The shrinking quorum with a checkpoint every 100 ticks and replica 1 stuck at tick 200. After 30 seconds our script kills the voter without warning (SIGKILL) and starts it again for 30 seconds more.
 
 The kill is our own script ending our own process, in user space. Nothing on the platform was reset or commanded.
 
@@ -44,7 +44,7 @@ The kill is our own script ending our own process, in user space. Nothing on the
 
 ## Three hosts, the same events
 
-The same package ran in ESA's image on our laptop on October 20, the run the prediction came from, on TU Graz's FlatSat on the flight processor on October 21, and in orbit on October 22. Segment 1 gave the same events on the same ticks and the same counts on every host. No segment on any host gave a wrong result.
+The same package ran in ESA's image on our laptop on October 20 (the prediction came from that run), on TU Graz's FlatSat on the flight processor on October 21 and in orbit on October 22. Segment 1 gave the same events on the same ticks and the same counts on every host. No segment on any host gave a wrong result.
 
 <div class="tbl-box" tabindex="0" style="margin: 24px 0 0">
   <table class="tbl">
@@ -62,15 +62,15 @@ The same package ran in ESA's image on our laptop on October 20, the run the pre
 </Section>
 
 <Section label="Source">
-<Fragment slot="note">The summaries, event logs, checkpoints and run-info.txt in <a href="https://github.com/mruspace/flight/tree/main/opssat/results/2026-10-22-ops-sat-pretty-on-board-run2">opssat/results</a>, the files the satellite sent down. The operations note is <a href="https://github.com/mruspace/flight/blob/main/docs/opssat.md">docs/opssat.md</a>.</Fragment>
+<Fragment slot="note">The files the satellite sent down are the summaries, event logs, checkpoints and run-info.txt in <a href="https://github.com/mruspace/flight/tree/main/opssat/results/2026-10-22-ops-sat-pretty-on-board-run2">opssat/results</a>. The operations note is <a href="https://github.com/mruspace/flight/blob/main/docs/opssat.md">docs/opssat.md</a>.</Fragment>
 
 ## In orbit
 
-Segment 1. The bit flip at tick 30 was outvoted, and since v0.4.0 the log says so. Replica 2 stopped answering at tick 60 and was dropped after the 2-second reply timeout. At tick 120 replica 1 got stuck: the two replicas left disagreed, the known-answer test named replica 1, and the quorum retired it on that tick. Replica 0 then ran alone, checked by a known-answer test every 64 ticks (21 tests in the segment). At tick 1,280 the stuck bit appeared in its result. That was a test tick: the test failed, the replica was retired before its result counted, and the quorum halted at tick 1,281. 698 correct results and 0 wrong, in 44.4 seconds. The event log is the same, byte for byte, as on the FlatSat.
+In segment 1 the bit flip at tick 30 was outvoted, and since v0.4.0 the log says so. Replica 2 stopped answering at tick 60 and was dropped after the 2-second reply timeout. At tick 120 replica 1 got stuck: the two replicas left disagreed, the known-answer test named replica 1, and the quorum retired it on that tick. Replica 0 then ran alone, checked by a known-answer test every 64 ticks (21 tests in the segment). At tick 1,280 the stuck bit appeared in its result. That was a test tick: the test failed, the replica was retired before its result counted, and the quorum halted at tick 1,281. The segment gave 698 correct results and 0 wrong, and its event log is the same, byte for byte, as on the FlatSat.
 
-Segment 2. Fixed TMR, on the same faults, delivered 119 correct results. From tick 120 it had one good replica and one stuck one, could not tell which was wrong, and detected a disagreement on every tick to 750 without delivering a result.
+In segment 2 fixed TMR delivered 119 correct results on the same faults. From tick 120 it had one good replica and one stuck one, could not tell which was wrong, and detected a disagreement on every tick to 750 without delivering a result.
 
-Segment 3. Replica 1 got stuck at tick 200, was outvoted on ticks 200 to 202 and retired at 202. At 30 seconds, on tick 900, the script killed the voter. Started again, the voter read its checkpoint from tick 900, started two replicas, not three, logged one resume and went on to tick 1,750: 1,750 correct results and 0 wrong. The retired replica stayed retired, and its strikes and the counts carried over.
+In segment 3 replica 1 got stuck at tick 200, was outvoted on ticks 200 to 202 and retired at 202. At 30 seconds, on tick 900, the script killed the voter. Started again, the voter read its checkpoint from tick 900, started two replicas, not three, and logged one resume. It went on to tick 1,750 with 1,750 correct results and 0 wrong. The retired replica stayed retired, and its strikes and the counts carried over.
 
 The voter used 66,004 KiB resident, almost all of it the 64 MB sensor block. Each replica used 464 KiB. The memory scans found the injected self-test flip and nothing else.
 
@@ -81,11 +81,11 @@ After the restart the voter used 5.7% of wall time against its 5% setting (4.6% 
 <Figure name="flight-orbit-2" alt="Timeline of the three segments of run 2 in orbit by tick, with an axis break at tick 300. Faults at ticks 20, 30, 60 and 120, the memory scan at 250 and a stuck bit at 1,280. Segment 1, the shrinking quorum, delivers checked results to tick 1,278 and halts safely at 1,281: 698 correct, 0 wrong. Segment 2, fixed TMR, delivers 119 correct results to tick 119, then detects 631 disagreements and delivers nothing to tick 750. Segment 3 retires the stuck replica at tick 202, is killed at tick 900, resumes from its checkpoint at tick 900 and delivers 1,750 correct results, 0 wrong.">Fig. 1 · Events as the program logged them on OPS-SAT PRETTY, from the files the satellite sent down. The axis breaks at tick 300. Segments 1 and 2 share the lifecycle faults; segment 3 has its own schedule. The cross marks the safe halt, the bar across segment 3 the kill.</Figure>
 
 <Section label="Prediction">
-<Fragment slot="note">Written to ESA on October 20, with the package, two days before the run in orbit.</Fragment>
+<Fragment slot="note">The prediction was written to ESA on October 20 with the package, two days before the run in orbit.</Fragment>
 
 ## What we said it would do
 
-The prediction had four parts. The same events on the same ticks as on the ground: met. 698 correct results and zero wrong in segment 1, with the halt at tick 1,281: 698, zero, 1,281. One resumed line in segment 3: one. Any real upset as an extra sensor_upset line in the log: there was none. We also wrote that the three segments would run in under four minutes: 136 seconds.
+The prediction was the same events on the same ticks as on the ground, and they came on those ticks. Segment 1 was to give 698 correct results and zero wrong, with the halt at tick 1,281, and it did. Segment 3 logged the one resumed line predicted for it. Any real upset would have shown as an extra sensor_upset line in the log, and there was none.
 
 </Section>
 
@@ -94,6 +94,6 @@ The prediction had four parts. The same events on the same ticks as on the groun
 
 ## Next
 
-Run 3 ran in orbit on October 28, with v0.7.0: the same decision core running on F&#x2060;´, NASA JPL's open-source flight software framework, with each replica in a process of its own on the SEPP's two cores and a real process kill. It met its prediction. See <a href="/research/flight-orbit-3/">№ 008</a>.
+Run 3 ran in orbit on October 28 with v0.7.0. The same decision core ran on F&#x2060;´, NASA JPL's open-source flight software framework, with each replica in a process of its own on the SEPP's two cores and a real process kill. It met its prediction (<a href="/research/flight-orbit-3/">№ 008</a>).
 
 </Section>

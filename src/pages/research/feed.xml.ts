@@ -10,7 +10,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: 'Mru research log',
     description:
-      'Everything Mru publishes: the whitepaper, simulation results and software releases, each with its method, its limits and how to cite it.',
+      'The whitepaper, simulation results and software releases from Mru, each with its method, its limits and how to cite it.',
     site: context.site ?? SITE.url,
     trailingSlash: true,
     items: all.map((e) => ({

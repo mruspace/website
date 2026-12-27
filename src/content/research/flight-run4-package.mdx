@@ -3,11 +3,11 @@ number: '010'
 kind: Results
 title: 'Fourth run in orbit: resets, sensors, cFS and real bit flips'
 shortTitle: 'Fourth run in orbit'
-summary: 'On November 20, 2026, Mru Flight v0.9.0 ran on ESA''s OPS-SAT PRETTY: automatic resets, sensor selection and a NASA cFS application with simulated faults, and real bit flips made by software in the replicas'' memory. 0 wrong results in every segment.'
+summary: 'On November 20, 2026, Mru Flight v0.9.0 ran on ESA''s OPS-SAT PRETTY. The run had automatic resets, sensor selection and a NASA cFS application with simulated faults, and real bit flips made by software in the replicas'' memory. Every segment gave 0 wrong results.'
 lede: 'Runs 1 to 3 injected each fault at its symptom. Run 4 also resets a unit and takes it back, handles sensors that disagree, runs the same core under NASA''s core Flight System, and flips bits in memory without telling the manager. It ran in orbit on November 20, 2026, and matched the prediction written four days before, except for one event that came a cycle later.'
 date: 2026-11-18
 updated: 2026-12-27
-readingTime: 7 min
+readingTime: 8 min
 byline:
   - { label: Release, text: v0.9.0, href: 'https://github.com/mruspace/flight/releases/tag/v0.9.0' }
   - { label: Experiment, text: exp4051, href: 'https://github.com/mruspace/flight/blob/main/docs/opssat.md#run-4-v090-flown-november-20-2026' }
@@ -24,18 +24,18 @@ code: { repo: 'https://github.com/mruspace/flight', language: Rust, license: Apa
 import Section from '../../components/research/Section.astro';
 
 <Section label="Status">
-<Fragment slot="note">Version 0.9.0. The fourth and last run on OPS-SAT PRETTY, on a Linux payload processor in user space. Run 3 is <a href="/research/flight-orbit-3/">№ 008</a>.</Fragment>
+<Fragment slot="note">This was the fourth and last run on OPS-SAT PRETTY, with version 0.9.0, on a Linux payload processor in user space. Run 3 is <a href="/research/flight-orbit-3/">№ 008</a>.</Fragment>
 
 ## What ran
 
 On November 20, 2026, at 20:28 UTC, Mru Flight v0.9.0 ran on ESA's OPS-SAT PRETTY satellite, the fourth and last run of experiment exp4051 of the ESA OPS-SAT Space Lab. The OPS-SAT team approved it on November 16, the package went to TU Graz the same day, and TU Graz ran it on the FlatSat on the morning of November 20.
 
-The package, `exp4051-mru-flight-v0.9.0.tar.gz`, has the same shape as run 3: one entry script in the foreground, user space only, no network, 128 MB per process, everything written to `toGround/`. Six segments of 40 seconds run one after the other:
+The package, `exp4051-mru-flight-v0.9.0.tar.gz`, has the same shape as run 3. One entry script runs in the foreground, in user space only, with no network and 128 MB per process, and everything is written to `toGround/`. Six segments of 40 seconds run one after the other:
 
 1. Automatic resets. Replica 1 stops answering at cycles 60 and 300. Replica 2's process is killed with SIGKILL at cycle 150, a real dead unit. The manager resets a silent replica, up to three times.
 2. The same faults with resets off.
 3. The same faults under fixed triple modular redundancy (TMR).
-4. Three simulated sensors: a spike, a drift and a frozen sensor.
+4. Three simulated sensors, with a spike, a drift and a frozen sensor.
 5. The same decision core as an application of NASA's core Flight System (cFS), with the fault schedule of run 1 and a hung replica in place of the killed one.
 6. Real bit flips in each replica process's own memory, made by software.
 
@@ -70,13 +70,13 @@ The same package ran in ESA's environment image on our laptop on November 16 (th
 </Section>
 
 <Section label="Resets">
-<Fragment slot="note">Requirement MRU-RM-024. Off by default (<code>ResetLimit</code> 0). Run 4 sets it to 3.</Fragment>
+<Fragment slot="note">Resets are requirement MRU-RM-024. They are off by default (<code>ResetLimit</code> 0), and run 4 sets the limit to 3.</Fragment>
 
 ## A unit reset, and taken back only on the right answer
 
 When a replica is retired for silence, the F&#x2060;´ `RedundancyManager` sends a reset on its `resetOut` port and starts an admission at the next cycle. The unit comes back only if it gives the right known answer. A unit still silent gets the next reset. After `ResetLimit` resets the manager emits `ResetsExhausted` and keeps the slot retired, so a dead unit cannot cause a reset loop. A replica retired for a wrong answer is never reset.
 
-In orbit, segment 1: replica 1 hung at cycle 60, was lost at 62, reset and taken back at 63 on its known answer. Replica 2's process was killed at 150; it was reset at 153, 155 and 157, stayed silent each time, and was kept out at 159. Replica 1 hung again at 300, was caught in self-check, reset a second time and taken back at 303. The segment ended with two units live and 394 correct results.
+In segment 1 in orbit, replica 1 hung at cycle 60, was lost at 62, and was reset and taken back at 63 on its known answer. Replica 2's process was killed at 150. It was reset at 153, 155 and 157, stayed silent each time and was kept out at 159. Replica 1 hung again at 300, was caught in self-check, reset a second time and taken back at 303. The segment ended with two units live and 394 correct results.
 
 The same faults gave three different ends:
 
@@ -96,37 +96,43 @@ The same faults gave three different ends:
 </Section>
 
 <Section label="Sensors">
-<Fragment slot="note"><code>quorum::sensor</code> in the core, and the F&#x2060;´ component <code>SensorVoter</code> (MRU-SV-001 to 007). Five Kani proofs, 16 in the workspace. The readings are simulated.</Fragment>
+<Fragment slot="note">The code is <code>quorum::sensor</code> in the core and the F&#x2060;´ component <code>SensorVoter</code> (MRU-SV-001 to 007). It has five of the 16 Kani proofs in the workspace. The readings are simulated.</Fragment>
 
 ## One value from readings that differ slightly
 
-Three sensors that read the same quantity never agree to the bit, so a vote on equal values does not work for them. The core chooses one value within a tolerance: the median of three if another reading is within the tolerance of it, the midpoint of two if they agree, a single reading marked unchecked. With two readings that disagree, it delivers nothing, since nothing says which one is right. `SensorVoter` excludes a sensor only after a set number of outlier cycles in a row (5 by default), so a short spike never excludes it.
+Three sensors that read the same quantity never agree to the bit, so a vote on equal values does not work for them. The core chooses one value within a tolerance. With three readings it takes the median if another reading is within the tolerance of it. With two it takes the midpoint if they agree, and a single reading is marked unchecked. With two readings that disagree, it delivers nothing, since nothing says which one is right. `SensorVoter` excludes a sensor only after a set number of outlier cycles in a row (5 by default), so a short spike never excludes it.
 
-Kani proves five properties for every set of three readings and every tolerance: an agreed value is agreed and in range, an outlier is never chosen, nothing is unchecked while two or more readings are in, the median is a median, ties included, and a sensor is excluded exactly after its limit.
+Kani proves five properties for every set of three readings and every tolerance:
 
-Segment 4 runs a spike on sensor 1 at cycle 60, a drift on sensor 2 from cycle 120, and sensor 0 frozen from cycle 260, with a tolerance of 2.00 and noise up to 0.50. In orbit, 399 cycles: 279 correct values, 0 wrong, and 120 cycles with no value after the two readings left disagreed from cycle 279. The spike was masked, and sensor 2 was excluded at cycle 137. A plain average of the same readings was wrong in 261 of the 399 cycles.
+- An agreed value is agreed and in range.
+- An outlier is never chosen.
+- Nothing is unchecked while two or more readings are in.
+- The median is a median, ties included.
+- A sensor is excluded exactly after its limit.
+
+Segment 4 runs a spike on sensor 1 at cycle 60, a drift on sensor 2 from cycle 120, and sensor 0 frozen from cycle 260, with a tolerance of 2.00 and noise up to 0.50. The 399 cycles in orbit gave 279 correct values and 0 wrong, and 120 cycles had no value after the two readings left disagreed from cycle 279. The spike was masked, and sensor 2 was excluded at cycle 137. A plain average of the same readings was wrong in 261 of the 399 cycles.
 
 </Section>
 
 <Section label="cFS">
-<Fragment slot="note">cFE, OSAL and PSP of the cFS bundle v7.0.1, unchanged, as submodules. Mru's app is C99. <a href="https://github.com/mruspace/flight/tree/main/cfs">cfs/</a> in the repository.</Fragment>
+<Fragment slot="note">The build uses cFE, OSAL and PSP of the cFS bundle v7.0.1, unchanged, as submodules. Mru's app is C99, in <a href="https://github.com/mruspace/flight/tree/main/cfs">cfs/</a> in the repository.</Fragment>
 
 ## The same core in NASA's core Flight System
 
-The decision core also runs as a cFS application: three replicas as cFE child tasks, every decision through the core's C interface, a known-answer test of every replica before cycle 1, linked statically into one binary for the flight processor. No sample or lab application is built, so nothing opens a network socket. The app has the core's decisions and the F&#x2060;´ manager's rules around them. It does not have the automatic resets or the sensor voter; those are F&#x2060;´ only.
+The decision core also runs as a cFS application, linked statically into one binary for the flight processor. Its three replicas are cFE child tasks. Every decision goes through the core's C interface, and every replica gets a known-answer test before cycle 1. No sample or lab application is built, so nothing opens a network socket. The app has the core's decisions and the F&#x2060;´ manager's rules around them. The automatic resets and the sensor voter are on the F&#x2060;´ side.
 
-Segment 5 was the first run of the application on flight hardware. As in run 1, it had a bit flip at cycle 60 and a stuck replica at 120. At 240 a replica hung, where run 1 killed it. In orbit: 400 cycles, 318 correct, 3 disagreements caught, 0 wrong, the same counts as on the FlatSat and in ESA's image. The stuck replica 1 was retired on its known answer at cycle 122, the hung replica 0 was lost at cycle 242, and replica 2 went on alone in self-check. No socket was open, and nothing was left behind. On the SEPP the process peaked at 4.5 MB of address space.
+Segment 5 was the first run of the application on flight hardware. As in run 1, it had a bit flip at cycle 60 and a stuck replica at 120. At 240 a replica hung, where run 1 killed it. In orbit it gave 318 correct results over 400 cycles, with 3 disagreements caught and 0 wrong, the same counts as on the FlatSat and in ESA's image. The stuck replica 1 was retired on its known answer at cycle 122, the hung replica 0 was lost at cycle 242, and replica 2 went on alone in self-check. No socket was open, and nothing was left behind. On the SEPP the process peaked at 4.5 MB of address space.
 
 </Section>
 
 <Section label="Bit flips">
-<Fragment slot="note">Requirements MRU-DEP-008 and MRU-DEP-009. Real flips, one bit at a time, made by software in user space.</Fragment>
+<Fragment slot="note">The requirements are MRU-DEP-008 and MRU-DEP-009. The flips are real, one bit at a time, made by software in user space.</Fragment>
 
 ## Closer to the cause
 
-Segment 6 injects at the cause, not the symptom. A thread in each replica process flips one bit at a time in that process's own memory: code, read-only data, data, heap and stacks, in proportion to their size, at random times, 2 flips per second per replica. Each flip is logged before it is made. The package's files are never changed. The manager runs the shrinking quorum with a known-answer test on the last replica every cycle, and it is told nothing about the flips.
+Segment 6 injects at the cause. A thread in each replica process flips one bit at a time in that process's own memory, at random times, 2 flips per second per replica. The flips fall on code, read-only data, data, heap and stacks in proportion to their size. Each flip is logged before it is made. The package's files are never changed. The manager runs the shrinking quorum with a known-answer test on the last replica every cycle, and it is told nothing about the flips.
 
-In orbit, 173 flips hit the three replicas, 149 of them in code. Replica 2 crashed after 41 flips and was lost at cycle 229. Replicas 0 and 1 delivered all 399 results to the end: 0 caught, 0 wrong, and no message dropped on the manager's links. Both then crashed at shutdown, after the last result: the flips had corrupted memory that only their exit code read. The FlatSat gave the same outcome, flip for flip, because the seed fixes when the flips come and where they land.
+In orbit, 173 flips hit the three replicas, 149 of them in code. Replica 2 crashed after 41 flips and was lost at cycle 229. Replicas 0 and 1 delivered all 399 results to the end, with 0 caught, 0 wrong and no message dropped on the manager's links. Both then crashed at shutdown, after the last result: the flips had corrupted memory that only their exit code read. The FlatSat gave the same outcome, flip for flip, because the seed fixes when the flips come and where they land.
 
 The flips found one real flaw before flight. On the ground, a corrupted replica sent a reply too short to decode, and F&#x2060;´'s generated port code in the manager asserted on it and ended the manager process: 1 of 64 native runs at 200 flips per second from start-up. Faults injected at the symptom never sent the manager a malformed message, so they could not find it. In 0.9.0 the manager checks every message from a replica on its link before F&#x2060;´'s hub sees it. A message that is not exactly one well-formed reply, or one more than four in a cycle, is dropped and counted. A replica that sends only garbage is then silent to the manager, and is lost. In 160 native runs after the fix, the manager never crashed.
 
@@ -135,7 +141,7 @@ A replica that a flip sets spinning stops at 2 seconds of CPU time, one that wri
 </Section>
 
 <Section label="Prediction">
-<Fragment slot="note">Sent to the OPS-SAT team with the package on November 16, 2026, before any run on the FlatSat or in orbit.</Fragment>
+<Fragment slot="note">The prediction was sent to the OPS-SAT team with the package on November 16, 2026, before any run on the FlatSat or in orbit.</Fragment>
 
 ## What we said it would do
 
@@ -150,6 +156,6 @@ The four F&#x2060;´ processes used 0.47% to 1.41% of wall time, measured on the
 
 ## The series
 
-Run 4 completes the series on PRETTY: four runs in orbit, each against a prediction written before it, 0 wrong results in all of them.
+Run 4 completes the series of four runs in orbit on PRETTY. Each ran against a prediction written before it, and all of them gave 0 wrong results.
 
 </Section>
