@@ -73,15 +73,13 @@ const TILES = [
         </p>
         <p class="soft">
           Stepping down from three replicas to two to one is{' '}
-          <a href="https://docs.mru.space/concepts/prior-art/">not new</a>: the Space Shuttle&#39;s computers did it.
-          Mru adds three things. It degrades on its own, with no ground team. Its decision core is small and verified.
-          Its trade data is public.
+          <a href="https://docs.mru.space/concepts/prior-art/">not new</a>. The Space Shuttle&#39;s computers did it.
+          Mru does it with no ground team, on a decision core that is small and verified, and its trade data is public.
         </p>
         <p class="soft">
-          What it costs to reach the hardware. Batteries, sensors and mechanical work cause most of these visits, not
-          processor failure, and Mru does not remove them. Mru keeps the replicas that are left doing checked work
-          between visits. Mru Field runs on one processor, such as a Linux board, and runs the three replicas on it. Mru
-          Flight puts the replicas on two or more processors.
+          The four figures below show what it costs to reach the hardware. Batteries, sensors and mechanical work cause
+          most of these visits. Between visits Mru keeps the replicas that are left doing checked work. Mru Field runs
+          three replicas on one processor, such as a Linux board. Mru Flight puts them on two or more processors.
         </p>
       </div>
     </div>
@@ -175,9 +173,9 @@ const TILES = [
           Vote on three. Compare on two. Self-check on one.
         </h2>
         <p class="soft">
-          On three replicas, Mru votes as fixed TMR does. On two, a mismatch triggers a known-answer test that can find
-          and retire the bad replica, where fixed TMR stays in disagreement. On one, the last processor computes twice
-          and delivers a result only when both runs match. Remove a processor to compare.
+          With three replicas Mru votes as fixed TMR does. With two, a mismatch triggers a known-answer test that can
+          find and retire the bad replica, where fixed TMR stays in disagreement. The last replica computes each result
+          twice and delivers it only when both runs match. Fail one below to compare.
         </p>
         <a class="link-more" href="https://docs.mru.space/concepts/shrinking-quorum/">
           The full rule, in the docs
@@ -198,10 +196,10 @@ const TILES = [
           {t('dusk.work_vs_tmr')} the useful work of fixed TMR, on the same hardware.
         </h2>
         <p class="soft">
-          Dusk, our open-source Monte Carlo: {t('dusk.runs')} missions on processors that fail and are never repaired.
-          Every policy sees the same fault history. This assumes no ground support after launch. With{' '}
-          <a href="/research/dusk-results/#when-the-ground-can-help">ground support that never ends</a>, the gain is{' '}
-          {t('dusk.ground.never')}.
+          Dusk, our open-source Monte Carlo simulator, ran {t('dusk.runs')} missions on processors that fail and are
+          never repaired, with the same fault history for every policy. The result assumes no ground support after
+          launch. With <a href="/research/dusk-results/#when-the-ground-can-help">ground support that never ends</a>,
+          the gain is {t('dusk.ground.never')}.
         </p>
         <p class="soft">
           Against autonomous baselines the result is mixed. Cold standby does more work when an unpowered spare ages at
@@ -209,14 +207,12 @@ const TILES = [
           far more wrong results.
         </p>
         <p class="soft">
-          <a href="/research/flight-orbit/">In orbit on ESA&#39;s OPS-SAT PRETTY</a>, October 18, 2026: 2,745 correct
-          results and 0 wrong over 5,250 ticks, where fixed triple redundancy stopped at 239.{' '}
-          <a href="/research/flight-orbit-2/">Again on October 22</a>: down to one replica, then a safe halt with 0
-          wrong results, and a resume after the program was killed.{' '}
-          <a href="/research/flight-orbit-3/">On October 28</a>, as F&#180; components: down to one replica with 0 wrong
-          results, and a restart of the manager from its state file.{' '}
-          <a href="/research/flight-run4-package/">On November 20</a>: resets, sensor selection and a cFS application
-          under simulated faults, and 173 real bit flips made by software, with 0 wrong results in every segment.
+          Mru Flight has run four times in orbit on ESA&#39;s OPS-SAT PRETTY, from October 18 to November 20, 2026, with{' '}
+          {t('flight.orbit.correct')} correct outputs and {t('flight.orbit.wrong')} wrong. In the first run it delivered
+          2,745 correct results over 5,250 ticks, where fixed triple redundancy stopped at 239. The reports for{' '}
+          <a href="/research/flight-orbit/">run 1</a>, <a href="/research/flight-orbit-2/">run 2</a>,{' '}
+          <a href="/research/flight-orbit-3/">run 3</a> and <a href="/research/flight-run4-package/">run 4</a> give the
+          faults and the counts of each.
         </p>
       </div>
       <div class="stack-l">
@@ -279,7 +275,7 @@ const TILES = [
             </tbody>
           </table>
         </div>
-        <p class="tiny">Scope: parameters are illustrative. The aging rate of an unpowered spare is swept.</p>
+        <p class="tiny">Dusk&#39;s parameters are illustrative, and the aging rate of an unpowered spare is swept.</p>
         <a class="link-more" href="/research/dusk-results/">
           Full results and method
         </a>
@@ -300,8 +296,8 @@ const TILES = [
       </div>
       <div class="stack-m">
         <p class="lede">
-          Mru fits when three things are true: the equipment has a processor with room to run your task three times, it
-          must run unattended for months or longer, and a repair visit is slow, costly or impossible.
+          Mru fits equipment that must run unattended for months or longer, where a repair visit is slow, costly or
+          impossible. Mru Field also needs a processor with room to run your task three times.
         </p>
         <a class="link-more" href="/use-cases/">
           See more use cases
@@ -331,14 +327,11 @@ const TILES = [
 
   <!-- 7 · Products and path -->
   <section class="wrap section stack-l" aria-labelledby="h-path">
-    <div class="split">
-      <div class="stack-m">
-        <p class="eyebrow">Products</p>
-        <h2 id="h-path" class="h2">
-          One core, on Earth and in space.
-        </h2>
-      </div>
-      <p class="lede">The same core runs in both products.</p>
+    <div class="stack-m">
+      <p class="eyebrow">Products</p>
+      <h2 id="h-path" class="h2">
+        One core, on Earth and in space.
+      </h2>
     </div>
     <div class="cards two">
       <a class="card lead" href="/field/" style="text-decoration: none">
@@ -349,8 +342,7 @@ const TILES = [
           Mru Field
         </h3>
         <p class="soft" style="margin-top: 12px">
-          For hard-to-reach systems on Earth: ocean observatories, buoys, offshore and remote sites. Annual license per
-          site or fleet, with support.
+          For hard-to-reach systems on Earth, such as ocean observatories, buoys and offshore and remote sites.
         </p>
         <span class="link-more">Mru Field</span>
       </a>
@@ -360,9 +352,8 @@ const TILES = [
           Mru Flight
         </h3>
         <p class="soft" style="margin-top: 12px">
-          Onboard software for spacecraft, built on NASA JPL&#39;s F&#180;, with a cFS application. It has run four
-          times in orbit, on ESA&#39;s OPS-SAT PRETTY (v0.3.1, v0.4.0, v0.7.0 and v0.9.0, the last two as F&#180;
-          components, the last with the cFS application). Per mission, with support.
+          Onboard software for spacecraft, as components for NASA JPL&#39;s F&#180; and an application for NASA&#39;s
+          cFS. It has run four times in orbit on ESA&#39;s OPS-SAT PRETTY.
         </p>
         <span class="link-more">Mru Flight</span>
       </a>
@@ -379,7 +370,7 @@ const TILES = [
       </a>
     </div>
     <p class="tiny">
-      Open core: the decision core and the simulator are public under Apache 2.0, and the whitepaper under CC BY 4.0. We
+      The decision core and the simulator are open source under Apache 2.0, and the whitepaper is under CC BY 4.0. We
       sell integration, support and simulation of your own hardware.
     </p>
   </section>

@@ -106,7 +106,7 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Architecture' }];
     <div class="split">
       <div class="stack-m">
         <p class="eyebrow">The shrinking quorum</p>
-        <h2 class="h2">Same hardware. Two designs.</h2>
+        <h2 class="h2">Two designs on the same hardware.</h2>
       </div>
       <p class="lede">
         Fixed triple modular redundancy (TMR) votes on three processors and stops when it can no longer form a majority.
@@ -117,7 +117,7 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Architecture' }];
       <table class="tbl" style="font-size: 18px">
         <thead>
           <tr>
-            <th>Processors left</th>
+            <th>Replicas left</th>
             <th>Fixed TMR</th>
             <th>Mru</th>
           </tr>
@@ -162,8 +162,7 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Architecture' }];
           waited for the ground.
         </p>
         <p class="soft">
-          Mru adds three things: it degrades on its own with no ground team, its decision core is small and verified,
-          and its trade data is public.
+          Mru does it with no ground team, on a decision core that is small and verified, and its trade data is public.
         </p>
         <a class="link-more" href="https://docs.mru.space/concepts/prior-art/">
           Prior art and related work, with sources
@@ -178,12 +177,12 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Architecture' }];
     <div class="split">
       <div class="stack-m">
         <p class="eyebrow">Six layers</p>
-        <h2 class="h2">Six layers. The lower the layer, the smaller and more verified.</h2>
+        <h2 class="h2">The lower the layer, the smaller and more verified it is.</h2>
       </div>
       <div class="stack-m">
         <p>
-          The whitepaper resolves a paradox: a system must be simple enough to be correct, and complex enough to decide
-          things alone. The answer is layers. The lower the layer, the smaller and more verified it is.
+          The whitepaper resolves a paradox: a system must be simple enough to be correct and complex enough to decide
+          things alone. Its answer is six layers.
         </p>
         <p class="soft small">
           This is the full architecture from the whitepaper. Today the software implements the Layer 1 quorum and its
@@ -196,8 +195,8 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Architecture' }];
         <span class="lv">L5</span>
         <h3>Bounded self-change</h3>
         <p>
-          A constitution in read-only memory. Rules can adapt how the mission is pursued, never what the mission is.
-          Every change can roll back.
+          A constitution sits in read-only memory. Rules can adapt how the mission is pursued but never what the mission
+          is, and every change can roll back.
         </p>
       </div>
       <div class="stratum">
@@ -208,7 +207,10 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Architecture' }];
       <div class="stratum">
         <span class="lv">L3</span>
         <h3>Science and knowledge triage</h3>
-        <p>Rule-based, not neural networks: legible and bounded. Decides what is worth keeping as storage decays.</p>
+        <p>
+          It decides what is worth keeping as storage decays. It uses rules, not neural networks, because rules are
+          legible and bounded.
+        </p>
       </div>
       <div class="stratum">
         <span class="lv">L2</span>
@@ -227,8 +229,8 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Architecture' }];
         <span class="lv">L0</span>
         <h3>Survival kernel</h3>
         <p>
-          Design targets: about 200 to 500 instructions, under 10,000 lines of verified code, under half a watt in
-          hibernation. Its job is to keep the system alive.
+          Its job is to keep the system alive. The design targets are about 200 to 500 instructions, under 10,000 lines
+          of verified code and under half a watt in hibernation.
         </p>
       </div>
     </div>

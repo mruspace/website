@@ -15,11 +15,11 @@ const faq = [
   },
   {
     q: 'What evidence is there today?',
-    a: `Simulation over ${t('dusk.runs')} missions, a fault-injection demo and a bench on real processes, ${t('flight.kani.total')} Kani proofs, ${t('flight.orbit.runs')} runs in orbit on ESA's OPS-SAT PRETTY with the same decision core (${t('flight.orbit.correct')} correct outputs, ${t('flight.orbit.wrong')} wrong), and the supervisor's own tests, scenario checks, power cuts, staged-update and flood benches, in its repository. The next step is a pilot on your equipment.`,
+    a: `The decision core has run ${t('flight.orbit.runs')} times in orbit on ESA's OPS-SAT PRETTY, with ${t('flight.orbit.correct')} correct outputs and ${t('flight.orbit.wrong')} wrong. It has ${t('flight.kani.total')} Kani proofs, a fault-injection demo, a bench on real processes and a simulation over ${t('dusk.runs')} missions. The supervisor's repository holds its own tests, scenario checks, power cuts and the staged-update and flood benches.`,
   },
   {
     q: 'How is it priced?',
-    a: 'An annual license per site or per fleet, with support. We discuss terms once we know the hardware and the deployment.',
+    a: 'We discuss terms once we know the hardware and the deployment.',
   },
   {
     q: 'Do we need to change our code?',
@@ -50,15 +50,15 @@ const faq = [
       </div>
       <div class="stack-m">
         <p class="lede">
-          Mru Field runs your task as three replicas on one processor, the one already in your enclosure. Each cycle it
-          reads the input once, hands the same bytes to every replica, and decides which result to trust. As replicas
-          fail, it moves from voting to comparing to self-checking, and keeps delivering checked results until none are
-          left.
+          Mru Field keeps a hard-to-reach system delivering checked results as its components degrade or fail. We
+          integrate it with the processor already in your enclosure, where it runs your task as three replicas. Each
+          cycle it reads the input once, hands the same bytes to every replica and decides which result to trust. As
+          replicas fail it moves from voting to comparing to self-checking.
         </p>
         <p class="soft small">
           Status: version {t('field.version')}. Its decision core is the code that flew in all four Mru Flight runs on
-          ESA&#39;s OPS-SAT PRETTY: {t('flight.orbit.correct')} correct outputs in orbit, {t('flight.orbit.wrong')}{' '}
-          wrong.
+          ESA&#39;s OPS-SAT PRETTY, with {t('flight.orbit.correct')} correct outputs in orbit and{' '}
+          {t('flight.orbit.wrong')} wrong.
         </p>
         <div class="row">
           <a class="btn hero-contact" href="#request">
@@ -88,7 +88,7 @@ const faq = [
     <div class="split" style="margin-bottom: 56px">
       <div class="stack-m">
         <p class="eyebrow">What it does</p>
-        <h2 class="h2">Four things at its core.</h2>
+        <h2 class="h2">It keeps delivering checked results as replicas fail.</h2>
       </div>
       <p class="lede">
         Fixed triple redundancy stops at the second replica failure. Mru Field continues with what is left, and tells
@@ -130,7 +130,7 @@ const faq = [
         </p>
         <h3 class="h3">Logs every decision</h3>
         <p class="soft small">
-          Mode changes, retirements, detected and delivered results, and every resume after a power cut, for your
+          It logs every mode change, retirement, detected or delivered result and resume after a power cut, for your
           telemetry.
         </p>
       </div>
@@ -143,7 +143,7 @@ const faq = [
     <div class="split">
       <div class="stack-m">
         <p class="eyebrow">Requirements and limits</p>
-        <h2 class="h2">What it needs, and what it does not do.</h2>
+        <h2 class="h2">What Mru Field needs and what it costs.</h2>
         <a class="link-more" href="https://docs.mru.space/field/">
           The full reference, in the docs
         </a>
@@ -159,14 +159,18 @@ const faq = [
             <td style="width: 30%">Processors</td>
             <td>
               Mru Field runs on one processor, such as a Linux board, and we integrate it with your system. The
-              supervisor runs three replicas of your task on it, and still works with one, in self-check mode. The three
-              replicas on one processor catch faults in the replicas. Mru Flight, for spacecraft, puts the replicas on
-              two or more processors.
+              supervisor runs three replicas of your task on that processor and still works with one, in self-check
+              mode. With all three on one processor, they catch faults in a replica. Mru Flight, for spacecraft, puts
+              the replicas on two or more processors.
             </td>
           </tr>
           <tr>
-            <td>Platforms today</td>
-            <td>Linux on ARM64, 32-bit ARM and x86_64. Decision core also builds bare-metal for ARM Cortex-M.</td>
+            <td>Platforms</td>
+            <td>
+              We integrate Mru Field with the processor and operating system you already run. It is built and tested
+              today on Linux for ARM64, 32-bit ARM and x86_64, and the decision core also builds bare-metal for ARM
+              Cortex-M.
+            </td>
           </tr>
           <tr>
             <td>Footprint</td>
@@ -179,8 +183,8 @@ const faq = [
           <tr>
             <td>Throughput cost</td>
             <td>
-              Three computations per cycle while three replicas are alive. With two, a mismatch loses that result and
-              costs a known-answer test on both. On the last one the task computes twice per cycle.
+              The task computes three times per cycle while three replicas are alive. With two, a mismatch loses that
+              result and costs a known-answer test on both. The last replica computes twice per cycle.
             </td>
           </tr>
           <tr>
@@ -214,11 +218,11 @@ const faq = [
           <tr>
             <td>Network</td>
             <td>
-              Your task cannot open a network socket, whatever build it runs: a build with right answers that floods a
-              network sends nothing. Under a flooded input, the supervisor can keep the newest record, and a jammed
-              output cannot hold it. <a href="/research/field-staged-updates/">Measured on the bench</a>:{' '}
-              {t('field.flood.datagrams_unlocked')} packets out with the lock off, {t('field.flood.datagrams_locked')}{' '}
-              with it on. Linux. Field does not run your network.
+              Your task cannot open a network socket, whatever build it runs, so a build with right answers that floods
+              a network sends nothing. Under a flooded input the supervisor can keep the newest record, and a jammed
+              output cannot hold it. <a href="/research/field-staged-updates/">Measured on the bench</a> on Linux,{' '}
+              {t('field.flood.datagrams_unlocked')} packets went out with the lock off and{' '}
+              {t('field.flood.datagrams_locked')} with it on. Field does not run your network.
             </td>
           </tr>
           <tr>
@@ -233,16 +237,16 @@ const faq = [
         <span class="lv">Yours</span>
         <h3>Instrument and control code</h3>
         <p>
-          Your task: a function from an input record to an output record, in any language. Sampling and telemetry
-          unchanged.
+          Your task is a function from an input record to an output record, in any language. Sampling and telemetry stay
+          as they are.
         </p>
       </div>
       <div class="stratum base">
         <span class="lv">Mru</span>
         <h3>Mru Field</h3>
         <p>
-          Acquisition once, shrinking quorum, health record, known-answer tests, checkpoint and resume, staged updates,
-          flood limits, decision log.
+          It reads each input once, runs the shrinking quorum and keeps a health record. It also does known-answer
+          tests, checkpoint and resume, staged updates, flood limits and the decision log.
         </p>
       </div>
       <div class="stratum">
@@ -332,7 +336,7 @@ const faq = [
     <div class="split">
       <div class="stack-m">
         <p class="eyebrow">How we work with you</p>
-        <h2 class="h2">Simulate. Pilot. Then the fleet.</h2>
+        <h2 class="h2">We start from the system you run.</h2>
       </div>
       <p class="lede">Each step is small enough to stop after.</p>
     </div>
@@ -348,12 +352,12 @@ const faq = [
       <div class="stack-s">
         <p class="n">2 · Pilot</p>
         <h3 class="h3">One site, months unattended</h3>
-        <p class="soft small">Mru Field on your own equipment, with the decision log in your telemetry.</p>
+        <p class="soft small">Mru Field runs on your own equipment, with the decision log in your telemetry.</p>
       </div>
       <div class="stack-s">
         <p class="n">3 · Fleet</p>
-        <h3 class="h3">License and support</h3>
-        <p class="soft small">Annual license per site or fleet, with support.</p>
+        <h3 class="h3">The rest of your sites</h3>
+        <p class="soft small">Mru Field runs across the fleet, with support.</p>
       </div>
     </div>
   </section>

@@ -24,7 +24,7 @@ const faq = [
   },
   {
     q: 'How is it priced?',
-    a: 'Per mission, with support. We discuss terms once we know the mission and its hardware.',
+    a: 'We discuss terms once we know the mission and its hardware.',
   },
 ];
 ---
@@ -51,13 +51,14 @@ const faq = [
       </div>
       <div class="stack-m">
         <p class="lede">
-          Onboard software for the processors you already fly. A small Rust decision core, checked with the Kani model
-          checker, as components for NASA JPL's F&#180; framework and an application for NASA's core Flight System, with
-          a C interface for other flight software frameworks.
+          Mru Flight is onboard software that keeps a spacecraft delivering checked results as its processors fail. We
+          integrate it with the processors and flight software you already fly. Its small Rust decision core is checked
+          with the Kani model checker. It comes as components for NASA JPL's F&#180; framework and as an application for
+          NASA's core Flight System, with a C interface for other flight software frameworks.
         </p>
         <p class="soft small">
-          Status: version {t('flight.version')}. Flown on ESA&#39;s OPS-SAT PRETTY in {t('flight.orbit.runs')} runs,
-          from October 18 to November 20, 2026: {t('flight.orbit.correct')} correct outputs in orbit,{' '}
+          Status: version {t('flight.version')}. It flew on ESA&#39;s OPS-SAT PRETTY in {t('flight.orbit.runs')} runs
+          from October 18 to November 20, 2026, with {t('flight.orbit.correct')} correct outputs in orbit and{' '}
           {t('flight.orbit.wrong')} wrong.
         </p>
         <div class="row">
@@ -111,9 +112,10 @@ const faq = [
         alt="Correct results over 20,000 ticks. Fixed TMR stops at 8,993. The shrinking quorum reaches 14,490."
       />
       <figcaption class="cap">
-        One run, same seed and faults: one replica stuck at tick 4,000, another dead at 9,000. Fixed TMR: 8,993 correct
-        results. Mru Flight: 14,490. In orbit, 5,250 ticks: shrinking quorum 2,745 correct results, 0 wrong. Fixed
-        triple redundancy: 239, then a detected disagreement on every tick to 4,500.
+        In one run with the same seed and faults, one replica stuck at tick 4,000 and another died at 9,000. Fixed TMR
+        delivered 8,993 correct results and Mru Flight 14,490. In orbit over 5,250 ticks, the shrinking quorum delivered
+        2,745 correct results and 0 wrong. Fixed triple redundancy delivered 239, then detected a disagreement on every
+        tick to 4,500.
       </figcaption>
     </figure>
   </section>
@@ -159,9 +161,9 @@ const faq = [
         </p>
         <h3 class="h3">Never less than fixed TMR</h3>
         <p class="soft small">
-          Measured over whole runs: ten seeds in the scenario tests and {t('flight.bench.pairs')} run pairs on the
-          bench, none below fixed TMR. Mru also retires replicas that fixed TMR keeps, so it keeps delivering after
-          fixed TMR stops.
+          Over whole runs, none of the ten seeds in the scenario tests and none of the {t('flight.bench.pairs')} run
+          pairs on the bench fell below fixed TMR. Mru also retires replicas that fixed TMR keeps, so it keeps
+          delivering after fixed TMR stops.
         </p>
       </div>
     </div>
@@ -171,7 +173,7 @@ const faq = [
     <div class="split">
       <div class="stack-m">
         <p class="eyebrow">Requirements and limits</p>
-        <h2 class="h2">What it needs, and what it does not do.</h2>
+        <h2 class="h2">What Mru Flight needs and what it costs.</h2>
         <a class="link-more" href="https://docs.mru.space/core/fprime/">
           The full reference, in the docs
         </a>
@@ -182,45 +184,45 @@ const faq = [
             <tr>
               <td style="width: 32%">Processors</td>
               <td>
-                Mru Flight: three replicas of the same task, on two or more processors. Continues on two, then one. Each
-                processor costs power. In orbit, all three replicas ran on one processor, the SEPP.
+                Mru Flight runs three replicas of the same task on two or more processors and continues on two, then
+                one. Each processor costs power. In orbit all three replicas ran on one processor, the SEPP.
               </td>
             </tr>
             <tr>
-              <td>Targets today</td>
+              <td>Targets</td>
               <td>
-                Decision core: <code>no_std</code>, built in CI for bare-metal ARM Cortex-M. Demo and bench: static
-                Linux binaries for 64-bit and 32-bit ARM and x86_64, tested in CI, natively and under emulation. In
-                orbit on OPS-SAT PRETTY&#39;s SEPP (two Cortex-A9 cores): the demo twice, the F&#180; deployment twice
-                and the cFS application once.
+                We integrate Mru Flight with the processors you already fly. The decision core is <code>no_std</code>{' '}
+                and has no dependencies, and CI builds it for bare-metal ARM Cortex-M. The demo and the bench are static
+                Linux binaries for 64-bit ARM, 32-bit ARM and x86_64, tested in CI natively and under emulation. On
+                OPS-SAT PRETTY&#39;s SEPP (two Cortex-A9 cores) the demo ran twice, the F&#180; deployment twice and the
+                cFS application once.
               </td>
             </tr>
             <tr>
               <td>Framework</td>
               <td>
-                F&#180; v4.4.1 components, built and tested: RedundancyManager, HealthRegistry, ReplicaHost and
-                SensorVoter for flight, and the test-only FaultInjector, RunRecorder and SensorSim. The manager resets a
-                replica that falls silent and takes it back only on the right known answer, a set number of times. A
-                first F&#180; deployment runs them with F&#180;&#39;s own services, built for the OPS-SAT flight
-                processor, with each replica in a process of its own on the processor&#39;s two cores. It ran in orbit
-                on October 28, 2026, the third OPS-SAT run, and again on November 20, 2026, the fourth; runs 1 and 2
-                used the demo voter and replicas. The same core also runs as an application of NASA&#39;s core Flight
-                System (cFS v7.0.1), which ran in orbit in run 4.
+                The flight components for F&#180; v4.4.1 are RedundancyManager, HealthRegistry, ReplicaHost and
+                SensorVoter. FaultInjector, RunRecorder and SensorSim are for tests only. The manager resets a replica
+                that falls silent and takes it back only on the right known answer, a set number of times. An F&#180;
+                deployment runs the components with F&#180;&#39;s own services, with each replica in a process of its
+                own. It ran in orbit in runs 3 and 4. The same core also runs as an application of NASA&#39;s core
+                Flight System (cFS v7.0.1), which ran in orbit in run 4.
               </td>
             </tr>
             <tr>
               <td>Throughput cost</td>
               <td>
-                None with three replicas alive. With two, a mismatch loses that result and costs a known-answer test on
-                both. Half rate on the last one.
+                There is no cost with three replicas alive. With two, a mismatch loses that result and costs a
+                known-answer test on both. The last replica runs at half rate.
               </td>
             </tr>
             <tr>
               <td>Footprint</td>
               <td>
-                At most {t('flight.footprint.linux-x86_64')} per process over every bench run on three hosts,{' '}
+                Each process used at most {t('flight.footprint.linux-x86_64')} over every bench run on three hosts, and{' '}
                 {t('flight.footprint.linux-aarch64')} on 64-bit ARM Linux. The core is <code>no_std</code>, allocates
-                nothing and has no dependencies. In orbit on the SEPP: voter 65,992 KiB, replicas 452 KiB.
+                nothing and has no dependencies. In orbit on the SEPP the voter used 65,992 KiB of resident memory and
+                each replica 452 KiB.
               </td>
             </tr>
             <tr>
@@ -235,8 +237,8 @@ const faq = [
               <td>Input agreement</td>
               <td>
                 The demo gives every replica the same input, derived from the tick. For up to three readings of one
-                quantity, the core chooses one value within a tolerance and excludes a sensor that keeps disagreeing,
-                with Kani proofs; with two readings left that disagree, it delivers nothing.
+                quantity, the core chooses one value within a tolerance and excludes a sensor that keeps disagreeing.
+                Kani proofs cover this choice. With two readings left that disagree, it delivers nothing.
               </td>
             </tr>
             <tr>
@@ -312,11 +314,11 @@ const faq = [
     <div class="split">
       <div class="stack-m">
         <p class="eyebrow">In orbit</p>
-        <h2 class="h2">What exists today.</h2>
+        <h2 class="h2">Four runs in orbit on ESA&#39;s OPS-SAT PRETTY.</h2>
       </div>
       <p class="lede">
-        The decision core and its F&#180; components are built, tested and measured, and have run in orbit: the demo
-        twice, then the F&#180; components twice, the second time with a cFS application.
+        The decision core and its F&#180; components are built, tested and measured. In orbit the demo ran twice and the
+        F&#180; components twice, the second time with a cFS application.
       </p>
     </div>
     <div class="strata">
@@ -324,29 +326,40 @@ const faq = [
         <span class="lv">Now</span>
         <h3>Core, F&#180; components and bench</h3>
         <p>
-          Rust core with Kani proofs, F&#180; components that give the demo&#39;s counts, a bench of three replica
-          processes on general-purpose hosts, resets survived, and four runs in orbit, the last with automatic resets,
-          sensor selection, a cFS application and real bit flips made by software. v{t('flight.version')}.
+          Version {t('flight.version')} has a Rust core with Kani proofs, F&#180; components that give the demo&#39;s
+          counts and a bench of three replica processes on general-purpose hosts. It survives resets. The last of its
+          four runs in orbit had automatic resets, sensor selection, a cFS application and real bit flips made by
+          software.
         </p>
       </div>
       <div class="stratum base">
         <span class="lv">Orbit</span>
-        <h3>Ran in orbit, October 18, 22 and 28 and November 20, 2026</h3>
+        <h3>Ran in orbit on October 18, 22 and 28 and November 20, 2026</h3>
         <p>
-          The experiment on OPS-SAT PRETTY (exp4051): faults from a schedule, with the software&#39;s own memory sensor
-          logged. After ESA&#39;s software environment test on October 15, 2026, and TU Graz&#39;s FlatSat test on the
-          flight processor on October 16, v0.3.1{' '}
-          <a href="/research/flight-orbit/">ran in orbit on October 18 at 09:45 UTC</a>: three software replicas on one
-          Linux processor, in user space. Both policies exited 0 and matched the prediction written before the run.
-          v0.4.0 <a href="/research/flight-orbit-2/">ran again on October 22</a>: three replicas down to one, a stuck
-          bit on the last one caught for a safe halt with 0 wrong results, and a resume from a checkpoint after the
-          program was killed. It matched its prediction too. v0.7.0{' '}
-          <a href="/research/flight-orbit-3/">ran on October 28</a> as F&#180; components, each replica a process of its
-          own on the processor&#39;s two cores: down to one replica with 0 wrong results after a real process kill, and
-          a restart of the manager from its state file, as predicted. v0.9.0{' '}
-          <a href="/research/flight-run4-package/">ran on November 20</a>: a silent unit reset and taken back only on
-          the right answer, sensors that disagree, the core as a cFS application, all with simulated faults, and 173
-          real bit flips made by software in the replicas&#39; memory. 0 wrong results in every segment, as predicted.
+          The experiment on OPS-SAT PRETTY (exp4051) takes its faults from a schedule and logs the software&#39;s own
+          memory sensor. ESA&#39;s software environment test was on October 15, 2026, and TU Graz&#39;s FlatSat test on
+          the flight processor was on October 16.
+        </p>
+        <p>
+          Run 1, v0.3.1, <a href="/research/flight-orbit/">ran on October 18 at 09:45 UTC</a> as three software replicas
+          on one Linux processor, in user space. Both policies exited 0 and matched the prediction written before the
+          run.
+        </p>
+        <p>
+          Run 2, v0.4.0, <a href="/research/flight-orbit-2/">ran on October 22</a>. It went from three replicas to one,
+          caught a stuck bit on the last one for a safe halt with 0 wrong results and resumed from a checkpoint after
+          the program was killed, as predicted.
+        </p>
+        <p>
+          Run 3, v0.7.0, <a href="/research/flight-orbit-3/">ran on October 28</a> as F&#180; components, with each
+          replica in a process of its own on the processor&#39;s two cores. It went down to one replica with 0 wrong
+          results after a real process kill and restarted the manager from its state file, as predicted.
+        </p>
+        <p>
+          Run 4, v0.9.0, <a href="/research/flight-run4-package/">ran on November 20</a>. A silent unit was reset and
+          taken back only on the right answer, sensors disagreed and the core ran as a cFS application, all with
+          simulated faults. Software also made 173 real bit flips in the replicas&#39; memory. Every segment gave 0
+          wrong results, as predicted.
         </p>
       </div>
     </div>
