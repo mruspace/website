@@ -206,8 +206,9 @@ const faq = [
             <td>
               A new build of your task comes in one slot at a time, and the old build checks every result until the last
               switch. On its first fault, the new build is taken out of every slot.{' '}
-              <a href="/research/field-staged-updates/">Measured on the bench</a>: every bad build rejected, 0 wrong
-              results. The new build must give the same results as the old one.
+              <a href="/research/field-staged-updates/">Measured on the bench</a>, every build whose bug showed before
+              the last switch was rejected, with 0 wrong results. The new build must give the same results as the old
+              one.
             </td>
           </tr>
           <tr>

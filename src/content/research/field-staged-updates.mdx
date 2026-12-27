@@ -3,10 +3,10 @@ number: '009'
 kind: Release
 title: 'What a nationwide ground stop shows about redundancy: staged updates and flood limits in Mru Field'
 shortTitle: 'Staged updates and flood limits'
-summary: 'One change can stop a whole system in two ways. A bad update reaches every copy at once, or a part with right answers floods what it shares. Mru Field handles each: a new build is checked against the old one, and the task is locked off the network. On the bench, every bad build was rejected with 0 wrong outputs, and a build that floods sent 0 packets.'
+summary: 'One change can stop a whole system in two ways. A bad update reaches every copy at once, or a part with right answers floods what it shares. Mru Field handles each: a new build is checked against the old one, and the task is locked off the network. On the bench every build whose bug showed before the last switch was rejected, with 0 wrong outputs, and a build that floods sent 0 packets.'
 lede: 'On November 13, data flooded the FAA''s network from two remote sites, one where a new router was going in, and departures across the US were held for more than four hours. One change can stop a whole system in two ways: a bad update that reaches every copy, or a part with right answers that floods what it shares. Mru Field handles both.'
 date: 2026-11-14
-updated: 2026-11-16
+updated: 2026-12-27
 readingTime: 10 min
 byline:
   - { label: Releases, text: v0.2.0, href: 'https://github.com/mruspace/field/releases/tag/v0.2.0' }
@@ -137,11 +137,11 @@ We gave the demo task a switch that makes a bad build: one that crashes, hangs, 
 
 All at once, a crash or a hang took down all three replicas on the same cycle, and the run halted. A build with wrong answers was worse: all three replicas agreed, the vote passed, and 4,501 wrong outputs went out with nothing to flag them.
 
-By staged update, every bad build was rejected on the cycle its bug first showed. Every slot went back to the old build, three replicas stayed alive, and no wrong output was delivered. A rejection in the second trial withheld one cycle.
+By staged update, every build whose bug showed before the last switch was rejected on the cycle the bug first showed, with 0 wrong outputs. Every slot went back to the old build and three replicas stayed alive. A rejection in the second trial withheld one cycle. The build that went wrong from cycle 2,500 got through with 2,501 wrong outputs, because its last switch was on cycle 2,000.
 
 </Section>
 
-<Figure name="field-staged" alt="Correct outputs of 5,000 per bad build, staged update against all at once. Crashes on cycle 500: 5,000 and 499, halted at 500. Hangs on cycle 500: 5,000 and 499, halted at 500. Wrong from cycle 500: 5,000 and 499 plus 4,501 wrong. Wrong on 1 input in 97: 5,000 and 4,949 plus 51 wrong. Fails its known-answer test: 5,000 and 0, never started. Crashes on cycle 1,500: 4,999 and 1,499, halted at 1,500. Hangs on cycle 1,500: 4,999 and 1,499, halted at 1,500. Wrong from cycle 1,500: 4,999 and 1,499 plus 3,501 wrong. Wrong from cycle 2,500, after the last switch: 2,499 plus 2,501 wrong both ways.">Fig. 2 · Correct outputs per run of 5,000 cycles, each bad build brought in both ways. The last row is the stated limit.</Figure>
+<Figure name="field-staged" alt="Correct outputs of 5,000 per bad build, staged update against all at once. Crashes on cycle 500: 5,000 and 499, halted at 500. Hangs on cycle 500: 5,000 and 499, halted at 500. Wrong from cycle 500: 5,000 and 499 plus 4,501 wrong. Wrong on 1 input in 97: 5,000 and 4,949 plus 51 wrong. Fails its known-answer test: 5,000 and 0, never started. Crashes on cycle 1,500: 4,999 and 1,499, halted at 1,500. Hangs on cycle 1,500: 4,999 and 1,499, halted at 1,500. Wrong from cycle 1,500: 4,999 and 1,499 plus 3,501 wrong. Wrong from cycle 2,500, after the last switch: 2,499 plus 2,501 wrong both ways.">Fig. 2 · Correct outputs per run of 5,000 cycles, each bad build brought in both ways. In the last row the bug shows after the last switch.</Figure>
 
 <Section label="Flood limits">
 <Fragment slot="note">The rules are section 11 of the <a href="https://github.com/mruspace/field/blob/main/docs/spec.md#11-floods">specification</a>. Field does not run a network and cannot stop a flood on one. Version 0.3.0 is about the node itself: what it sends, and what happens to it when its own links are flooded or jammed.</Fragment>
