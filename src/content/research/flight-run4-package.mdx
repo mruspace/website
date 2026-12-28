@@ -4,9 +4,9 @@ kind: Results
 title: 'Fourth run in orbit: resets, sensors, cFS and real bit flips'
 shortTitle: 'Fourth run in orbit'
 summary: 'On November 20, 2026, Mru Flight v0.9.0 ran on ESA''s OPS-SAT PRETTY: automatic resets, sensor selection and a NASA cFS application with simulated faults, and real bit flips made by software in the replicas'' memory. 0 wrong results in every segment.'
-lede: 'Runs 1 to 3 injected each fault at its symptom. Run 4 adds what comes after a fault and one step closer to its cause: a unit reset and taken back, sensors that disagree, the same core under NASA''s core Flight System, and bit flips in memory that nothing tells the manager about. It ran in orbit on November 20, 2026, and met the prediction written four days before.'
+lede: 'Runs 1 to 3 injected each fault at its symptom. Run 4 also resets a unit and takes it back, handles sensors that disagree, runs the same core under NASA''s core Flight System, and flips bits in memory without telling the manager. It ran in orbit on November 20, 2026, and matched the prediction written four days before, except for one event that came a cycle later.'
 date: 2026-11-18
-updated: 2026-11-23
+updated: 2026-12-27
 readingTime: 7 min
 byline:
   - { label: Release, text: v0.9.0, href: 'https://github.com/mruspace/flight/releases/tag/v0.9.0' }
@@ -36,7 +36,7 @@ The package, `exp4051-mru-flight-v0.9.0.tar.gz`, has the same shape as run 3: on
 2. The same faults with resets off.
 3. The same faults under fixed triple modular redundancy (TMR).
 4. Three simulated sensors: a spike, a drift and a frozen sensor.
-5. The same decision core as an application of NASA's core Flight System (cFS), with the faults of run 1.
+5. The same decision core as an application of NASA's core Flight System (cFS), with the fault schedule of run 1 and a hung replica in place of the killed one.
 6. Real bit flips in each replica process's own memory, made by software.
 
 Segments 1 to 5 simulate each fault at its symptom, as runs 1 to 3 did: a replica's answer is changed, withheld or stopped. Segment 6 schedules no fault.
@@ -48,7 +48,7 @@ Segments 1 to 5 simulate each fault at its symptom, as runs 1 to 3 did: a replic
 
 ## Three hosts, 0 wrong on each
 
-The same package ran in ESA's environment image on our laptop on November 16, the run the prediction came from, on TU Graz's FlatSat on the morning of November 20, and in orbit that evening. No segment on any host gave a wrong result.
+The same package ran in ESA's environment image on our laptop on November 16 (the prediction came from that run), on TU Graz's FlatSat on the morning of November 20 and in orbit that evening. No segment on any host gave a wrong result. The table gives the two runs on the flight processor.
 
 <div class="tbl-box" tabindex="0" style="margin: 24px 0 0">
   <table class="tbl">
@@ -115,7 +115,7 @@ Segment 4 runs a spike on sensor 1 at cycle 60, a drift on sensor 2 from cycle 1
 
 The decision core also runs as a cFS application: three replicas as cFE child tasks, every decision through the core's C interface, a known-answer test of every replica before cycle 1, linked statically into one binary for the flight processor. No sample or lab application is built, so nothing opens a network socket. The app has the core's decisions and the F&#x2060;´ manager's rules around them. It does not have the automatic resets or the sensor voter; those are F&#x2060;´ only.
 
-Segment 5 was the first run of the application on flight hardware, with the faults of run 1: a bit flip at cycle 60, a stuck replica at 120, a hung one at 240. In orbit: 400 cycles, 318 correct, 3 disagreements caught, 0 wrong, the same counts as on the FlatSat and in ESA's image. The stuck replica 1 was retired on its known answer at cycle 122, the hung replica 0 was lost at cycle 242, and replica 2 went on alone in self-check. No socket was open, and nothing was left behind. On the SEPP the process peaked at 4.5 MB of address space.
+Segment 5 was the first run of the application on flight hardware. As in run 1, it had a bit flip at cycle 60 and a stuck replica at 120. At 240 a replica hung, where run 1 killed it. In orbit: 400 cycles, 318 correct, 3 disagreements caught, 0 wrong, the same counts as on the FlatSat and in ESA's image. The stuck replica 1 was retired on its known answer at cycle 122, the hung replica 0 was lost at cycle 242, and replica 2 went on alone in self-check. No socket was open, and nothing was left behind. On the SEPP the process peaked at 4.5 MB of address space.
 
 </Section>
 
@@ -139,7 +139,7 @@ A replica that a flip sets spinning stops at 2 seconds of CPU time, one that wri
 
 ## What we said it would do
 
-In segment 1, replica 1 back at cycles 63 and 303: 63 and 303. Replica 2 kept out at cycle 158: 159, one cycle later, because the cycle of the kill closed late and was withheld. Fixed TMR halted at cycle 153: 153. Sensor 2 excluded at cycle 137: 137. Where the flips of segment 6 land cannot be predicted, so for them we predicted only the outcome that matters: zero wrong results, in every segment. Zero.
+The prediction for segment 1 had replica 1 back at cycles 63 and 303, and it came back on both. Replica 2 was to be kept out at cycle 158. It was kept out at 159, one cycle later, because the cycle of the kill closed late and was withheld. Fixed TMR halted at cycle 153 and sensor 2 was excluded at cycle 137, both as predicted. Where the flips of segment 6 land cannot be predicted, so for them we predicted only zero wrong results. Every segment gave zero.
 
 The four F&#x2060;´ processes used 0.47% to 1.41% of wall time, measured on the SEPP, under the registered 5% share.
 
