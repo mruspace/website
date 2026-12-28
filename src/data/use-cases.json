@@ -573,7 +573,7 @@
       "fit": {
         "power": "Solar or line power",
         "link": "SCADA radio or satellite",
-        "visit": "Patrols, weeks apart",
+        "visit": "At least once or twice a year (US valve rules)",
         "life": "Decades"
       },
       "faq": [
