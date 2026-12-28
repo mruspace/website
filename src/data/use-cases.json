@@ -502,7 +502,7 @@
       "plate": "12",
       "cap": "Svalbard Global Seed Vault entrance in winter snow",
       "hook": "Storage media decay faster than the records must last.",
-      "intro": "When storage decays, not everything can be kept. The whitepaper describes knowledge triage, which moves essential data to more durable storage and discards the rest. Triage is a design. Mru Field checks the results that an archive's own systems compute.",
+      "intro": "When storage decays, not everything can be kept. The whitepaper describes knowledge triage, which moves essential data to more durable storage and discards the rest. Mru Field checks the results that an archive's own systems compute.",
       "stats": [],
       "fails": ["memory", "alone", "compute"],
       "last": "keeps giving checked results",
@@ -647,7 +647,7 @@
         },
         {
           "q": "Does it run on our dataloggers?",
-          "a": "We integrate Mru Field with the logger or gateway you already run. It is built and tested on Linux for ARM64, 32-bit ARM and x86_64. Tell us what your loggers run."
+          "a": "We integrate Mru Field with the logger or gateway you already run. Mru Field is built and tested on Linux for ARM64, 32-bit ARM and x86_64. Tell us what your loggers run."
         },
         {
           "q": "Does it catch a fouled or drifting sensor?",

@@ -79,9 +79,8 @@ const TILES = [
           verified, and the simulation and bench results are public.
         </p>
         <p class="soft">
-          The four cases below show how rarely anyone reaches this kind of hardware and what a visit costs. Mru Field
-          runs the three replicas on one processor, such as a Linux board. Mru Flight puts them on two or more
-          processors.
+          The four cases below show what it takes to keep hard-to-reach hardware working. Mru Field runs the three
+          replicas on one processor, such as a Linux board. Mru Flight puts them on two or more processors.
         </p>
       </div>
     </div>
@@ -178,7 +177,7 @@ const TILES = [
           With three replicas Mru votes as fixed triple modular redundancy (TMR) does. With two, a mismatch triggers a
           known-answer test, an input whose correct result is already known. The test can find the bad replica, which
           Mru then retires, where fixed TMR stays in disagreement. The last replica computes each result twice and
-          delivers it only when both runs match. Fail a replica in the demo to compare the two.
+          delivers it only when both runs match. Fail a replica in the demo to compare Mru with fixed TMR.
         </p>
         <a class="link-more" href="https://docs.mru.space/concepts/shrinking-quorum/">
           The full rule, in the docs
