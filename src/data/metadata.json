@@ -13,7 +13,7 @@
   {
     "url": "https://mru.space/field/",
     "title": "Mru Field: fault tolerance for remote equipment · Mru Aerospace",
-    "description": "Runs your task as three replicas on the processor you already have. Votes, compares, then self-checks as they fail, instead of stopping. ARM and x86.",
+    "description": "Runs your task as three replicas on the processor you already have. Votes, compares, then self-checks as they fail, where fixed redundancy stops.",
     "ogTitle": "Mru Field: fault tolerance for hard-to-reach systems",
     "cardLabel": "Product · Earth",
     "schema": ["SoftwareApplication", "BreadcrumbList", "FAQPage"]
@@ -279,7 +279,7 @@
   {
     "url": "https://mru.space/contact/",
     "title": "Get in touch · Mru Aerospace",
-    "description": "Tell us what you run, where, and how long it must run unattended. We'll review your setup and tell you plainly whether Mru fits.",
+    "description": "Tell us what you run, where and how long it must run unattended. We'll review your setup.",
     "ogTitle": "Get in touch",
     "cardLabel": "Contact",
     "schema": ["ContactPage"]

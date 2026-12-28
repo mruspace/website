@@ -83,7 +83,7 @@ const faq = [
     <div class="split" style="margin-bottom: 56px">
       <div class="stack-m">
         <p class="eyebrow">What it covers</p>
-        <h2 class="h2">Four focus areas.</h2>
+        <h2 class="h2">We review dependencies, containment, observability and code.</h2>
       </div>
       <p class="lede">
         We start with two questions. Can anyone change what the system reports? Can anyone stop it from running? Then we
@@ -97,8 +97,8 @@ const faq = [
         </p>
         <h3 class="h3">What the system runs</h3>
         <p class="soft small">
-          The operating system, firmware, libraries, build tools and update sources, and how each one can be
-          compromised.
+          We work out how each part the system depends on can be compromised, from the operating system and firmware to
+          libraries, build tools and update sources.
         </p>
       </div>
       <div class="note">
@@ -107,7 +107,8 @@ const faq = [
         </p>
         <h3 class="h3">Limits between the parts</h3>
         <p class="soft small">
-          Process, network and privilege limits that stop one compromised part from reaching the rest of the system.
+          One compromised part must not reach the rest of the system. We review the process, network and privilege
+          limits that stop it.
         </p>
       </div>
       <div class="note">
@@ -116,7 +117,8 @@ const faq = [
         </p>
         <h3 class="h3">What the fleet reports</h3>
         <p class="soft small">
-          Logs, telemetry and fleet management. We check whether your operators would see tampering or lost data.
+          Would your operators see tampering or lost data? We check the logs, the telemetry and the fleet management
+          tools.
         </p>
       </div>
       <div class="note">
@@ -125,8 +127,8 @@ const faq = [
         </p>
         <h3 class="h3">The code itself</h3>
         <p class="soft small">
-          An audit of the software that runs the system. You get a findings report ranked by severity and a review of
-          your fixes.
+          We audit the software that runs the system. You get a findings report ranked by severity and a review of your
+          fixes.
         </p>
       </div>
     </div>
@@ -136,7 +138,7 @@ const faq = [
     <div class="split" style="margin-bottom: 56px">
       <div class="stack-m">
         <p class="eyebrow">Also in scope</p>
-        <h2 class="h2">Six more parts of a system that runs for decades.</h2>
+        <h2 class="h2">Updates, keys, data integrity, recovery, aging parts and physical access are also in scope.</h2>
       </div>
       <p class="lede">
         We can examine each one. Hardening work, such as custom software for your system, can follow on any of them.
@@ -149,7 +151,8 @@ const faq = [
         </p>
         <h3 class="h3">Signed updates, staged rollout and rollback</h3>
         <p class="soft small">
-          How new software reaches a system nobody can visit, how a bad update is stopped and how the system goes back.
+          How does new software reach a system nobody can visit? How is a bad update stopped, and how does the system go
+          back?
         </p>
       </div>
       <div class="note">
@@ -158,7 +161,8 @@ const faq = [
         </p>
         <h3 class="h3">Keys, identity and remote access that outlive the staff</h3>
         <p class="soft small">
-          Who and what can reach the system, where the keys live and what happens when the people who set them up leave.
+          Who and what can reach the system? Where do the keys live, and what happens when the people who set them up
+          leave?
         </p>
       </div>
       <div class="note">
@@ -167,8 +171,8 @@ const faq = [
         </p>
         <h3 class="h3">A wrong reading, from a fault or from an attack</h3>
         <p class="soft small">
-          The path of a reading from the sensor to the people who act on it, and what tells a failed part from a changed
-          value.
+          We follow a reading from the sensor to the people who act on it and look for what tells a failed part from a
+          changed value.
         </p>
       </div>
       <div class="note">
@@ -177,7 +181,8 @@ const faq = [
         </p>
         <h3 class="h3">A known-good state and a way back to it</h3>
         <p class="soft small">
-          What a clean system is, how you show that a site is in that state and how you rebuild a site you cannot reach.
+          What is a clean system? How do you show that a site is in that state, and how do you rebuild a site you cannot
+          reach?
         </p>
       </div>
       <div class="note">
@@ -186,7 +191,7 @@ const faq = [
         </p>
         <h3 class="h3">Software, parts and vendors past the end of support</h3>
         <p class="soft small">
-          What still gets fixes, what does not and what limits the risk of the parts you cannot replace.
+          Some parts still get fixes and some do not. We look at what limits the risk of the parts you cannot replace.
         </p>
       </div>
       <div class="note">
@@ -195,7 +200,7 @@ const faq = [
         </p>
         <h3 class="h3">Unattended sites</h3>
         <p class="soft small">
-          What a person at the site can open, connect to or replace, and what the system does then.
+          We look at what a person at the site can open, connect to or replace, and at what the system does then.
         </p>
       </div>
     </div>
@@ -209,7 +214,7 @@ const faq = [
         <p class="eyebrow">Requirements and scope</p>
         <h2 class="h2">What we can cover</h2>
       </div>
-      <p class="lede">We audit what&#39;s running in your environment today to harden it for tomorrow.</p>
+      <p class="lede">We audit what runs in your environment today and harden it.</p>
     </div>
     <div class="tbl-box" tabindex="0">
       <table class="tbl">
@@ -236,11 +241,10 @@ const faq = [
           <tr>
             <td>With Mru Field</td>
             <td>
-              Mru Field does part of this work on Earth today.{' '}
-              <a href="/research/field-staged-updates/">A new build of a task comes in one slot at a time</a> and is
-              taken out on its first fault. A task cannot open a network socket. A run resumes from a checkpoint after a
-              power cut. Every decision is logged.{' '}
-              <a href="https://docs.mru.space/field/">The reference, in the docs</a>.
+              Mru Field does part of this work on Earth today. It{' '}
+              <a href="/research/field-staged-updates/">brings a new build of a task in one slot at a time</a> and takes
+              it out on its first fault. It keeps a task off the network and resumes from a checkpoint after a power
+              cut, and it logs every decision. <a href="https://docs.mru.space/field/">The reference</a> is in the docs.
             </td>
           </tr>
           <tr>
@@ -300,7 +304,7 @@ const faq = [
           <span>Infrastructure</span>
         </span>
         <h3>Water monitoring networks</h3>
-        <p>Data matters most from the sites that are hardest to reach.</p>
+        <p>Wide networks of small sites, visited rarely.</p>
       </a>
       <a class="tile" href="/use-cases/pipelines/">
         <div class="ph">

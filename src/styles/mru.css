@@ -1026,6 +1026,11 @@
   color: var(--ink-soft);
   font-size: 17px;
 }
+/* Several paragraphs in the text column of one layer. */
+.stratum .stratum-text {
+  display: grid;
+  gap: 12px;
+}
 /* The tint bleeds 12 px past the rules on both sides, so the text stays in
    line with the other layers. */
 .stratum.base {
@@ -1764,6 +1769,9 @@
     grid-template-columns: 48px 1fr;
   }
   .stratum p {
+    grid-column: 2;
+  }
+  .stratum .stratum-text {
     grid-column: 2;
   }
   .qrow {

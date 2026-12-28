@@ -19,7 +19,7 @@ export const MRU: Record<Alive, QuorumState> = {
   2: {
     mode: 'Compare',
     width: '88%',
-    note: 'Same outcome as TMR for the same replies. On a mismatch, a known-answer test can find the faulty processor.',
+    note: 'Same outcome as TMR for the same replies. On a mismatch, a known-answer test can find the faulty replica.',
   },
   1: { mode: 'Self-check', width: '46%', note: 'Computes twice, delivers on a match. Half rate.' },
 };
