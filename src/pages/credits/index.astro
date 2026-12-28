@@ -1,4 +1,5 @@
 ---
+import StackTable from '../../components/StackTable.astro';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PlateImage from '../../components/PlateImage.astro';
@@ -65,39 +66,41 @@ const CODE = [
       </p>
     </div>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Photo</th>
-            <th>Author</th>
-            <th>License</th>
-            <th>Source</th>
-          </tr>
-        </thead>
-        <tbody>
-          {PHOTOS.map((r) => (
+      <StackTable>
+        <table class="tbl">
+          <thead>
             <tr>
-              <td style="min-width: 320px">
-                <div style="display: flex; gap: 16px; align-items: center">
-                  <span class="plate" style="width: 96px; flex: none">
-                    <span class="ph" style="display: block; aspect-ratio: 3 / 2">
-                      <PlateImage photo={r} alt="" sizes="96px" />
-                    </span>
-                  </span>
-                  <span>{r.caption}</span>
-                </div>
-              </td>
-              <td>{r.author}</td>
-              <td class="m">
-                <a href={r.licenseUrl}>{r.license}</a>
-              </td>
-              <td class="m">
-                <a href={r.source}>Source &#8599;</a>
-              </td>
+              <th>Photo</th>
+              <th>Author</th>
+              <th>License</th>
+              <th>Source</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {PHOTOS.map((r) => (
+              <tr>
+                <td class="photo">
+                  <div style="display: flex; gap: 16px; align-items: center">
+                    <span class="plate" style="width: 96px; flex: none">
+                      <span class="ph" style="display: block; aspect-ratio: 3 / 2">
+                        <PlateImage photo={r} alt="" sizes="96px" />
+                      </span>
+                    </span>
+                    <span>{r.caption}</span>
+                  </div>
+                </td>
+                <td>{r.author}</td>
+                <td class="m">
+                  <a href={r.licenseUrl}>{r.license}</a>
+                </td>
+                <td class="m">
+                  <a href={r.source}>Source &#8599;</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </StackTable>
     </div>
   </section>
 
@@ -112,28 +115,30 @@ const CODE = [
       </p>
     </div>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Font</th>
-            <th>Designer</th>
-            <th>Used for</th>
-            <th>License</th>
-          </tr>
-        </thead>
-        <tbody>
-          {FONTS.map((f) => (
+      <StackTable>
+        <table class="tbl">
+          <thead>
             <tr>
-              <td>{f.name}</td>
-              <td>{f.by}</td>
-              <td>{f.use}</td>
-              <td class="m">
-                <a href={OFL}>SIL OFL 1.1</a> · <a href={f.file}>Text</a>
-              </td>
+              <th>Font</th>
+              <th>Designer</th>
+              <th>Used for</th>
+              <th>License</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {FONTS.map((f) => (
+              <tr>
+                <td>{f.name}</td>
+                <td>{f.by}</td>
+                <td>{f.use}</td>
+                <td class="m">
+                  <a href={OFL}>SIL OFL 1.1</a> · <a href={f.file}>Text</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </StackTable>
     </div>
   </section>
 
@@ -148,26 +153,28 @@ const CODE = [
       </p>
     </div>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Package</th>
-            <th>Used for</th>
-            <th>License</th>
-          </tr>
-        </thead>
-        <tbody>
-          {SOFTWARE.map((s) => (
+      <StackTable>
+        <table class="tbl">
+          <thead>
             <tr>
-              <td>
-                <a href={s.href}>{s.name}</a>
-              </td>
-              <td>{s.use}</td>
-              <td class="m">{s.license}</td>
+              <th>Package</th>
+              <th>Used for</th>
+              <th>License</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {SOFTWARE.map((s) => (
+              <tr>
+                <td>
+                  <a href={s.href}>{s.name}</a>
+                </td>
+                <td>{s.use}</td>
+                <td class="m">{s.license}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </StackTable>
     </div>
   </section>
 
@@ -179,30 +186,32 @@ const CODE = [
       <p class="soft small">Everything we publish is open. Each repository has its license and its dependency list.</p>
     </div>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Repository</th>
-            <th>What it is</th>
-            <th>License</th>
-            <th>Dependencies</th>
-          </tr>
-        </thead>
-        <tbody>
-          {CODE.map((c) => (
+      <StackTable>
+        <table class="tbl">
+          <thead>
             <tr>
-              <td class="m">
-                <a href={`${SITE.github}/${c.repo}`}>mruspace/{c.repo}</a>
-              </td>
-              <td>{c.what}</td>
-              <td class="m">
-                <a href={gh(c.repo, 'LICENSE')}>{c.license}</a>
-              </td>
-              <td class="m">{c.deps ? <a href={gh(c.repo, c.deps)}>{c.deps}</a> : 'None'}</td>
+              <th>Repository</th>
+              <th>What it is</th>
+              <th>License</th>
+              <th>Dependencies</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {CODE.map((c) => (
+              <tr>
+                <td class="m">
+                  <a href={`${SITE.github}/${c.repo}`}>mruspace/{c.repo}</a>
+                </td>
+                <td>{c.what}</td>
+                <td class="m">
+                  <a href={gh(c.repo, 'LICENSE')}>{c.license}</a>
+                </td>
+                <td class="m">{c.deps ? <a href={gh(c.repo, c.deps)}>{c.deps}</a> : 'None'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       The Mru name and the Mru mark are trademarks of Mru Aerospace, Inc. They are not covered by these licenses. See
@@ -210,3 +219,11 @@ const CODE = [
     </p>
   </section>
 </Base>
+
+<style>
+  @media (min-width: 721px) {
+    .photo {
+      min-width: 320px;
+    }
+  }
+</style>

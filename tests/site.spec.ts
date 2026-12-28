@@ -25,6 +25,27 @@ for (const theme of THEMES) {
   }
 }
 
+// A table wider than its box hides numbers on a phone, with no sign that it scrolls.
+for (const width of [320, 360, 390]) {
+  test.describe(`${width}px tables`, () => {
+    test.use({ viewport: { width, height: 900 } });
+    for (const route of ROUTES) {
+      test(`${route}: every table fits its box`, async ({ page }) => {
+        await offline(page);
+        await page.goto(route);
+        const cut = await page
+          .locator('.tbl-box')
+          .evaluateAll((boxes) =>
+            boxes
+              .filter((b) => b.scrollWidth > b.clientWidth)
+              .map((b) => `${b.scrollWidth - b.clientWidth}px: ${b.textContent?.trim().slice(0, 40)}`),
+          );
+        expect(cut, 'tables cut off').toEqual([]);
+      });
+    }
+  });
+}
+
 test.describe('axe-core, WCAG 2.2 AA', () => {
   for (const theme of THEMES) {
     for (const width of [390, 1440]) {

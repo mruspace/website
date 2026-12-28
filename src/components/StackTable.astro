@@ -1,0 +1,55 @@
+---
+// A table that is too wide for a phone. Up to 720 px, each row becomes a block:
+// the first cell is its title, and every other cell shows its column heading
+// beside the value (.tbl-stack in mru.css). Put one <table class="tbl"> with a
+// <thead> in the slot. The headings are copied to the cells here, so the page
+// states each one once. CSS that changes the display of a table removes its
+// meaning in some browsers, so the roles are explicit. Set `wrap` when the
+// monospace cells hold phrases that do not fit on one line on wide screens: the
+// long ones wrap, and a date stays on one line.
+interface Props {
+  wrap?: boolean;
+}
+const { wrap = false } = Astro.props;
+const html = await Astro.slots.render('default');
+
+const text = (s: string) =>
+  s
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/"/g, '&quot;');
+// td.m.wrap is in site.css. Up to 22 characters, a value such as "148 s" stays whole.
+const long = (attrs: string, inner: string) =>
+  wrap && text(inner).length > 22 ? attrs.replace('class="m', 'class="m wrap') : attrs;
+const dates = (inner: string) =>
+  wrap
+    ? `>${inner}<`
+        .replace(
+          />([^<]*)</g,
+          (_m, t: string) => `>${t.replace(/\b\d{4}-\d\d-\d\d\b(?!-)/g, '<span class="nw">$&</span>')}<`,
+        )
+        .slice(1, -1)
+    : inner;
+const heads = [...html.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map((m) => text(m[1]));
+if (!heads.length) throw new Error('StackTable: the table needs a <thead> with <th> cells');
+
+const out = html
+  .replace(/<table class="tbl/, '<table role="table" class="tbl tbl-stack')
+  .replace(/<(thead|tbody)\b/g, '<$1 role="rowgroup"')
+  .replace(/<th\b/g, '<th role="columnheader"')
+  .replace(/<tr\b([^>]*)>([\s\S]*?)<\/tr>/g, (_row, rowAttrs: string, cells: string) => {
+    let i = 0;
+    const body = cells.replace(/<td\b([^>]*)>([\s\S]*?)<\/td>/g, (_cell, attrs: string, content: string) => {
+      const a = long(attrs, content);
+      const inner = dates(content);
+      const label = heads[i++];
+      if (i === 1) return `<td role="cell"${a}>${inner}</td>`;
+      if (label === undefined) throw new Error('StackTable: a row has more cells than the table has headings');
+      return `<td role="cell" data-label="${label}"${a}><span class="v">${inner}</span></td>`;
+    });
+    return `<tr role="row"${rowAttrs}>${body}</tr>`;
+  });
+---
+
+<Fragment set:html={out} />

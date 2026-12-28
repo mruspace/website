@@ -20,6 +20,7 @@ code: { repo: 'https://github.com/mruspace/flight', language: Rust, license: Apa
 ---
 
 import Section from '../../components/research/Section.astro';
+import StackTable from '../../components/StackTable.astro';
 import Figure from '../../components/research/Figure.astro';
 
 <Section label="Status">
@@ -41,6 +42,7 @@ The package is the fault-injection demo from release v0.3.1, built as a static 3
 The same binary ran in ESA's software environment on October 15 (a Linux virtual machine), on TU Graz's FlatSat (the flight processor on the bench) on October 16 and in orbit on October 18. Every scheduled fault landed on the same tick on every host. No run gave a wrong result.
 
 <div class="tbl-box" tabindex="0" style="margin: 24px 0 0">
+  <StackTable>
   <table class="tbl">
     <thead><tr><th>Run</th><th>Shrinking quorum: correct, wrong, ticks</th><th>Fixed TMR: correct, then detected disagreements to tick</th><th>Total</th><th>Exit</th></tr></thead>
     <tbody>
@@ -49,6 +51,7 @@ The same binary ran in ESA's software environment on October 15 (a Linux virtual
       <tr><td>In orbit, 2026-10-18</td><td class="m sig">2,745 · 0 · 5,250</td><td class="m">239, to 4,500</td><td class="m">227 s</td><td class="m">0, 0</td></tr>
     </tbody>
   </table>
+  </StackTable>
 </div>
 
 <p class="tiny">Tick counts follow the speed of the host: the virtual machine ran about six times as many ticks as the SEPP in the same 110 seconds. The FlatSat and the orbit run gave the same counts for the shrinking quorum. Total is both runs plus start-up and the result files, from the run-info times.</p>

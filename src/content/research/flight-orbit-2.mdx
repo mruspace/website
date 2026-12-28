@@ -20,6 +20,7 @@ code: { repo: 'https://github.com/mruspace/flight', language: Rust, license: Apa
 ---
 
 import Section from '../../components/research/Section.astro';
+import StackTable from '../../components/StackTable.astro';
 import Figure from '../../components/research/Figure.astro';
 
 <Section label="Status">
@@ -47,6 +48,7 @@ The kill is our own script ending our own process, in user space. Nothing on the
 The same package ran in ESA's image on our laptop on October 20 (the prediction came from that run), on TU Graz's FlatSat on the flight processor on October 21 and in orbit on October 22. Segment 1 gave the same events on the same ticks and the same counts on every host. No segment on any host gave a wrong result.
 
 <div class="tbl-box" tabindex="0" style="margin: 24px 0 0">
+  <StackTable>
   <table class="tbl">
     <thead><tr><th>Run</th><th>1 · Shrinking quorum: correct, wrong, halt at tick</th><th>2 · Fixed TMR: correct, then detected disagreements to tick</th><th>3 · Restart: correct, wrong, resumes</th><th>Total</th></tr></thead>
     <tbody>
@@ -55,6 +57,7 @@ The same package ran in ESA's image on our laptop on October 20 (the prediction 
       <tr><td>In orbit, 2026-10-22</td><td class="m sig">698 · 0 · 1,281</td><td class="m">119, to 750</td><td class="m sig">1,750 · 0 · 1</td><td class="m">136 s</td></tr>
     </tbody>
   </table>
+  </StackTable>
 </div>
 
 <p class="tiny">Segment 1 ends on its tick on every host, because the schedule is in ticks. Segments 2 and 3 run to a time cap, so their tick counts follow the speed of the host. On the FlatSat, segment 3 resumed three times: the home folder still held a checkpoint from an earlier run of the package, and our script did not remove it (fixed in v0.4.1). In orbit the folder was empty and the segment started from tick 0. Total is the three segments plus start-up, from the run-info times. ESA's own software environment run of October 21 passed; its files did not come with the results.</p>

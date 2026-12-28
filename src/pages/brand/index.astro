@@ -1,6 +1,7 @@
 ---
 // The brand kit. The files live in github.com/mruspace/brand; this page shows
 // them with the site's own mark components and links to the downloads.
+import StackTable from '../../components/StackTable.astro';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Seam from '../../components/Seam.astro';
@@ -167,32 +168,34 @@ const DOWNLOADS = [
       </p>
     </div>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Color</th>
-            <th>Light</th>
-            <th>Dark</th>
-            <th>Used for</th>
-          </tr>
-        </thead>
-        <tbody>
-          {COLORS.map((c) => (
+      <StackTable>
+        <table class="tbl">
+          <thead>
             <tr>
-              <td>{c.name}</td>
-              <td class="m">
-                <span class="chip-dot" style={`background: ${c.light}`} />
-                {c.light}
-              </td>
-              <td class="m">
-                <span class="chip-dot" style={`background: ${c.dark}`} />
-                {c.dark}
-              </td>
-              <td>{c.use}</td>
+              <th>Color</th>
+              <th>Light</th>
+              <th>Dark</th>
+              <th>Used for</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {COLORS.map((c) => (
+              <tr>
+                <td>{c.name}</td>
+                <td class="m">
+                  <span class="chip-dot" style={`background: ${c.light}`} />
+                  {c.light}
+                </td>
+                <td class="m">
+                  <span class="chip-dot" style={`background: ${c.dark}`} />
+                  {c.dark}
+                </td>
+                <td>{c.use}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       All values: <a href={file('colors.json')}>colors.json</a>.
@@ -212,28 +215,30 @@ const DOWNLOADS = [
       <p class="lede">Where a reader does not have Futura or Charter, the site uses an open font in its place.</p>
     </div>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Role</th>
-            <th>Typeface</th>
-            <th>Open fallback</th>
-          </tr>
-        </thead>
-        <tbody>
-          {TYPE.map((t) => (
+      <StackTable>
+        <table class="tbl">
+          <thead>
             <tr>
-              <td>{t.role}</td>
-              <td>
-                <span class={t.cls} style="margin: 0">
-                  {t.face}
-                </span>
-              </td>
-              <td class="m">{t.open}</td>
+              <th>Role</th>
+              <th>Typeface</th>
+              <th>Open fallback</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {TYPE.map((t) => (
+              <tr>
+                <td>{t.role}</td>
+                <td>
+                  <span class={t.cls} style="margin: 0">
+                    {t.face}
+                  </span>
+                </td>
+                <td class="m">{t.open}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </StackTable>
     </div>
   </section>
 
