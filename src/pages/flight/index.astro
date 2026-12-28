@@ -335,32 +335,34 @@ const faq = [
       <div class="stratum base">
         <span class="lv">Orbit</span>
         <h3>Ran in orbit on October 18, 22 and 28 and November 20, 2026</h3>
-        <p>
-          The experiment on OPS-SAT PRETTY (exp4051) takes its faults from a schedule and logs the software&#39;s own
-          memory sensor. ESA&#39;s software environment test was on October 15, 2026, and TU Graz&#39;s FlatSat test on
-          the flight processor was on October 16.
-        </p>
-        <p>
-          Run 1, v0.3.1, <a href="/research/flight-orbit/">ran on October 18 at 09:45 UTC</a> as three software replicas
-          on one Linux processor, in user space. Both policies exited 0 and matched the prediction written before the
-          run.
-        </p>
-        <p>
-          Run 2, v0.4.0, <a href="/research/flight-orbit-2/">ran on October 22</a>. It went from three replicas to one,
-          caught a stuck bit on the last one for a safe halt with 0 wrong results and resumed from a checkpoint after
-          the program was killed, as predicted.
-        </p>
-        <p>
-          Run 3, v0.7.0, <a href="/research/flight-orbit-3/">ran on October 28</a> as F&#180; components, with each
-          replica in a process of its own on the processor&#39;s two cores. It went down to one replica with 0 wrong
-          results after a real process kill and restarted the manager from its state file, as predicted.
-        </p>
-        <p>
-          Run 4, v0.9.0, <a href="/research/flight-run4-package/">ran on November 20</a>. A silent unit was reset and
-          taken back only on the right answer, sensors disagreed and the core ran as a cFS application, all with
-          simulated faults. Software also made 173 real bit flips in the replicas&#39; memory. Every segment gave 0
-          wrong results, as predicted.
-        </p>
+        <div class="stratum-text">
+          <p>
+            The experiment on OPS-SAT PRETTY (exp4051) takes its faults from a schedule and logs the software&#39;s own
+            memory sensor. ESA&#39;s software environment test was on October 15, 2026, and TU Graz&#39;s FlatSat test
+            on the flight processor was on October 16.
+          </p>
+          <p>
+            Run 1, v0.3.1, <a href="/research/flight-orbit/">ran on October 18 at 09:45 UTC</a> as three software
+            replicas on one Linux processor, in user space. Both policies exited 0 and matched the prediction written
+            before the run.
+          </p>
+          <p>
+            Run 2, v0.4.0, <a href="/research/flight-orbit-2/">ran on October 22</a>. It went from three replicas to
+            one, caught a stuck bit on the last one for a safe halt with 0 wrong results and resumed from a checkpoint
+            after the program was killed, as predicted.
+          </p>
+          <p>
+            Run 3, v0.7.0, <a href="/research/flight-orbit-3/">ran on October 28</a> as F&#180; components, with each
+            replica in a process of its own on the processor&#39;s two cores. It went down to one replica with 0 wrong
+            results after a real process kill and restarted the manager from its state file, as predicted.
+          </p>
+          <p>
+            Run 4, v0.9.0, <a href="/research/flight-run4-package/">ran on November 20</a>. A silent unit was reset and
+            taken back only on the right answer, sensors disagreed and the core ran as a cFS application, all with
+            simulated faults. Software also made 173 real bit flips in the replicas&#39; memory. Every segment gave 0
+            wrong results, as predicted.
+          </p>
+        </div>
       </div>
     </div>
   </section>
