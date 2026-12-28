@@ -21,6 +21,7 @@ code: { repo: 'https://github.com/mruspace/flight', language: Rust, license: Apa
 ---
 
 import Section from '../../components/research/Section.astro';
+import StackTable from '../../components/StackTable.astro';
 import Figure from '../../components/research/Figure.astro';
 
 <Section label="Status">
@@ -50,6 +51,7 @@ The kills are our own software ending our own processes, in user space. Nothing 
 The same package ran in ESA's image on our laptop on October 22 (the prediction came from that run), on TU Graz's FlatSat on the flight processor on the morning of October 28 and in orbit the same day. Every segment gave the same counts on every host. No segment on any host gave a wrong result.
 
 <div class="tbl-box" tabindex="0" style="margin: 24px 0 0">
+  <StackTable>
   <table class="tbl">
     <thead><tr><th>Run</th><th>1 · Shrinking quorum: correct, caught, wrong</th><th>2 · Fixed TMR: correct, then caught disagreements to cycle</th><th>3 · Restart: correct, wrong, restored at cycle</th><th>Total</th></tr></thead>
     <tbody>
@@ -58,6 +60,7 @@ The same package ran in ESA's image on our laptop on October 22 (the prediction 
       <tr><td>In orbit, 2026-10-28</td><td class="m sig">342 · 3 · 0</td><td class="m">239, to 348</td><td class="m sig">299 · 0 · 303</td><td class="m">148 s</td></tr>
     </tbody>
   </table>
+  </StackTable>
 </div>
 
 <p class="tiny">The segments run to a time cap at ten cycles a second, so the cycle counts barely change with the host. On the FlatSat the kill at cycle 240 came while replica 0's link errors were still in the manager's queue, so the manager withheld that cycle instead of blaming replica 0 for a missing answer (the late-cycle rule, added in v0.6.0), and retired replica 0 one cycle later, at 243. The counts did not change; in segment 2 the withheld cycle took the place of one caught disagreement. In orbit no cycle was withheld, as on the laptop. Total is the three segments plus start-up, from the run-info times.</p>

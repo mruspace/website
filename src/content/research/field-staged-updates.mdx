@@ -32,6 +32,7 @@ code: { repo: 'https://github.com/mruspace/field', language: Rust, license: Apac
 ---
 
 import Section from '../../components/research/Section.astro';
+import StackTable from '../../components/StackTable.astro';
 import Figure from '../../components/research/Figure.astro';
 
 <Section label="Status">
@@ -67,6 +68,7 @@ Friday also began during a change, when work at one remote site included a new r
 A bad change can reach past its own part in two ways, and redundancy fails differently in each:
 
 <div class="tbl-box" tabindex="0" style="margin: 24px 0 0">
+  <StackTable>
   <table class="tbl">
     <thead><tr><th style="min-width: 150px">A bad change that</th><th>What happens to three copies</th><th>In Mru Field</th></tr></thead>
     <tbody>
@@ -74,6 +76,7 @@ A bad change can reach past its own part in two ways, and redundancy fails diffe
       <tr><td>Gives right answers but floods what it shares</td><td>All three agree, so the vote passes, and the traffic goes out</td><td>Flood limits, 0.3.0</td></tr>
     </tbody>
   </table>
+  </StackTable>
 </div>
 
 <p class="tiny">The second row is why the second release exists: a vote and a staged update both compare answers, and right answers pass both.</p>
@@ -118,6 +121,7 @@ The bench shaped the rule in step 2. In an early build, two slots on the new bui
 We gave the demo task a switch that makes a bad build. The build can crash, hang, give wrong answers from a set cycle, give wrong answers on 1 input in 97 or fail its known-answer test. Each bad build ran for 5,000 cycles twice, once in all three slots at once and once by staged update with trials of 1,000 cycles.
 
 <div class="tbl-box" tabindex="0" style="margin: 24px 0 0">
+  <StackTable>
   <table class="tbl">
     <thead><tr><th style="min-width: 150px">New build</th><th>All at once</th><th>Staged update</th></tr></thead>
     <tbody>
@@ -131,6 +135,7 @@ We gave the demo task a switch that makes a bad build. The build can crash, hang
       <tr><td>Wrong from cycle 2,500</td><td>2,501 wrong</td><td class="sig">2,501 wrong: after the last switch</td></tr>
     </tbody>
   </table>
+  </StackTable>
 </div>
 
 <p class="tiny">A hang on cycle 1,500 gave the same counts as the crash on 1,500. A good build went to all three slots on cycle 2,000, with 5,000 outputs delivered and 0 wrong. Every line is a run in staged.csv.</p>
@@ -164,6 +169,7 @@ A new part can do its own job and still harm what it shares a link with, through
 ## Flood limits on the bench
 
 <div class="tbl-box" tabindex="0" style="margin: 24px 0 0">
+  <StackTable>
   <table class="tbl">
     <thead><tr><th style="min-width: 180px">Run</th><th>Without the limit</th><th>Field 0.3.0</th></tr></thead>
     <tbody>
@@ -174,6 +180,7 @@ A new part can do its own job and still harm what it shares a link with, through
       <tr><td>An output peer that stops reading</td><td>Field 0.2.0 hung; its 30 s run cap never ran; killed at 60 s</td><td class="sig">Ended at 7.7 s with an error, checkpoint kept</td></tr>
     </tbody>
   </table>
+  </StackTable>
 </div>
 
 <p class="tiny">Every line is a row in lock.csv, backlog.csv or stall.csv. "Without the limit" is the lock off, <code>input_backlog = "queue"</code>, or Field 0.2.0. Packets are the UDP datagrams a local listener read during the run. The supervisor's peak memory was about 13 MB in every backlog run.</p>

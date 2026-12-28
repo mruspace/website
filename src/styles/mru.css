@@ -1085,6 +1085,97 @@
 .tbl tr.hl td {
   color: var(--signal);
 }
+/* A label and a value per row. On narrow screens the value wraps, so the table
+   fits and does not scroll sideways. */
+@media (max-width: 720px) {
+  .tbl-pairs td {
+    width: 50%;
+  }
+  .tbl-pairs td:last-child {
+    padding-right: 0;
+  }
+  .tbl-pairs td.m {
+    white-space: normal;
+  }
+}
+/* StackTable: on narrow screens each row is a block. The first cell is the
+   title, and every other cell is a line with its column heading and value. The
+   first heading stays on top, since it can hold the key to the values. */
+@media (max-width: 720px) {
+  .tbl-stack,
+  .tbl-stack thead,
+  .tbl-stack tbody,
+  .tbl-stack tr,
+  .tbl-stack th {
+    display: block;
+  }
+  .tbl-stack thead tr {
+    position: relative;
+  }
+  .tbl-stack th:first-child {
+    padding: 0;
+    border-bottom: 0;
+  }
+  .tbl-stack th:not(:first-child) {
+    position: absolute;
+    left: 0;
+    padding: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tbl-stack tr {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tbl-stack td {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+    padding: 6px 0;
+    border-bottom: 0;
+  }
+  .tbl-stack td:first-child {
+    display: block;
+    padding-top: 0;
+  }
+  .tbl-stack td.m {
+    white-space: normal;
+  }
+  .tbl-stack td .v {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .tbl-stack td[data-label]::before {
+    content: attr(data-label);
+    content: attr(data-label) / '';
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--ink-faint);
+  }
+}
+/* The smallest phones: tighter columns, so a short table of numbers still fits
+   and its columns stay side by side. */
+@media (max-width: 359px) {
+  .tbl {
+    font-size: 15px;
+  }
+  .tbl th {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+  .tbl th,
+  .tbl td {
+    padding-right: 10px;
+  }
+  .tbl td.m,
+  .tbl th.m {
+    font-size: 13px;
+  }
+}
 
 /* Research log */
 .log {

@@ -1,6 +1,7 @@
 ---
 // The brand kit. The files live in github.com/mruspace/brand; this page shows
 // them with the site's own mark components and links to the downloads.
+import StackTable from '../../components/StackTable.astro';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Seam from '../../components/Seam.astro';
@@ -167,32 +168,34 @@ const DOWNLOADS = [
       </p>
     </div>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Color</th>
-            <th>Light</th>
-            <th>Dark</th>
-            <th>Used for</th>
-          </tr>
-        </thead>
-        <tbody>
-          {COLORS.map((c) => (
+      <StackTable>
+        <table class="tbl">
+          <thead>
             <tr>
-              <td>{c.name}</td>
-              <td class="m">
-                <span class="chip-dot" style={`background: ${c.light}`} />
-                {c.light}
-              </td>
-              <td class="m">
-                <span class="chip-dot" style={`background: ${c.dark}`} />
-                {c.dark}
-              </td>
-              <td>{c.use}</td>
+              <th>Color</th>
+              <th>Light</th>
+              <th>Dark</th>
+              <th>Used for</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {COLORS.map((c) => (
+              <tr>
+                <td>{c.name}</td>
+                <td class="m">
+                  <span class="chip-dot" style={`background: ${c.light}`} />
+                  {c.light}
+                </td>
+                <td class="m">
+                  <span class="chip-dot" style={`background: ${c.dark}`} />
+                  {c.dark}
+                </td>
+                <td>{c.use}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </StackTable>
     </div>
     <p class="tiny">
       All values: <a href={file('colors.json')}>colors.json</a>.
