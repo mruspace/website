@@ -1085,6 +1085,9 @@
 .tbl tr.hl td {
   color: var(--signal);
 }
+.tbl .nw {
+  white-space: nowrap;
+}
 /* A label and a value per row. On narrow screens the value wraps, so the table
    fits and does not scroll sideways. */
 @media (max-width: 720px) {
@@ -1136,6 +1139,7 @@
     align-items: baseline;
     padding: 6px 0;
     border-bottom: 0;
+    overflow-wrap: anywhere;
   }
   .tbl-stack td:first-child {
     display: block;
@@ -1146,7 +1150,6 @@
   }
   .tbl-stack td .v {
     min-width: 0;
-    overflow-wrap: anywhere;
   }
   .tbl-stack td[data-label]::before {
     content: attr(data-label);
