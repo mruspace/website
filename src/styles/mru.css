@@ -543,6 +543,16 @@
 }
 .hero-grid.bottom {
   align-items: end;
+  align-items: last baseline;
+}
+/* The line beside a use case title. It has the size of the Home tagline, so it
+   fits on two lines, and its last line sits on the title's last line. */
+.hero-grid .hook {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(22px, 2.3cqi, 30px);
+  color: var(--ink-soft);
+  text-wrap: balance;
 }
 /* Two-column headers: when the left column opens with a label (.eyebrow) over
    its heading, the right column drops by the label's height (its 12px line at
