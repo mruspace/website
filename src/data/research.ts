@@ -40,3 +40,8 @@ export const formatDate = (d: Date) => `${MONTHS[d.getUTCMonth()]} ${d.getUTCDat
 export function dateLabel(e: Entry): string {
   return e.data.dateLabel ?? formatDate(e.data.date);
 }
+
+/** "Updated November 23, 2026" for an entry with a page and an update, otherwise "". */
+export function updatedLabel(e: Entry): string {
+  return e.data.updated && !e.data.external ? `Updated ${formatDate(e.data.updated)}` : '';
+}

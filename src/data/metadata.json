@@ -197,7 +197,7 @@
   {
     "url": "https://mru.space/research/",
     "title": "Log: papers, results, releases · Mru Aerospace",
-    "description": "Everything Mru publishes: the whitepaper, simulation results and software releases, each with its method, its limits and how to cite it.",
+    "description": "The whitepaper, simulation results and software releases from Mru, each with its method, its limits and how to cite it.",
     "ogTitle": "Log",
     "cardLabel": "Research",
     "schema": ["Blog", "BreadcrumbList"]

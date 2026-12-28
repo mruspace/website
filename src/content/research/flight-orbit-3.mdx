@@ -3,7 +3,7 @@ number: '008'
 kind: Results
 title: 'Third run in orbit: the F´ components'
 shortTitle: 'Third run in orbit'
-summary: On October 28, 2026, Mru Flight v0.7.0 ran on ESA's OPS-SAT PRETTY as an F´ deployment, each replica a process of its own. Down to the last replica with 342 correct results and 0 wrong, and a killed manager restored from its state file.
+summary: On October 28, 2026, Mru Flight v0.7.0 ran on ESA's OPS-SAT PRETTY as an F´ deployment, each replica a process of its own. It went down to the last replica with 342 correct results and 0 wrong, and a killed manager was restored from its state file.
 lede: On October 28, 2026, Mru's F´ components ran on ESA's OPS-SAT PRETTY satellite, the third run of the experiment and the first in the form a mission would integrate. Each replica ran as a process of its own on the processor's two cores, one was killed for real, and the manager was killed and restored. It met the prediction written two days before.
 date: 2026-10-28
 updated: 2026-11-23
@@ -24,7 +24,7 @@ import Section from '../../components/research/Section.astro';
 import Figure from '../../components/research/Figure.astro';
 
 <Section label="Status">
-<Fragment slot="note">Version 0.7.0. The third run in orbit, on a Linux payload processor in user space. Run 2 is <a href="/research/flight-orbit-2/">№ 007</a>.</Fragment>
+<Fragment slot="note">This was the third run in orbit, with version 0.7.0, on a Linux payload processor in user space. Run 2 is <a href="/research/flight-orbit-2/">№ 007</a>.</Fragment>
 
 ## What ran
 
@@ -32,11 +32,11 @@ On October 28 at 09:13 UTC, Mru Flight v0.7.0 ran on ESA's OPS-SAT PRETTY satell
 
 Runs 1 and 2 flew the fault-injection demo. Run 3 flies the same decision core as F&#x2060;´ components, in the form a mission would integrate it. F&#x2060;´ is NASA JPL's open-source flight software framework. The manager process runs RedundancyManager and HealthRegistry with F&#x2060;´'s own command dispatcher, events, telemetry, health pings and command sequencer, on a timer of 100 ms (one cycle). Each of the three replicas is an F&#x2060;´ process of its own, linked to the manager through F&#x2060;´'s GenericHub over local sockets, with no network. Replica 0 is pinned to one of the processor's two cores, replicas 1 and 2 to the other.
 
-The faults are the ones of run 1, commanded by F&#x2060;´ command sequences, as an operator would command them. Three segments, 128 MB per process:
+The faults are the ones of run 1, commanded by F&#x2060;´ command sequences, as an operator would command them. There are three segments, with 128 MB per process:
 
-1. The shrinking quorum: a bit flip in replica 2 at cycle 60, replica 1 stuck at cycle 120, and at the start of cycle 240 the manager kills replica 0's process (SIGKILL). Cap 45 seconds.
-2. Fixed triple redundancy (TMR) on the same faults. Cap 35 seconds.
-3. The shrinking quorum with its state saved to a file, replica 1 stuck at cycle 200. After 35 seconds our script kills the manager without warning and starts it again for 30 seconds, with no command sequence.
+1. The shrinking quorum, with a bit flip in replica 2 at cycle 60 and replica 1 stuck at cycle 120. At the start of cycle 240 the manager kills replica 0's process (SIGKILL). The cap is 45 seconds.
+2. Fixed triple modular redundancy (TMR) on the same faults, with a cap of 35 seconds.
+3. The shrinking quorum with its state saved to a file and replica 1 stuck at cycle 200. After 35 seconds our script kills the manager without warning and starts it again for 30 seconds, with no command sequence.
 
 The kills are our own software ending our own processes, in user space. Nothing on the platform was reset or commanded.
 
@@ -47,7 +47,7 @@ The kills are our own software ending our own processes, in user space. Nothing 
 
 ## Three hosts, the same counts
 
-The same package ran in ESA's image on our laptop on October 22, the run the prediction came from, on TU Graz's FlatSat on the flight processor on the morning of October 28, and in orbit the same day. Every segment gave the same counts on every host. No segment on any host gave a wrong result.
+The same package ran in ESA's image on our laptop on October 22 (the prediction came from that run), on TU Graz's FlatSat on the flight processor on the morning of October 28 and in orbit the same day. Every segment gave the same counts on every host. No segment on any host gave a wrong result.
 
 <div class="tbl-box" tabindex="0" style="margin: 24px 0 0">
   <table class="tbl">
@@ -65,15 +65,15 @@ The same package ran in ESA's image on our laptop on October 22, the run the pre
 </Section>
 
 <Section label="Source">
-<Fragment slot="note">The summaries, event files, state files and run-info.txt in <a href="https://github.com/mruspace/flight/tree/main/opssat/results/2026-10-28-ops-sat-pretty-on-board-run3">opssat/results</a>, the files the satellite sent down. The operations note is <a href="https://github.com/mruspace/flight/blob/main/docs/opssat.md#in-orbit-october-28-2026">docs/opssat.md</a>.</Fragment>
+<Fragment slot="note">The files the satellite sent down are the summaries, event files, state files and run-info.txt in <a href="https://github.com/mruspace/flight/tree/main/opssat/results/2026-10-28-ops-sat-pretty-on-board-run3">opssat/results</a>. The operations note is <a href="https://github.com/mruspace/flight/blob/main/docs/opssat.md#in-orbit-october-28-2026">docs/opssat.md</a>.</Fragment>
 
 ## In orbit
 
-Segment 1. The bit flip at cycle 60 was outvoted. At cycle 120 replica 1 got stuck: it was outvoted, a known-answer test at cycle 122 named it, and the quorum retired it. Replicas 0 and 2 went on in compare mode. At the start of cycle 240 the manager killed replica 0's process. Its answers stopped, the quorum caught a disagreement on cycles 240 to 242, and at 242 retired replica 0 as lost. From cycle 243 replica 2 ran alone in self-check, computing each result twice, so it delivers a result every other cycle. 342 correct results and 0 wrong over 449 cycles.
+In segment 1 the bit flip at cycle 60 was outvoted. At cycle 120 replica 1 got stuck: it was outvoted, a known-answer test at cycle 122 named it, and the quorum retired it. Replicas 0 and 2 went on in compare mode. At the start of cycle 240 the manager killed replica 0's process. Its answers stopped, the quorum caught a disagreement on cycles 240 to 242, and at 242 retired replica 0 as lost. From cycle 243 replica 2 ran alone in self-check, computing each result twice, so it delivers a result every other cycle. The segment gave 342 correct results and 0 wrong over 449 cycles.
 
-Segment 2. Fixed TMR, on the same faults, delivered 239 correct results. After the kill it had one good replica and one stuck one, could not tell which was wrong, and caught a disagreement on every cycle to 348 without delivering a result.
+In segment 2 fixed TMR delivered 239 correct results on the same faults. After the kill it had one good replica and one stuck one, could not tell which was wrong, and caught a disagreement on every cycle to 348 without delivering a result.
 
-Segment 3. Replica 1 got stuck at cycle 200 and was retired at 202. At 35 seconds the script killed the manager. Its state file, 21 bytes, held the policy, the three slots and cycle 303. Started again, the manager restored that state, logged one restore with replica 1 still retired, and went on with replicas 0 and 2 to cycle 601: 299 correct results and 0 wrong.
+In segment 3 replica 1 got stuck at cycle 200 and was retired at 202. At 35 seconds the script killed the manager. Its state file, 21 bytes, held the policy, the three slots and cycle 303. Started again, the manager restored that state and logged one restore with replica 1 still retired. It went on with replicas 0 and 2 to cycle 601, with 299 correct results and 0 wrong.
 
 Each replica process ran on the core it was pinned to, in every segment. The manager used 1.7 MB resident and 11.8 MB of address space. All four processes together used 0.79% to 0.96% of wall time, measured on the SEPP in steps of 10 ms, under the registered 5% share.
 
@@ -82,11 +82,11 @@ Each replica process ran on the core it was pinned to, in every segment. The man
 <Figure name="flight-orbit-3" alt="Timeline of the three segments of run 3 in orbit by cycle, from 0 to 650. Faults at cycles 60, 120 and 240. Segment 1, the shrinking quorum, retires replica 1 at cycle 122 and replica 0 at 242 after its process is killed at 240, then runs on the last replica in self-check to cycle 448: 342 correct, 0 wrong, 3 caught at the kill. Segment 2, fixed TMR, delivers 239 correct results to cycle 239, then catches 109 disagreements and delivers nothing to cycle 348. Segment 3 retires the stuck replica at cycle 202, the manager is killed 35 seconds in and restored from its state file at cycle 303 with replica 1 still retired, then delivers 299 correct results, 0 wrong, to cycle 601.">Fig. 1 · Events as the F&#x2060;´ deployment logged them on OPS-SAT PRETTY, from the files the satellite sent down. One cycle is 100 ms. Segments 1 and 2 share the faults; segment 3 has its own. The pale bar in segment 3 is the run before the kill, which wrote no summary; the bar across it marks the restore.</Figure>
 
 <Section label="Prediction">
-<Fragment slot="note">Written to ESA on October 26, with the package, and restated on October 28 after the FlatSat test.</Fragment>
+<Fragment slot="note">The prediction was written to ESA on October 26 with the package and restated on October 28 after the FlatSat test.</Fragment>
 
 ## What we said it would do
 
-The prediction had four parts. Zero wrong results in every segment: zero. About 340 correct results in segment 1, with the quorum down to its last replica: 342, on replica 2 alone. 239 for fixed TMR, then a caught disagreement on every cycle: 239, then 109. One restore in segment 3, with the retired replica still retired: one, at cycle 303. We also wrote that the run would stop by itself after about two and a half minutes: 148 seconds.
+The prediction was zero wrong results in every segment, and there were zero. It gave about 340 correct results for segment 1, with the quorum down to its last replica. The segment gave 342, on replica 2 alone. Fixed TMR was to deliver 239 and then catch a disagreement on every cycle, and it delivered 239, then caught 109. Segment 3 had the one restore predicted, at cycle 303, with the retired replica still retired.
 
 </Section>
 
@@ -95,6 +95,6 @@ The prediction had four parts. Zero wrong results in every segment: zero. About 
 
 ## Run 4
 
-Run 4 ran in orbit on November 20, 2026, with 0 wrong results in every segment: <a href="/research/flight-run4-package/">№ 010</a>.
+Run 4 ran in orbit on November 20, 2026, with 0 wrong results in every segment (<a href="/research/flight-run4-package/">№ 010</a>).
 
 </Section>
