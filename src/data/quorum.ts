@@ -27,7 +27,11 @@ export const MRU: Record<Alive, QuorumState> = {
 // How it works, "Same hardware. Two designs."
 export const TABLE: { left: string; tmr: string; mru: string; hl?: boolean }[] = [
   { left: '3', tmr: 'Vote. One bad result is outvoted.', mru: 'Vote. One bad result is outvoted.' },
-  { left: '2', tmr: 'Compare. A mismatch loses the result.', mru: 'Compare. A known-answer test finds the bad one.' },
+  {
+    left: '2',
+    tmr: 'Compare. A mismatch loses the result.',
+    mru: 'Compare. A known-answer test can find the bad one.',
+  },
   {
     left: '1',
     tmr: 'Stopped, for good.',

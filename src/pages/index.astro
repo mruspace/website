@@ -72,14 +72,16 @@ const TILES = [
           next. On equipment nobody can reach in time, that wait can be the rest of the deployment.
         </p>
         <p class="soft">
-          Stepping down from three replicas to two to one is{' '}
+          Mru keeps the system delivering checked results with the parts that still work, and nobody has to step in. It
+          runs three copies of a task, called replicas, and steps down to two, then one, as they fail. The step-down is{' '}
           <a href="https://docs.mru.space/concepts/prior-art/">not new</a>. The Space Shuttle&#39;s computers did it.
-          Mru does it with no ground team, on a decision core that is small and verified, and its trade data is public.
+          Mru does it with no ground team. The decision core, the code that decides which result to trust, is small and
+          verified, and the simulation and bench results are public.
         </p>
         <p class="soft">
-          The four figures below show what it costs to reach the hardware. Batteries, sensors and mechanical work cause
-          most of these visits. Between visits Mru keeps the replicas that are left doing checked work. Mru Field runs
-          three replicas on one processor, such as a Linux board. Mru Flight puts them on two or more processors.
+          The four cases below show how rarely anyone reaches this kind of hardware and what a visit costs. Mru Field
+          runs the three replicas on one processor, such as a Linux board. Mru Flight puts them on two or more
+          processors.
         </p>
       </div>
     </div>
@@ -173,9 +175,10 @@ const TILES = [
           Vote on three. Compare on two. Self-check on one.
         </h2>
         <p class="soft">
-          With three replicas Mru votes as fixed TMR does. With two, a mismatch triggers a known-answer test that can
-          find and retire the bad replica, where fixed TMR stays in disagreement. The last replica computes each result
-          twice and delivers it only when both runs match. Fail one below to compare.
+          With three replicas Mru votes as fixed triple modular redundancy (TMR) does. With two, a mismatch triggers a
+          known-answer test, an input whose correct result is already known. The test can find the bad replica, which
+          Mru then retires, where fixed TMR stays in disagreement. The last replica computes each result twice and
+          delivers it only when both runs match. Fail a replica in the demo to compare the two.
         </p>
         <a class="link-more" href="https://docs.mru.space/concepts/shrinking-quorum/">
           The full rule, in the docs
@@ -332,6 +335,7 @@ const TILES = [
       <h2 id="h-path" class="h2">
         One core, on Earth and in space.
       </h2>
+      <p class="soft">Mru Field and Mru Flight run the same decision core.</p>
     </div>
     <div class="cards two">
       <a class="card lead" href="/field/" style="text-decoration: none">

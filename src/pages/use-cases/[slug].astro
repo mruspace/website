@@ -91,7 +91,7 @@ const crumbs = [
         {c.stats.length > 0 && (
           <p class="soft small">
             {c.statNote ??
-              'Some visits are for batteries, sensors or mechanical work. Mru Field does not remove those.'}
+              'Batteries, sensors and mechanical work still need a visit. Between visits Mru Field keeps your task delivering checked results.'}
           </p>
         )}
       </div>
@@ -153,7 +153,10 @@ const crumbs = [
             <span class="lamp"></span>C
           </span>
         </div>
-        <p>Two replicas compare results. On a mismatch, a known-answer test can find the faulty one.</p>
+        <p>
+          Two replicas compare results. On a mismatch, a known-answer test (an input whose correct result is known) can
+          find the faulty one.
+        </p>
       </div>
       <div class="stack-s">
         <p class="n">1 replica · self-check</p>
@@ -168,7 +171,7 @@ const crumbs = [
             <span class="lamp"></span>C
           </span>
         </div>
-        <p>The last replica computes each result twice to check it, so your task {c.last}, at half speed.</p>
+        <p>The last replica computes each result twice to check it. Your task runs at half speed and {c.last}.</p>
       </div>
     </div>
     <div class="fit">

@@ -6,7 +6,7 @@ shortTitle: 'Mru Flight: a first prototype'
 summary: Mru Flight is onboard software that keeps a spacecraft working as its hardware fails.
 lede: Mru Flight is onboard software that keeps a spacecraft doing useful work as its hardware fails. Version 0.1.1 has a small, verified Rust core and a demo that injects faults into real processes.
 date: 2026-10-07
-updated: 2026-10-22
+updated: 2026-10-28
 readingTime: 3 min
 byline:
   - { label: Release, text: v0.1.1 }
@@ -23,13 +23,13 @@ import Section from '../../components/research/Section.astro';
 import Figure from '../../components/research/Figure.astro';
 
 <Section label="Status">
-<Fragment slot="note">This post covers v0.1.1. On October 11 v0.2.0 added the F&#x2060;´ components and a bench on real processors (<a href="/research/flight-measured/">№ 005</a>). On October 18 v0.3.1 ran in orbit on OPS-SAT PRETTY (<a href="/research/flight-orbit/">№ 006</a>), and on October 22 v0.4.0 ran in orbit down to a safe halt and through a restart (<a href="/research/flight-orbit-2/">№ 007</a>). On October 28 the F&#x2060;´ components ran in orbit, down to one replica and through a restart (<a href="/research/flight-orbit-3/">№ 008</a>).</Fragment>
+<Fragment slot="note">This post covers v0.1.1. On October 11 v0.2.0 added components for F&#x2060;´, NASA JPL's flight software framework, and a bench on real processors (<a href="/research/flight-measured/">№ 005</a>). On October 18 v0.3.1 ran in orbit on OPS-SAT PRETTY (<a href="/research/flight-orbit/">№ 006</a>), and on October 22 v0.4.0 ran in orbit down to a safe halt and through a restart (<a href="/research/flight-orbit-2/">№ 007</a>). On October 28 the F&#x2060;´ components ran in orbit, down to one replica and through a restart (<a href="/research/flight-orbit-3/">№ 008</a>).</Fragment>
 
 ## What it is
 
-Dusk showed what a shrinking quorum is worth in simulation. Mru Flight turns the policy into flight software, in two parts.
+Dusk, our simulator, showed what a shrinking quorum is worth. The shrinking quorum votes while three replicas are alive, compares while two are and self-checks on one. Mru Flight turns the policy into flight software, in two parts.
 
-The **decision core** is a Rust crate that decides, each tick, whether to vote, compare or self-check, and keeps the health record of each replica. It has no dependencies and allocates nothing, so the same code can run on flight hardware and be checked by a model checker.
+The **decision core** is a Rust crate that decides, each tick (one tick is one voting round), whether to vote, compare or self-check, and keeps the health record of each replica. It has no dependencies and allocates nothing, so the same code can run on flight hardware and be checked by a model checker.
 
 The **demo** runs three real replica processes and a voter built on the core. It injects faults that kill a replica, hang it or leave it stuck, and it flips bits in working memory the way radiation would.
 
@@ -41,9 +41,9 @@ The **demo** runs three real replica processes and a voter built on the core. It
 ## What the core guarantees
 
 <ul class="sig-list">
-  <li><strong>Same outcome as fixed triple modular redundancy (TMR) per decision.</strong> With two or more replicas alive, both policies give the same outcome for the same replies. In the tests it never delivers less over a whole run.</li>
+  <li><strong>Same outcome as fixed triple modular redundancy (TMR) per decision.</strong> With two or more replicas alive, both policies give the same outcome for the same replies. In the tests the shrinking quorum never delivers fewer correct results than fixed TMR over a whole run.</li>
   <li><strong>It stops only when no replica is left.</strong> Fixed TMR stops below two replicas.</li>
-  <li><strong>Only agreed results go out.</strong> A result needs two matching votes, or a clean self-check on the last replica.</li>
+  <li><strong>Only agreed results go out.</strong> A result needs two matching votes, or a clean self-check on the last replica, which computes the result twice.</li>
 </ul>
 
 <p style="margin-top: 16px">Unit tests check every combination of a small value domain. Kani checks every set of three replies to the decision function, in CI, on every change.</p>
@@ -77,7 +77,7 @@ Fixed TMR masks the stuck replica while it has three. Once another replica dies,
 
 ## What it costs
 
-On one replica, a stuck fault is caught only by the periodic known-answer test, every 64 ticks. In one v0.1.1 run, the demo delivered 24 wrong results before the test caught the fault and the system stopped. Later measurements are in <a href="https://docs.mru.space/core/bench/">the bench docs</a>. Fixed TMR would have stopped long before and delivered none.
+On one replica, a stuck fault is caught only by the periodic known-answer test (an input whose correct result is known), every 64 ticks. In one v0.1.1 run, the demo delivered 24 wrong results before the test caught the fault and the system stopped. Later measurements are in <a href="https://docs.mru.space/core/bench/">the bench docs</a>. Fixed TMR would have stopped long before and delivered none.
 
 A shorter test period trades throughput for a smaller window, and the whitepaper and Dusk put numbers on that trade.
 

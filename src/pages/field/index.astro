@@ -15,7 +15,7 @@ const faq = [
   },
   {
     q: 'What evidence is there today?',
-    a: `The decision core has run ${t('flight.orbit.runs')} times in orbit on ESA's OPS-SAT PRETTY, with ${t('flight.orbit.correct')} correct outputs and ${t('flight.orbit.wrong')} wrong. It has ${t('flight.kani.total')} Kani proofs, a fault-injection demo, a bench on real processes and a simulation over ${t('dusk.runs')} missions. The supervisor's repository holds its own tests, scenario checks, power cuts and the staged-update and flood benches.`,
+    a: `The decision core has run ${t('flight.orbit.runs')} times in orbit on ESA's OPS-SAT PRETTY, with ${t('flight.orbit.correct')} correct outputs and ${t('flight.orbit.wrong')} wrong. It has ${t('flight.kani.total')} Kani proofs, a fault-injection demo, a bench on real processes and a simulation over ${t('dusk.runs')} missions. The supervisor's repository holds its own tests, scenario checks, power-cut tests and the staged-update and flood benches.`,
   },
   {
     q: 'How is it priced?',
@@ -121,7 +121,8 @@ const faq = [
         </p>
         <h3 class="h3">Diagnoses before it retires</h3>
         <p class="soft small">
-          A replica outvoted 3 times in 200 cycles gets a known-answer test. It is retired only if it fails.
+          A replica outvoted 3 times in 200 cycles gets a known-answer test (an input whose correct result is known). It
+          is retired only if it fails.
         </p>
       </div>
       <div class="note">
@@ -130,8 +131,8 @@ const faq = [
         </p>
         <h3 class="h3">Logs every decision</h3>
         <p class="soft small">
-          It logs every mode change, retirement, detected or delivered result and resume after a power cut, for your
-          telemetry.
+          It logs every mode change, retirement, delivered result, detected disagreement and resume after a power cut,
+          for your telemetry.
         </p>
       </div>
     </div>
@@ -143,7 +144,7 @@ const faq = [
     <div class="split">
       <div class="stack-m">
         <p class="eyebrow">Requirements and limits</p>
-        <h2 class="h2">What Mru Field needs and what it costs.</h2>
+        <h2 class="h2">What Mru Field needs and where its limits are.</h2>
         <a class="link-more" href="https://docs.mru.space/field/">
           The full reference, in the docs
         </a>
@@ -160,8 +161,8 @@ const faq = [
             <td>
               Mru Field runs on one processor, such as a Linux board, and we integrate it with your system. The
               supervisor runs three replicas of your task on that processor and still works with one, in self-check
-              mode. With all three on one processor, they catch faults in a replica. Mru Flight, for spacecraft, puts
-              the replicas on two or more processors.
+              mode. Three replicas on one processor catch a replica that is wrong, hung or dead. Mru Flight, for
+              spacecraft, puts the replicas on two or more processors.
             </td>
           </tr>
           <tr>
@@ -210,9 +211,9 @@ const faq = [
             <td>
               A new build of your task comes in one slot at a time, and the old build checks every result until the last
               switch. On its first fault, the new build is taken out of every slot.{' '}
-              <a href="/research/field-staged-updates/">Measured on the bench</a>, every build whose bug showed before
-              the last switch was rejected, with 0 wrong results. The new build must give the same results as the old
-              one.
+              <a href="/research/field-staged-updates/">Measured on the bench</a>, every build whose bug showed while a
+              slot still ran the old build was rejected, with 0 wrong results. The new build must give the same results
+              as the old one.
             </td>
           </tr>
           <tr>
@@ -338,7 +339,9 @@ const faq = [
         <p class="eyebrow">How we work with you</p>
         <h2 class="h2">We start from the system you run.</h2>
       </div>
-      <p class="lede">Each step is small enough to stop after.</p>
+      <p class="lede">
+        The work goes from a simulation to a pilot to the rest of your sites, and you can stop after any step.
+      </p>
     </div>
     <div class="path">
       <div class="stack-s">
