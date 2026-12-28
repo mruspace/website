@@ -27,7 +27,7 @@ interface RawEntry {
   stats: Stat[];
   /** Replaces the default note under the stats, where the stat is not a cost of reaching the hardware. */
   statNote?: string;
-  /** Replaces "the processor already in the equipment (a Linux board, for example)", where a use case names its own host. */
+  /** Replaces "the processor already in the equipment, such as a Linux board,", where a use case names its own host. */
   host?: string;
   fails: string[];
   last: string;
@@ -39,7 +39,7 @@ interface RawEntry {
 export interface UseCase extends Omit<RawEntry, 'faq'> {
   href: string;
   photo: Photo;
-  /** "Is Mru Field a fit for your <lower>?" */
+  /** The name in running text: "Mru Field for <lower>". */
   lower: string;
   faq: Qa[];
   failures: { n: string; t: string; d: string }[];

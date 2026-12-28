@@ -1,6 +1,6 @@
 ---
-// Where the Worker sends a plain form post (JS off). It reuses the
-// "Request sent" card from the form, inside the Contact page hero.
+// Where the Worker sends a plain form post (JS off). It reuses the card that
+// the form shows after a send, inside the Contact page hero.
 import Base from '../../../layouts/Base.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import { SITE } from '../../../data/site';
@@ -14,9 +14,6 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Get in touch', href: '/co
     <div class="hero-grid" style="margin-top: 40px">
       <h1 class="h1">Request sent</h1>
       <div class="sent stack-m" role="status">
-        <p class="eyebrow" style="color: var(--signal)">
-          <span class="dot" style="margin-right: 8px"></span>Request sent
-        </p>
         <h2 class="h3">Thank you.</h2>
         <p class="soft small">We'll respond in one business day.</p>
         <div class="row">
