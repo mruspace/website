@@ -4,7 +4,7 @@
 // entry; its `featured` block adds a chart, and without one the card is text.
 import Base from '../../layouts/Base.astro';
 import Chart from '../../components/Chart.astro';
-import { entries, hrefOf, dateLabel, updatedLabel, KIND_SLUGS } from '../../data/research';
+import { entries, hrefOf, dateLabel, updatedLabel, formatDate, KIND_SLUGS } from '../../data/research';
 import { keepFPrime } from '../../data/text';
 import { SITE } from '../../data/site';
 
@@ -110,10 +110,10 @@ const filters = [
           </div>
           <span class="meta">
             {dateLabel(e)}
-            {updatedLabel(e) && (
+            {e.data.updated && !e.data.external && (
               <>
                 <br />
-                {updatedLabel(e)}
+                Updated <span class="nw">{formatDate(e.data.updated)}</span>
               </>
             )}
             <br />
