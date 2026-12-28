@@ -215,28 +215,30 @@ const DOWNLOADS = [
       <p class="lede">Where a reader does not have Futura or Charter, the site uses an open font in its place.</p>
     </div>
     <div class="tbl-box" tabindex="0">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th>Role</th>
-            <th>Typeface</th>
-            <th>Open fallback</th>
-          </tr>
-        </thead>
-        <tbody>
-          {TYPE.map((t) => (
+      <StackTable>
+        <table class="tbl">
+          <thead>
             <tr>
-              <td>{t.role}</td>
-              <td>
-                <span class={t.cls} style="margin: 0">
-                  {t.face}
-                </span>
-              </td>
-              <td class="m">{t.open}</td>
+              <th>Role</th>
+              <th>Typeface</th>
+              <th>Open fallback</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {TYPE.map((t) => (
+              <tr>
+                <td>{t.role}</td>
+                <td>
+                  <span class={t.cls} style="margin: 0">
+                    {t.face}
+                  </span>
+                </td>
+                <td class="m">{t.open}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </StackTable>
     </div>
   </section>
 

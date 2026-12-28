@@ -26,7 +26,7 @@ for (const theme of THEMES) {
 }
 
 // A table wider than its box hides numbers on a phone, with no sign that it scrolls.
-for (const width of [320, 390]) {
+for (const width of [320, 360, 390]) {
   test.describe(`${width}px tables`, () => {
     test.use({ viewport: { width, height: 900 } });
     for (const route of ROUTES) {

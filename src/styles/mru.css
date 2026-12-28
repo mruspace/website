@@ -1160,9 +1160,9 @@
     color: var(--ink-faint);
   }
 }
-/* The smallest phones: tighter columns, so a short table of numbers still fits
+/* Small phones: tighter columns, so a short table of numbers still fits
    and its columns stay side by side. */
-@media (max-width: 359px) {
+@media (max-width: 389px) {
   .tbl {
     font-size: 15px;
   }
