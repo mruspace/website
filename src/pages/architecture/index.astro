@@ -109,8 +109,9 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Architecture' }];
         <h2 class="h2">Two designs on the same hardware.</h2>
       </div>
       <p class="lede">
-        Fixed triple modular redundancy (TMR) votes on three processors and stops when it can no longer form a majority.
-        Mru keeps going: vote on three, compare on two, check its own work on one.
+        Fixed triple modular redundancy (TMR) runs three copies of a task, called replicas. They vote, and the system
+        stops when they can no longer form a majority. Mru keeps going: vote on three, compare on two, check its own
+        work on one.
       </p>
     </div>
     <div class="tbl-box" tabindex="0">
@@ -131,7 +132,7 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Architecture' }];
           <tr>
             <td class="m">2</td>
             <td>Compare. A mismatch loses the result.</td>
-            <td>Compare. A known-answer test finds the bad one.</td>
+            <td>Compare. A known-answer test can find the bad one.</td>
           </tr>
           <tr class="hl">
             <td class="m">1</td>
@@ -162,7 +163,8 @@ const crumbs = [{ label: 'Mru', href: '/' }, { label: 'Architecture' }];
           waited for the ground.
         </p>
         <p class="soft">
-          Mru does it with no ground team, on a decision core that is small and verified, and its trade data is public.
+          Mru steps down with no ground team. The code that decides which result to trust is small and verified, and the
+          simulation and bench results are public.
         </p>
         <a class="link-more" href="https://docs.mru.space/concepts/prior-art/">
           Prior art and related work, with sources

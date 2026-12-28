@@ -3,7 +3,7 @@ number: '006'
 kind: Results
 title: 'Mru Flight ran in orbit'
 shortTitle: 'Mru Flight ran in orbit'
-summary: On October 18, 2026, v0.3.1 ran on ESA's OPS-SAT PRETTY as three software replicas on one processor, with injected faults. It delivered 2,745 correct results and 0 wrong, where fixed TMR stopped at 239.
+summary: On October 18, 2026, v0.3.1 ran on ESA's OPS-SAT PRETTY as three software replicas on one processor, with injected faults. It delivered 2,745 correct results and 0 wrong, where fixed triple modular redundancy (TMR) stopped at 239.
 lede: On October 18, 2026, Mru Flight v0.3.1 ran on ESA's OPS-SAT PRETTY satellite. It ran as three software replicas on one flight processor, with faults from a schedule, and every event came on the tick predicted two days before.
 date: 2026-10-18
 readingTime: 4 min
@@ -29,7 +29,7 @@ import Figure from '../../components/research/Figure.astro';
 
 On October 18 at 09:45 UTC, Mru Flight v0.3.1 ran on ESA's OPS-SAT PRETTY satellite, as experiment exp4051 of the ESA OPS-SAT Space Lab. The experiment was registered on October 7, eleven days before the run, and the package was sent on October 15.
 
-The package is the fault-injection demo from release v0.3.1, built as a static 32-bit ARM binary. One entry point runs the shrinking quorum, then fixed triple modular redundancy (TMR), with the same seed and the same fault schedule (one tick is one voting round). The schedule has a sensor self-test at tick 20, a bit flip in replica 2 at tick 60, replica 1 stuck at tick 120 and replica 0 killed at tick 240. Each run has 110 seconds, a 5% share of the processor, 128 MB per process, and a 64 MB block of memory scanned for upsets every 250 ticks.
+The package is the fault-injection demo from release v0.3.1, built as a static 32-bit ARM binary. One entry point runs the shrinking quorum, then fixed triple modular redundancy (TMR), with the same seed and the same fault schedule (one tick is one voting round). The shrinking quorum votes while three replicas are alive, compares while two are and self-checks on one. The schedule has a sensor self-test at tick 20, a bit flip in replica 2 at tick 60, replica 1 stuck at tick 120 and replica 0 killed at tick 240. Each run has 110 seconds, a 5% share of the processor, 128 MB per process, and a 64 MB block of memory scanned for upsets every 250 ticks.
 
 </Section>
 
@@ -38,7 +38,7 @@ The package is the fault-injection demo from release v0.3.1, built as a static 3
 
 ## Three hosts, the same events
 
-The same binary ran in ESA's software environment on October 15 (a Linux virtual machine), on TU Graz's FlatSat on the flight processor on October 16 and in orbit on October 18. Every scheduled fault landed on the same tick on every host. No run gave a wrong result.
+The same binary ran in ESA's software environment on October 15 (a Linux virtual machine), on TU Graz's FlatSat (the flight processor on the bench) on October 16 and in orbit on October 18. Every scheduled fault landed on the same tick on every host. No run gave a wrong result.
 
 <div class="tbl-box" tabindex="0" style="margin: 24px 0 0">
   <table class="tbl">
@@ -60,7 +60,7 @@ The same binary ran in ESA's software environment on October 15 (a Linux virtual
 
 ## In orbit
 
-The shrinking quorum retired the stuck replica at tick 122, two ticks after the fault. It ran alone on the last replica from tick 240, checked by known-answer tests (80 in the run). The memory scan at tick 250 found the injected flip and repaired it. After 5,250 ticks it had delivered 2,745 correct results and 0 wrong, at about 46 ticks per second.
+The shrinking quorum retired the stuck replica at tick 122, two ticks after the fault. It ran alone on the last replica from tick 240, checked by known-answer tests (inputs whose correct results are known), 80 in the run. The memory scan at tick 250 found the injected flip and repaired it. After 5,250 ticks it had delivered 2,745 correct results and 0 wrong, at about 46 ticks per second.
 
 Fixed TMR, on the same faults, delivered 239 correct results. From tick 240 it had one good replica and one stuck one, and it detected a disagreement on every tick to 4,500 without delivering a result.
 
@@ -88,6 +88,6 @@ The prediction was the same events on the same ticks as on the FlatSat, and ever
 
 Run 2 ran in orbit on October 22 with v0.4.0. It went from three replicas down to one, caught a stuck bit on the last one for a safe halt with 0 wrong results, and resumed after the voter was killed. It met its prediction (<a href="/research/flight-orbit-2/">№ 007</a>).
 
-Run 3 ran in orbit on October 28 with v0.7.0, the same decision core as F&#x2060;´ components with each replica a process of its own. It went down to one replica with 0 wrong results and through a restart of the manager, as predicted (<a href="/research/flight-orbit-3/">№ 008</a>).
+Run 3 ran in orbit on October 28 with v0.7.0. The same decision core ran as Mru's components for F&#x2060;´, NASA JPL's open-source flight software framework, with each replica a process of its own. It went down to one replica with 0 wrong results and through a restart of the manager, as predicted (<a href="/research/flight-orbit-3/">№ 008</a>).
 
 </Section>

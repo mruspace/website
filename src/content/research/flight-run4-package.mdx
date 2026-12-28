@@ -28,9 +28,9 @@ import Section from '../../components/research/Section.astro';
 
 ## What ran
 
-On November 20, 2026, at 20:28 UTC, Mru Flight v0.9.0 ran on ESA's OPS-SAT PRETTY satellite, the fourth and last run of experiment exp4051 of the ESA OPS-SAT Space Lab. The OPS-SAT team approved it on November 16, the package went to TU Graz the same day, and TU Graz ran it on the FlatSat on the morning of November 20.
+On November 20, 2026, at 20:28 UTC, Mru Flight v0.9.0 ran on ESA's OPS-SAT PRETTY satellite, the fourth and last run of experiment exp4051 of the ESA OPS-SAT Space Lab. The OPS-SAT team approved it on November 16, the package went to TU Graz the same day, and TU Graz ran it on the FlatSat, the flight processor on the bench, on the morning of November 20.
 
-The package, `exp4051-mru-flight-v0.9.0.tar.gz`, has the same shape as run 3. One entry script runs in the foreground, in user space only, with no network and 128 MB per process, and everything is written to `toGround/`. Six segments of 40 seconds run one after the other:
+The package, `exp4051-mru-flight-v0.9.0.tar.gz`, has the same shape as run 3. It flies the F&#x2060;´ deployment of run 3 with four additions. F&#x2060;´ is NASA JPL's open-source flight software framework. One entry script runs in the foreground, in user space only, with no network and 128 MB per process, and everything is written to `toGround/`. Six segments of 40 seconds run one after the other:
 
 1. Automatic resets. Replica 1 stops answering at cycles 60 and 300. Replica 2's process is killed with SIGKILL at cycle 150, a real dead unit. The manager resets a silent replica, up to three times.
 2. The same faults with resets off.
@@ -38,6 +38,8 @@ The package, `exp4051-mru-flight-v0.9.0.tar.gz`, has the same shape as run 3. On
 4. Three simulated sensors, with a spike, a drift and a frozen sensor.
 5. The same decision core as an application of NASA's core Flight System (cFS), with the fault schedule of run 1 and a hung replica in place of the killed one.
 6. Real bit flips in each replica process's own memory, made by software.
+
+Every segment except segment 3 runs the shrinking quorum, which votes while three replicas are alive, compares while two are and self-checks on one.
 
 Segments 1 to 5 simulate each fault at its symptom, as runs 1 to 3 did: a replica's answer is changed, withheld or stopped. Segment 6 schedules no fault.
 
@@ -119,7 +121,7 @@ Segment 4 runs a spike on sensor 1 at cycle 60, a drift on sensor 2 from cycle 1
 
 ## The same core in NASA's core Flight System
 
-The decision core also runs as a cFS application, linked statically into one binary for the flight processor. Its three replicas are cFE child tasks. Every decision goes through the core's C interface, and every replica gets a known-answer test before cycle 1. No sample or lab application is built, so nothing opens a network socket. The app has the core's decisions and the F&#x2060;´ manager's rules around them. The automatic resets and the sensor voter are on the F&#x2060;´ side.
+The decision core also runs as a cFS application, linked statically into one binary for the flight processor. Its three replicas are cFE child tasks. Every decision goes through the core's C interface, and every replica gets a known-answer test (an input whose correct result is known) before cycle 1. No sample or lab application is built, so nothing opens a network socket. The app has the core's decisions and the F&#x2060;´ manager's rules around them. The automatic resets and the sensor voter are on the F&#x2060;´ side.
 
 Segment 5 was the first run of the application on flight hardware. As in run 1, it had a bit flip at cycle 60 and a stuck replica at 120. At 240 a replica hung, where run 1 killed it. In orbit it gave 318 correct results over 400 cycles, with 3 disagreements caught and 0 wrong, the same counts as on the FlatSat and in ESA's image. The stuck replica 1 was retired on its known answer at cycle 122, the hung replica 0 was lost at cycle 242, and replica 2 went on alone in self-check. No socket was open, and nothing was left behind. On the SEPP the process peaked at 4.5 MB of address space.
 

@@ -16,11 +16,11 @@ const faq = [
   },
   {
     q: 'What does it cost us in throughput?',
-    a: 'Nothing while three processors are alive. With two, a mismatch loses that result and costs a known-answer test on both. On the last one, self-check runs at half speed, because it does every computation twice.',
+    a: 'Nothing while three replicas are alive. With two, a mismatch loses that result and costs a known-answer test on both. The last replica runs at half speed, because it does every computation twice.',
   },
   {
     q: 'What is the risk?',
-    a: 'On one processor, a stuck fault is caught by a periodic known-answer test. Until then, a few wrong results can get out. We measure and publish that trade.',
+    a: 'On the last replica, a stuck fault is caught by a periodic known-answer test. Until then, a few wrong results can get out. We measure and publish that trade.',
   },
   {
     q: 'How is it priced?',
@@ -112,10 +112,10 @@ const faq = [
         alt="Correct results over 20,000 ticks. Fixed TMR stops at 8,993. The shrinking quorum reaches 14,490."
       />
       <figcaption class="cap">
-        In one run with the same seed and faults, one replica stuck at tick 4,000 and another died at 9,000. Fixed TMR
-        delivered 8,993 correct results and Mru Flight 14,490. In orbit over 5,250 ticks, the shrinking quorum delivered
-        2,745 correct results and 0 wrong. Fixed triple redundancy delivered 239, then detected a disagreement on every
-        tick to 4,500.
+        The chart shows one run of each design, with the same seed and the same faults. A tick is one voting round. One
+        replica stuck at tick 4,000 and another died at tick 9,000. Fixed TMR delivered 8,993 correct results and Mru
+        Flight 14,490. In its first run in orbit Mru Flight delivered 2,745 correct results and 0 wrong over 5,250
+        ticks. Fixed TMR delivered 239, then detected a disagreement on every tick up to tick 4,500.
       </figcaption>
     </figure>
   </section>
@@ -173,7 +173,7 @@ const faq = [
     <div class="split">
       <div class="stack-m">
         <p class="eyebrow">Requirements and limits</p>
-        <h2 class="h2">What Mru Flight needs and what it costs.</h2>
+        <h2 class="h2">What Mru Flight needs and where its limits are.</h2>
         <a class="link-more" href="https://docs.mru.space/core/fprime/">
           The full reference, in the docs
         </a>
@@ -184,8 +184,9 @@ const faq = [
             <tr>
               <td style="width: 32%">Processors</td>
               <td>
-                Mru Flight runs three replicas of the same task on two or more processors and continues on two, then
-                one. Each processor costs power. In orbit all three replicas ran on one processor, the SEPP.
+                Mru Flight runs three replicas of the same task on two or more processors. As replicas fail it continues
+                with two, then with one. Each processor costs power. In orbit all three replicas ran on one processor,
+                the SEPP.
               </td>
             </tr>
             <tr>
@@ -264,7 +265,7 @@ const faq = [
         <h2 class="h2">Evidence your mission can build on.</h2>
         <p class="soft">
           Qualification is done per mission, with the mission&#39;s hardware and operator. Mru Flight brings the
-          evidence below, mapped to the NASA and ECSS software standards.
+          evidence in the table, mapped to the NASA and ECSS software standards.
         </p>
         <a class="link-more" href="https://docs.mru.space/concepts/qualification/">
           The standards map, in the docs
@@ -326,10 +327,10 @@ const faq = [
         <span class="lv">Now</span>
         <h3>Core, F&#180; components and bench</h3>
         <p>
-          Version {t('flight.version')} has a Rust core with Kani proofs, F&#180; components that give the demo&#39;s
-          counts and a bench of three replica processes on general-purpose hosts. It survives resets. The last of its
-          four runs in orbit had automatic resets, sensor selection, a cFS application and real bit flips made by
-          software.
+          Version {t('flight.version')} has a Rust core with Kani proofs, F&#180; components and a bench of three
+          replica processes on general-purpose hosts. Its state survives a reset. It flew in run 4, the last of Mru
+          Flight&#39;s four runs in orbit, with automatic resets, sensor selection, a cFS application and real bit flips
+          made by software.
         </p>
       </div>
       <div class="stratum base">

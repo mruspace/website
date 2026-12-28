@@ -3,8 +3,8 @@ number: '005'
 kind: Release
 title: 'Mru Flight 0.2.0: measured, and in F´'
 shortTitle: 'Mru Flight 0.2.0'
-summary: The shrinking quorum is measured against fixed TMR on three replica processes. The F´ components match the demo's wrong results in every run, and state survives a reset.
-lede: Version 0.2.0 measures the Layer 1 quorum against fixed triple modular redundancy (TMR) on general-purpose processors, with the same injected faults for both. The same core also runs inside NASA JPL's F´ framework.
+summary: The shrinking quorum is measured against fixed triple modular redundancy (TMR) on three replica processes. The F´ components match the demo's wrong results in every run, and state survives a reset.
+lede: Version 0.2.0 measures the shrinking quorum against fixed triple modular redundancy (TMR) on general-purpose processors, with the same injected faults for both. The same core also runs inside NASA JPL's F´ framework.
 date: 2026-10-11
 readingTime: 3 min
 byline:
@@ -46,7 +46,7 @@ import Claim from '../../components/Claim.astro';
 [№ 004](/research/flight-prototype/) showed the decision core and a demo. Version 0.2.0 adds three things:
 
 <ul class="sig-list">
-  <li><strong>A bench.</strong> It has <Claim id="flight.bench.runs_per_host" /> runs per host, each with three replica processes on one host, and puts the shrinking quorum against fixed TMR on the same faults.</li>
+  <li><strong>A bench.</strong> It has <Claim id="flight.bench.runs_per_host" /> runs per host, each with three replica processes on one host, and puts the shrinking quorum against fixed TMR on the same faults. The shrinking quorum votes while three replicas are alive, compares while two are and self-checks on one.</li>
   <li><strong>F&#x2060;´ components.</strong> The core runs inside NASA JPL's F&#x2060;´ through a C interface that Kani proves equal to it.</li>
   <li><strong>Resets.</strong> The demo saves its state and resumes after a crash or power cut, with the same counts.</li>
 </ul>
@@ -54,7 +54,7 @@ import Claim from '../../components/Claim.astro';
 </Section>
 
 <Section label="Method">
-<Fragment slot="note">The table gives the mean of 10 seeds at upset rate 0.001, with 20,000 ticks per run. The ratio gives the mean and, in brackets, the lowest seed. The method and all upset rates are in the <a href="https://docs.mru.space/core/bench/">docs</a>.</Fragment>
+<Fragment slot="note">The table gives the mean of 10 seeds at upset rate 0.001, with 20,000 ticks per run (one tick is one voting round). The ratio gives the mean and, in brackets, the lowest seed. The method and all upset rates are in the <a href="https://docs.mru.space/core/bench/">docs</a>.</Fragment>
 
 ## Measured
 
@@ -80,7 +80,7 @@ import Claim from '../../components/Claim.astro';
 
 ## The cost, measured
 
-The extra work costs some wrong results on the last replica. Upsets that hit both of its runs alike gave up to <Claim id="flight.wrong.common_mode_max" /> wrong results per run. A replica that got stuck gave <Claim id="flight.kat.wrong" />, before the periodic known-answer test caught it <Claim id="flight.kat.latency_ticks" /> ticks later. A later campaign measured how many faults that test catches (<a href="https://docs.mru.space/core/bench/#kat">known-answer test coverage</a>).
+The extra work costs some wrong results on the last replica. Upsets that hit both of its runs alike gave up to <Claim id="flight.wrong.common_mode_max" /> wrong results per run. A replica that got stuck gave <Claim id="flight.kat.wrong" />, before the periodic known-answer test (an input whose correct result is known) caught it <Claim id="flight.kat.latency_ticks" /> ticks later. A later campaign measured how many faults that test catches (<a href="https://docs.mru.space/core/bench/#kat">known-answer test coverage</a>).
 
 Dusk, the simulator, predicts these counts. Run on the same schedules, its policy model agrees with the bench within 3 standard errors in 17 of 18 comparisons. That checks the model against the code.
 

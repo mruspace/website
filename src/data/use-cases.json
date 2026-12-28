@@ -1,8 +1,8 @@
 {
   "failures": {
     "compute": {
-      "t": "Faults wait for the next visit",
-      "d": "A process can crash, hang or give a wrong result. It can stay that way until somebody reaches the site."
+      "t": "Faults stay until somebody can fix them",
+      "d": "A process can crash, hang or give a wrong result. It can stay that way until somebody reaches the equipment."
     },
     "memory": {
       "t": "Memory and storage wear out",
@@ -110,7 +110,7 @@
       "kicker": "Ocean · Autonomous",
       "plate": "03",
       "cap": "Argo Arvor profiling float drifting at the sea surface",
-      "hook": "Deployed once and rarely recovered. The battery limits the mission.",
+      "hook": "Deployed once and rarely recovered. The battery sets the longest a mission can last.",
       "intro": "Profiling floats dive and surface on their own for years. Many stop early, before their batteries run out. Gliders fly for months between recoveries.",
       "stats": [
         {
@@ -224,7 +224,7 @@
         {
           "v": "$40k",
           "u": "/ day",
-          "l": "About the charter day rate for a service operation vessel, excluding fuel. This is the cost of reaching the hardware.",
+          "l": "About the charter day rate for a service operation vessel, excluding fuel.",
           "src": "£30k · BVG Associates, Guide to a Floating Offshore Wind Farm"
         }
       ],
@@ -339,7 +339,7 @@
           "src": "Microsoft, Project Natick results, September 14, 2020"
         }
       ],
-      "statNote": "Mru Field does not stop servers from failing. It checks the results of the tasks that run on them.",
+      "statNote": "Mru Field does not stop servers from failing. It checks the results of small tasks that run on them, such as control and health checks.",
       "fails": ["compute", "memory", "alone"],
       "last": "keeps the control loop running until the pod comes up",
       "fit": {
@@ -502,7 +502,7 @@
       "plate": "12",
       "cap": "Svalbard Global Seed Vault entrance in winter snow",
       "hook": "Storage media decay faster than the records must last.",
-      "intro": "When storage decays, not everything can be kept. The whitepaper describes knowledge triage, which moves essential data to more durable storage and discards the rest.",
+      "intro": "When storage decays, not everything can be kept. The whitepaper describes knowledge triage, which moves essential data to more durable storage and discards the rest. Mru Field checks the results that an archive's own systems compute.",
       "stats": [],
       "fails": ["memory", "alone", "compute"],
       "last": "keeps giving checked results",
@@ -647,7 +647,7 @@
         },
         {
           "q": "Does it run on our dataloggers?",
-          "a": "We integrate Mru Field with the system you already run, such as a telemetry gateway or a Linux-based logger. Tell us what your loggers run."
+          "a": "We integrate Mru Field with the logger or gateway you already run. Mru Field is built and tested on Linux for ARM64, 32-bit ARM and x86_64. Tell us what your loggers run."
         },
         {
           "q": "Does it catch a fouled or drifting sensor?",

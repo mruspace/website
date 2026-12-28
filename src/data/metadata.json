@@ -21,7 +21,7 @@
   {
     "url": "https://mru.space/flight/",
     "title": "Mru Flight: onboard fault tolerance · Mru Aerospace",
-    "description": "A no_std Rust decision core that continues on two, then one processor, where fixed TMR stops. It ran in orbit on OPS-SAT PRETTY four times in 2026.",
+    "description": "A no_std Rust decision core that continues on two replicas, then one, where fixed TMR stops. It ran in orbit on OPS-SAT PRETTY four times in 2026.",
     "ogTitle": "Mru Flight: fault tolerance for spacecraft out of reach",
     "cardLabel": "Product · Space",
     "schema": ["SoftwareApplication", "BreadcrumbList", "FAQPage"]

@@ -3,8 +3,8 @@ number: '009'
 kind: Release
 title: 'What a nationwide ground stop shows about redundancy: staged updates and flood limits in Mru Field'
 shortTitle: 'Staged updates and flood limits'
-summary: 'One change can stop a whole system in two ways. A bad update reaches every copy at once, or a part with right answers floods what it shares. Mru Field checks a new build against the old one and locks the task off the network. On the bench every build whose bug showed before the last switch was rejected, with 0 wrong outputs, and a build that floods sent 0 packets.'
-lede: 'On November 13, data flooded the FAA''s network from two remote sites, one where a new router was going in, and departures across the US were held for more than four hours. Mru Field handles two such changes, a bad update that reaches every copy and a part with right answers that floods what it shares.'
+summary: 'One change can stop a whole system in two ways. A bad update reaches every copy at once, or a part with right answers floods what it shares. Mru Field checks a new build against the old one and locks the task off the network. On the bench every build whose bug showed while a slot still ran the old build was rejected, with 0 wrong outputs, and a build that floods sent 0 packets.'
+lede: 'On November 13, data flooded the FAA''s network from two remote sites, one where a new router was going in, and departures across the US were held for more than four hours. One change can stop a whole system in two ways. A bad update reaches every copy, or a part with right answers floods what it shares. Mru Field handles both.'
 date: 2026-11-14
 updated: 2026-12-27
 readingTime: 11 min
@@ -54,7 +54,7 @@ Stopping was the right call. An aircraft on the ground can wait safely. With the
 </Section>
 
 <Section label="Scope">
-<Fragment slot="note">By the FAA's account, Friday was a flood of data on a network, after work at a remote site. Field does not run a network, and nothing in this note would have stopped Friday's flood. Updated on November 16 with the FAA's account and Field 0.3.0. On November 14 this note said that two of the first three accounts pointed to an update, and it covered staged updates only.</Fragment>
+<Fragment slot="note">By the FAA's account, Friday was a flood of data on a network, after work at a remote site. Field does not run a network, and nothing in this note would have stopped Friday's flood. The FAA's account and Field 0.3.0 were added on November 16. On November 14 this note said that two of the first three accounts pointed to an update, and it covered staged updates only.</Fragment>
 
 ## Redundancy that fails together
 
@@ -64,7 +64,7 @@ A change was behind an earlier outage. On January 11, 2023, the FAA's NOTAM syst
 
 Friday also began during a change, when work at one remote site included a new router. The flood that followed reached 17 of 22 centers through the network they share.
 
-Redundancy fails differently in the two cases:
+A bad change can reach past its own part in two ways, and redundancy fails differently in each:
 
 <div class="tbl-box" tabindex="0" style="margin: 24px 0 0">
   <table class="tbl">
@@ -87,7 +87,7 @@ Redundancy fails differently in the two cases:
 
 Mru Field runs an operator's task as three replicas on a system's own processor. Every replica gets the same input, and the supervisor delivers only outputs it has checked. When one replica is wrong, hung or dead, the other two outvote it or carry on without it.
 
-Three copies of the same program share their bugs, so a fault that reaches all three at once needs a different check. We measure that limit and publish it. On the last replica a fault that hits both computations alike gets through (at a common-mode share of 0.05, 23 of 400 bit flips). A new build is the change that reaches every copy. Brought into all three slots at once, a bad build takes all three replicas down together, or makes all three agree on the same wrong answer. Version 0.2.0 checks a new build before it reaches every copy. Version 0.3.0 adds limits that do not depend on the answers at all.
+Three copies of the same program share their bugs, so a fault that reaches all three at once needs a different check. We measure that limit and publish it. The last replica computes each result twice and compares. A fault that hits both computations alike gets through (at a common-mode share of 0.05, 23 of 400 bit flips). A new build is the change that reaches every copy. Brought into all three slots at once, a bad build takes all three replicas down together, or makes all three agree on the same wrong answer. Version 0.2.0 checks a new build before it reaches every copy. Version 0.3.0 adds limits that do not depend on the answers at all.
 
 </Section>
 
@@ -102,7 +102,7 @@ Version 0.2.0 brings a new build in one slot at a time, and the old build checks
 2. **Second trial.** Slot 1 takes the new build for as many cycles again. Two slots now run the new build. An output is delivered only if the slot left on the old build gave the same bytes, so the new build cannot outvote the old one.
 3. **The last switch.** Slot 0 takes the new build, and the update is done.
 
-Until the last switch, one fault of a slot on the new build rejects it, whether that is a wrong answer, a hang, a crash, a failed known-answer test or a disagreement with the old build. A rejection takes the new build out of every slot that has it and starts the old build there again. If a slot on the old build fails during a trial, the update pauses, because nothing may be delivered on the strength of a build under test. A power cut during a trial resumes the trial from the checkpoint.
+Until the last switch, one fault of a slot on the new build rejects it, whether that is a wrong answer, a hang, a crash, a failed known-answer test (an input whose correct result is known) or a disagreement with the old build. A rejection takes the new build out of every slot that has it and starts the old build there again. If a slot on the old build fails during a trial, the update pauses, because nothing may be delivered on the strength of a build under test. A power cut during a trial resumes the trial from the checkpoint.
 
 The bench shaped the rule in step 2. In an early build, two slots on the new build could outvote the old one on a bug that showed in the second trial. Step 2 closes that: the old build has the final say until the last switch.
 
